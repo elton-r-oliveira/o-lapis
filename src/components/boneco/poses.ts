@@ -104,6 +104,33 @@ export const POSES = {
     quadrilX: 0, quadrilY: 0, peEX: -38, peEY: 0, peDX: 38, peDY: 0,
     tronco: 4, cabeca: 10, ombroE: -6, cotoveloE: 98, ombroD: 46, cotoveloD: 128,
   },
+  /**
+   * Skate (ep. 2): de pe no shape, de lado, pes afastados ao longo do skate e
+   * levantados ate o topo do shape (~50 px do boneco acima do chao com o skate real
+   * em escala 0.6), joelhos dobrados (o quadril sobe menos que os pes), tronco
+   * um pouco para a frente (direita da tela), braco de tras para tras e o da
+   * frente esticado para a frente (equilibrio, de perfil). Os joelhos dobram
+   * para a frente (Boneco: `joelhos` tambem deslizando).
+   */
+  skate: {
+    quadrilX: 6, quadrilY: -28, peEX: -84, peEY: 50, peDX: 80, peDY: 50,
+    tronco: 8, cabeca: -4, ombroE: -38, cotoveloE: 30, ombroD: 58, cotoveloD: 34,
+  },
+  /**
+   * Agachado desenhando no chao (ep. 2, casca de banana): quadril bem baixo,
+   * tronco inclinado para a direita da tela (para onde ele risca), assim a mao
+   * direita da tela alcanca o chao na frente e a direita dos pes. Use com
+   * `joelhosLado: -1` (joelhos para a esquerda), para nao cobrir o desenho.
+   */
+  agachadoDesenha: {
+    quadrilX: 6, quadrilY: 180, peEX: -62, peEY: 0, peDX: 52, peDY: 0,
+    tronco: 32, cabeca: -6, ombroE: -20, cotoveloE: 30, ombroD: 20, cotoveloD: 10,
+  },
+  /** Mao na boca (ep. 2): mao esquerda da tela cobrindo a boca, a direita baixa (com o lapis). */
+  maoNaBoca: {
+    quadrilX: 0, quadrilY: 4, peEX: -40, peEY: 0, peDX: 40, peDY: 0,
+    tronco: -2, cabeca: 6, ombroE: 70, cotoveloE: 132, ombroD: 14, cotoveloD: -6,
+  },
 } satisfies Record<string, PoseValores>;
 
 export type NomePose = keyof typeof POSES;

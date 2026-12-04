@@ -41,7 +41,15 @@ const GRUPO: [number, number][] = [
   [2, 0],
 ];
 
-export const Rua: React.FC<{ rua: RuaStoryboard }> = ({ rua: r }) => {
+export const Rua: React.FC<{
+  rua: RuaStoryboard;
+  /**
+   * Paralaxe (sensacao de velocidade): desloca os grupos de tijolos da parede
+   * por este tanto (px do palco), dando a volta dentro da largura da rua.
+   * Ausente = parede parada (como sempre).
+   */
+  fundoDx?: number;
+}> = ({ rua: r, fundoDx }) => {
   const w = r.direita - r.esquerda;
   const fundoAsfalto = r.meioFioY + r.meioFioAlturaPx;
   const linha = (d: string, chave: string, cor: string) => (
@@ -106,8 +114,8 @@ export const Rua: React.FC<{ rua: RuaStoryboard }> = ({ rua: r }) => {
         PALETA.grafite,
       )}
       {/* tijolos: poucos grupos soltos na parede */}
-      {r.tijolos.map((g, gi) =>
-        GRUPO.map(([fil, col], i) => {
+      {r.tijolos.map((g, gi) => {
+        const grupo = GRUPO.map(([fil, col], i) => {
           // alguns tijolos do grupo ficam de fora (desenho economico)
           if (random(`${r.semente}-tijolo-${gi}-${i}`) < 0.18) return null;
           const x = g.x + col * r.tijolo.larguraPx;
@@ -117,8 +125,16 @@ export const Rua: React.FC<{ rua: RuaStoryboard }> = ({ rua: r }) => {
             `t-${gi}-${i}`,
             PALETA.grafiteClaro,
           );
-        }),
-      )}
+        });
+        if (fundoDx === undefined) return grupo;
+        // o grupo anda inteiro (o traco nao muda) e da a volta na largura da rua
+        const xn = r.esquerda + ((((g.x + fundoDx - r.esquerda) % w) + w) % w);
+        return (
+          <g key={`g-${gi}`} transform={`translate(${xn - g.x} 0)`}>
+            {grupo}
+          </g>
+        );
+      })}
     </g>
   );
 };

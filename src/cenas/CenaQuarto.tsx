@@ -69,6 +69,9 @@ export const CenaQuarto: React.FC<{ cena: CenaQuartoStoryboard }> = ({
           {cena.perseguidor ? (
             <Perseguidor perseguidor={cena.perseguidor} />
           ) : null}
+          {(cena.perseguidores ?? []).map((p, k) => (
+            <Perseguidor key={k} perseguidor={p} />
+          ))}
         </Janela>
         <Boneco boneco={teo} camada="corpo" />
         <Mesa mesa={cena.mesa} />

@@ -1,7 +1,8 @@
 import React, { useContext } from "react";
+import { Suor, SuorStoryboard } from "../efeitos/Suor";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { escalaDeformacao, pulsoElastico } from "../../animacao/deformacao";
-import { canalMola, NomeMola } from "../../animacao/mola";
+import { canalMola, ChaveMola, NomeMola } from "../../animacao/mola";
 import { ConfigOlhar, olharNoFrame } from "../../animacao/olhar";
 import {
   ConfigPiscar,
@@ -13,6 +14,13 @@ import { ciclo, suave } from "../../animacao/tempo";
 import { InicioCenaSegundos } from "../../tempoCena";
 import { PontaLapis } from "../traco/PontaLapis";
 import { BonecoVisual, CamadaBoneco } from "./BonecoVisual";
+import {
+  ConfigMarcha,
+  estadoMarcha,
+  PassoMarcha,
+  passoNaVelocidade,
+  peMarcha,
+} from "./marcha";
 import { EstadoCabelo } from "./rosto/Cabelo";
 import {
   CAMPOS_CORPO,
@@ -64,6 +72,13 @@ export type BonecoStoryboard = {
   y: number;
   escala: number;
   espelhar?: boolean;
+  /**
+   * Marcha de lado (ep. 2): um ciclo unico de andar e correr guiado pela
+   * velocidade (ver marcha.ts). Presente = TODAS as caminhadas do boneco usam
+   * a marcha: os campos de estilo de cada caminhada sao ignorados (so valem
+   * posicao, tempos, rampaSegundos e emenda). Ausente = caminhada antiga (ep. 1).
+   */
+  marcha?: ConfigMarcha;
   /** A primeira chave (em 0) e a pose inicial. */
   poses: ChavePose[];
   /** Atraso dos bracos em relacao ao corpo. */
@@ -150,12 +165,32 @@ export type BonecoStoryboard = {
      */
     giros?: { em: number; graus: number }[];
     giroSegundos?: number;
+    /** Intervalos sem o lapis na mao (ex.: a cena desenha o lapis riscando). */
+    pausas?: { de: number; ate: number }[];
+    /** A partir de cada `em`, novo comprimento (o lapis encolheu) e nova pegada. */
+    trocas?: {
+      em: number;
+      comprimento: number;
+      deslocamento: { x: number; y: number };
+    }[];
   };
   /**
    * Mao direita da tela alcancando um ponto do palco: chega em `chegaSegundos`
    * a partir de `em`, fica la e solta em `soltaEm` (volta para a pose em
    * `soltaSegundos`). Pegar coisas: o lapis no pacote, a maca na mesa.
    */
+  /**
+   * Intervalos em que o braco ESQUERDO da tela fica na frente do rosto (mao na
+   * boca). Fora deles os bracos ficam atras da cabeca, como sempre.
+   */
+  maoEsquerdaNaFrente?: { de: number; ate: number }[];
+  /**
+   * Intervalos em que os dois joelhos dobram para o mesmo lado (+1 direita da
+   * tela, -1 esquerda), ex.: agachado sem cobrir o que esta no chao ao lado.
+   */
+  joelhosLado?: { de: number; ate: number; lado: 1 | -1 }[];
+  /** Gotas de suor saindo da cabeca, para tras do movimento (intensidade no tempo). */
+  suor?: SuorStoryboard;
   alcances?: {
     em: number;
     chegaSegundos: number;
@@ -199,10 +234,33 @@ export type Caminhada = {
   quiquePx: number;
   /** Quadril adiantado no sentido do movimento (px do boneco). */
   quadrilPx: number;
+  /**
+   * true = continua a caminhada anterior sem parar (o `inicio` desta e o `fim`
+   * daquela): sem rampa entre as duas e os passos seguem na mesma fase. Usado
+   * para mudar de ritmo andando (ex.: acelerar).
+   */
+  emenda?: boolean;
+  /**
+   * true (so com marcha) = desliza sem dar passos (ex.: de skate): o corpo
+   * anda pela posicao da caminhada, mas as pernas ficam na pose.
+   */
+  deslizar?: boolean;
 };
 
+/** Caminhada que esta valendo em t (a seguinte de uma emenda ja vale no instante da emenda). */
+export const caminhadaAtiva = (
+  lista: Caminhada[] | undefined,
+  t: number,
+): Caminhada | undefined =>
+  (lista ?? []).find((c) => t > c.inicio && t < c.fim) ??
+  (lista ?? []).find((c) => c.emenda && t >= c.inicio && t < c.fim);
+
+/** true = a caminhada seguinte emenda nesta (sem rampa de saida). */
+const temEmendaDepois = (lista: Caminhada[] | undefined, c: Caminhada) =>
+  (lista ?? []).some((d) => d.emenda && Math.abs(d.inicio - c.fim) < 1e-6);
+
 /** Pe na fase do passo: apoio (vai de +S/2 a -S/2) e balanco (volta pelo ar). */
-const peCaminhada = (c: Caminhada, fase: number) => {
+export const peCaminhada = (c: Caminhada, fase: number) => {
   const S = c.passoPx;
   const p = fase - Math.floor(fase);
   if (p < 0.5) return { x: S / 2 - (p / 0.5) * S, y: 0 };
@@ -211,14 +269,19 @@ const peCaminhada = (c: Caminhada, fase: number) => {
 };
 
 /** Velocidade relativa 0..1 (rampa suave na entrada e na saida). */
-const envCaminhada = (c: Caminhada, t: number) => {
-  if (t <= c.inicio || t >= c.fim) return 0;
+const envCaminhada = (c: Caminhada, t: number, semSaida = false) => {
+  if (c.emenda ? t < c.inicio : t <= c.inicio) return 0;
+  if (t >= c.fim) return 0;
   const r = Math.max(1e-3, Math.min(c.rampaSegundos, (c.fim - c.inicio) / 2));
-  return Math.min(1, suave((t - c.inicio) / r), suave((c.fim - t) / r));
+  return Math.min(
+    1,
+    c.emenda ? 1 : suave((t - c.inicio) / r),
+    semSaida ? 1 : suave((c.fim - t) / r),
+  );
 };
 
 /** Distancia percorrida (0..1 do trajeto) no instante t: integral do envelope. */
-const fracaoCaminhada = (c: Caminhada, t: number) => {
+const fracaoCaminhada = (c: Caminhada, t: number, semSaida = false) => {
   if (t <= c.inicio) return 0;
   if (t >= c.fim) return 1;
   const N = 60;
@@ -226,7 +289,7 @@ const fracaoCaminhada = (c: Caminhada, t: number) => {
     let soma = 0;
     const h = (ate - c.inicio) / N;
     for (let i = 0; i < N; i++)
-      soma += envCaminhada(c, c.inicio + (i + 0.5) * h) * h;
+      soma += envCaminhada(c, c.inicio + (i + 0.5) * h, semSaida) * h;
     return soma;
   };
   return integral(t) / Math.max(1e-6, integral(c.fim));
@@ -244,24 +307,29 @@ export type EstadoCaminhada = {
 };
 
 export const caminhadaNoTempo = (
-  b: BonecoStoryboard,
+  b: { caminhadas?: Caminhada[]; escala: number },
   t: number,
 ): EstadoCaminhada => {
   let dx = 0;
   let fase = 0;
   let peso = 0;
   let sentido = 1;
+  // fase acumulada das caminhadas emendadas (os passos nao reiniciam na emenda)
+  let faseAntes = 0;
   for (const c of b.caminhadas ?? []) {
-    const f = fracaoCaminhada(c, t);
+    const semSaida = temEmendaDepois(b.caminhadas, c);
+    const f = fracaoCaminhada(c, t, semSaida);
     const dist = (c.paraX - c.deX) * f;
     if (t >= c.inicio) dx = c.deX + dist;
-    const w = envCaminhada(c, t);
+    const w = envCaminhada(c, t, semSaida);
+    const base = c.emenda ? faseAntes : 0;
     if (w > 0) {
       peso = w;
       sentido = Math.sign(c.paraX - c.deX) || 1;
       // um ciclo = dois passos; distancia em px do boneco
-      fase = Math.abs(dist) / b.escala / (2 * c.passoPx);
+      fase = base + Math.abs(dist) / b.escala / (2 * c.passoPx);
     }
+    faseAntes = base + Math.abs(c.paraX - c.deX) / b.escala / (2 * c.passoPx);
   }
   return { dx, fase, peso, sentido };
 };
@@ -369,13 +437,52 @@ export const Boneco: React.FC<{
 
   // ---- caminhada: pes plantados, bracos ao contrario, corpo inclinado ----
   const anda = caminhadaNoTempo(b, t);
-  const cAtiva = (b.caminhadas ?? []).find((c) => t > c.inicio && t < c.fim);
+  // marcha (ep. 2): posicao, velocidade e fase vem dela
+  const marcha = b.marcha ? estadoMarcha(b, t) : null;
+  const dxBoneco = marcha ? marcha.dx : anda.dx;
+  let pesoMarcha = 0;
+  let passoM: PassoMarcha | null = null;
+  const sxMarcha = (marcha?.sentido ?? 1) * (b.espelhar ? -1 : 1);
+  if (b.marcha && marcha) {
+    const vb = marcha.v / b.escala;
+    passoM = passoNaVelocidade(b.marcha, vb);
+    pesoMarcha = marcha.ativo?.deslizar
+      ? 0
+      : Math.min(1, vb / Math.max(1e-3, 0.5 * b.marcha.andar.velocidade));
+    if (pesoMarcha > 0) {
+      const w = pesoMarcha;
+      const sx = sxMarcha;
+      // pes plantados (a fase anda com a distancia), passada cresce com a velocidade
+      const peE = peMarcha(passoM, marcha.fase);
+      const peD = peMarcha(passoM, marcha.fase + 0.5);
+      pose.peEX += sx * peE.x * w;
+      pose.peEY += peE.y * w;
+      pose.peDX += sx * peD.x * w;
+      pose.peDY += peD.y * w;
+      pose.quadrilX += sx * passoM.quadrilPx * w;
+      pose.tronco += sx * passoM.troncoGraus * w;
+      // cada braco em oposicao a sua perna (pe esquerdo da tela na frente em
+      // fase 0 = braco esquerdo atras), cotovelo dobrado para a frente
+      const A = passoM.bracosGraus * w;
+      const c = Math.cos(2 * Math.PI * marcha.fase);
+      pose.ombroE += -sx * A * c;
+      pose.ombroD += sx * A * c;
+      pose.cotoveloE += sx * passoM.dobraCotoveloGraus * w;
+      pose.cotoveloD += sx * passoM.dobraCotoveloGraus * w;
+      // a cabeca acena a cada passo
+      pose.cabeca +=
+        passoM.cabecaBalancoGraus * w * Math.sin(4 * Math.PI * marcha.fase);
+    }
+  }
+  const cAtiva = b.marcha ? undefined : caminhadaAtiva(b.caminhadas, t);
   if (cAtiva && anda.peso > 0) {
     const w = anda.peso;
     const sx = anda.sentido * (b.espelhar ? -1 : 1);
     // saida do lugar: o passo cresce com a rampa; depois o pe de apoio fica
     // plantado (deslocamento do apoio = distancia andada pelo corpo)
-    const k = suave((t - cAtiva.inicio) / Math.max(1e-3, cAtiva.rampaSegundos));
+    const k = cAtiva.emenda
+      ? 1
+      : suave((t - cAtiva.inicio) / Math.max(1e-3, cAtiva.rampaSegundos));
     const peE = peCaminhada(cAtiva, anda.fase);
     const peD = peCaminhada(cAtiva, anda.fase + 0.5);
     pose.peEX += sx * peE.x * k;
@@ -389,8 +496,11 @@ export const Boneco: React.FC<{
     pose.tronco += sx * cAtiva.troncoGraus * w;
   }
   // chegada: os pes saem da ultima passada e voltam para a pose (um passinho)
-  const cFim = (b.caminhadas ?? []).find(
-    (c) => t >= c.fim && t < c.fim + c.rampaSegundos,
+  const cFim = (b.marcha ? [] : (b.caminhadas ?? [])).find(
+    (c) =>
+      t >= c.fim &&
+      t < c.fim + c.rampaSegundos &&
+      !temEmendaDepois(b.caminhadas, c),
   );
   if (cFim) {
     const u = (t - cFim.fim) / Math.max(1e-3, cFim.rampaSegundos);
@@ -424,8 +534,21 @@ export const Boneco: React.FC<{
       px += v * q.amplitudePx;
     }
     // quique dos passos (sobe no meio de cada apoio)
+    if (b.marcha) {
+      const mm = estadoMarcha(b, tt);
+      const vb = mm.v / b.escala;
+      const w = mm.ativo?.deslizar
+        ? 0
+        : Math.min(1, vb / Math.max(1e-3, 0.5 * b.marcha.andar.velocidade));
+      if (w > 0) {
+        const v = w * (0.5 - 0.5 * Math.cos(4 * Math.PI * mm.fase));
+        n += v;
+        px += v * passoNaVelocidade(b.marcha, vb).quiquePx;
+      }
+      return { n, px };
+    }
     const andando = caminhadaNoTempo(b, tt);
-    const cq = (b.caminhadas ?? []).find((c) => tt > c.inicio && tt < c.fim);
+    const cq = caminhadaAtiva(b.caminhadas, tt);
     if (cq && andando.peso > 0 && cq.quiquePx > 0) {
       const v =
         andando.peso * (0.5 - 0.5 * Math.cos(4 * Math.PI * andando.fase));
@@ -448,6 +571,34 @@ export const Boneco: React.FC<{
       );
     }
   }
+
+  // marcha: achata um pouco a cada pisada (contato em fase 0 e 0.5)
+  if (marcha && passoM && pesoMarcha > 0) {
+    const contato = Math.pow(
+      Math.max(0, Math.cos(4 * Math.PI * marcha.fase)),
+      6,
+    );
+    s -= passoM.achatar * pesoMarcha * contato;
+  }
+
+  // ---- marcha: rosto para o lado do movimento (sinal = lado no boneco) ----
+  const chavesCorrida: ChaveMola[] = [];
+  if (b.marcha) {
+    const lista = b.caminhadas ?? [];
+    for (const c of lista) {
+      const lado = (Math.sign(c.paraX - c.deX) || 1) * (b.espelhar ? -1 : 1);
+      chavesCorrida.push({
+        em: c.inicio,
+        valor: lado,
+        mola: b.marcha.molaRosto,
+      });
+      if (!temEmendaDepois(lista, c))
+        chavesCorrida.push({ em: c.fim, valor: 0, mola: b.marcha.molaRosto });
+    }
+    chavesCorrida.sort((a, z) => a.em - z.em);
+  }
+  const ladoCorrida = (f: number) =>
+    chavesCorrida.length ? canalMola(f, fps, 0, chavesCorrida) : 0;
 
   // ---- rosto ----
   let rosto: ParamsRosto | null = null;
@@ -477,6 +628,19 @@ export const Boneco: React.FC<{
       olharY: olhar.y,
       virar: olhar.virar,
     };
+    if (b.marcha && chavesCorrida.length) {
+      const lado = ladoCorrida(frame);
+      const k = Math.min(1, Math.abs(lado));
+      // o olhar do storyboard soma por cima (ex.: olhar para tras correndo):
+      // conta so o quanto ele se afasta do olhar inicial
+      const dOlhar = olhar.x - r.olhar.inicial.x;
+      const dVirar = olhar.virar - r.olhar.inicial.x * r.olhar.cabecaSegue;
+      const lim = (v: number) => Math.max(-1, Math.min(1, v));
+      rosto.virar =
+        olhar.virar * (1 - k) + k * lim(lado * b.marcha.virar + dVirar);
+      rosto.olharX =
+        olhar.x * (1 - k) + k * lim(lado * b.marcha.olharX + dOlhar);
+    }
     for (const pz of r.piscadelas ?? []) {
       const d = t - pz.em;
       const fecha = pz.fecharSegundos;
@@ -484,7 +648,11 @@ export const Boneco: React.FC<{
       const fimSegura = fecha + pz.segurarSegundos;
       if (d < 0 || d > fimSegura + abre) continue;
       const fech =
-        d < fecha ? suave(d / Math.max(0.01, fecha)) : d < fimSegura ? 1 : 1 - suave((d - fimSegura) / Math.max(0.01, abre));
+        d < fecha
+          ? suave(d / Math.max(0.01, fecha))
+          : d < fimSegura
+            ? 1
+            : 1 - suave((d - fimSegura) / Math.max(0.01, abre));
       rosto.piscadela = { lado: pz.lado === "esquerdo" ? -1 : 1, fech };
     }
   }
@@ -515,6 +683,11 @@ export const Boneco: React.FC<{
       graus += c.susto.graus * pulso;
       esticar += c.susto.esticar * pulso;
     }
+    // marcha: o cabelo vai para tras (contra o lado do movimento), com atraso,
+    // mais quanto mais rapido
+    if (b.marcha && chavesCorrida.length)
+      graus -=
+        (passoM?.cabeloGraus ?? 0) * pesoMarcha * ladoCorrida(frame - lag);
     const dq = quique(t - lag / fps).n - quiqueAgora.n;
     graus += c.quique.graus * dq;
     esticar += c.quique.esticar * dq;
@@ -540,8 +713,13 @@ export const Boneco: React.FC<{
 
   // ---- lapis na mao (no referencial do antebraco) ----
   const L = b.lapisNaMao;
+  // troca de comprimento valendo (o lapis encolheu num desenho)
+  const trocaL = (L?.trocas ?? []).filter((tr) => t >= tr.em).pop();
   const lapisNaMao =
-    L && t >= L.em && t < (L.ate ?? Infinity)
+    L &&
+    t >= L.em &&
+    t < (L.ate ?? Infinity) &&
+    !(L.pausas ?? []).some((pz) => t >= pz.de && t < pz.ate)
       ? (rotAntebraco: number) => {
           let giro = 0;
           for (const g of L.giros ?? []) {
@@ -551,7 +729,7 @@ export const Boneco: React.FC<{
               suave((t - g.em) / Math.max(1e-3, L.giroSegundos ?? 0.25));
           }
           let ang = L.anguloGraus + giro;
-          let { x, y } = L.deslocamento;
+          let { x, y } = trocaL?.deslocamento ?? L.deslocamento;
           if (L.pegar) {
             const u = suave(
               (t - L.em) / Math.max(1e-3, L.pegar.alinharSegundos),
@@ -574,7 +752,7 @@ export const Boneco: React.FC<{
               x={x}
               y={y}
               anguloGraus={ang}
-              comprimento={L.comprimento}
+              comprimento={trocaL?.comprimento ?? L.comprimento}
               escala={L.escala}
             />
           );
@@ -583,12 +761,34 @@ export const Boneco: React.FC<{
 
   return (
     <g
-      transform={`translate(${b.x + anda.dx} ${b.y - quiqueAgora.px * b.escala}) scale(${b.escala * (b.espelhar ? -1 : 1)} ${b.escala})`}
+      transform={`translate(${b.x + dxBoneco} ${b.y - quiqueAgora.px * b.escala}) scale(${b.escala * (b.espelhar ? -1 : 1)} ${b.escala})`}
     >
       <BonecoVisual
         id={b.semente}
         camada={camada}
         separacao={separacao}
+        maoENaFrente={(b.maoEsquerdaNaFrente ?? []).some(
+          (m) => t >= m.de && t < m.ate,
+        )}
+        naCabeca={
+          b.suor
+            ? (rot: number, raio: number) => (
+                <Suor
+                  suor={b.suor!}
+                  raioCabeca={raio}
+                  sentido={sxMarcha}
+                  rotacaoGraus={rot}
+                />
+              )
+            : undefined
+        }
+        joelhos={
+          b.marcha && (pesoMarcha > 0.05 || marcha?.ativo?.deslizar)
+            ? sxMarcha > 0
+              ? 1
+              : -1
+            : (b.joelhosLado ?? []).find((j) => t >= j.de && t < j.ate)?.lado
+        }
         naMaoD={
           lapisNaMao || objetoNaMaoD
             ? (rot: number) => (
@@ -604,7 +804,7 @@ export const Boneco: React.FC<{
             ? {
                 pt: {
                   x:
-                    (alcance.alvo.x - b.x - anda.dx) /
+                    (alcance.alvo.x - b.x - dxBoneco) /
                     (b.escala * (b.espelhar ? -1 : 1)),
                   y:
                     (alcance.alvo.y - (b.y - quiqueAgora.px * b.escala)) /

@@ -7,6 +7,7 @@ import { TESTE_CABELO_PADRAO } from "./laboratorio/TesteCabelo";
 import { TESTE_TRACO_PADRAO, TesteTraco } from "./laboratorio/TesteTraco";
 import { TESTE_MESA_PADRAO, TesteMesa } from "./laboratorio/TesteMesa";
 import { ComparaFontesVinheta } from "./laboratorio/ComparaFontesVinheta";
+import { TESTE_CORRIDA_PADRAO, TesteCorrida } from "./laboratorio/TesteCorrida";
 import {
   metadataTesteVinheta,
   TESTE_VINHETA_PADRAO,
@@ -17,6 +18,7 @@ import {
 // Entra aqui quando o storyboard do episodio existir.
 const EPISODIOS: { id: string; pasta: string }[] = [
   { id: "Ep1", pasta: "episodios/ep1" },
+  { id: "Ep2", pasta: "episodios/ep2" },
 ];
 
 const FORMATO = { fps: 30, width: 1080, height: 1920 } as const;
@@ -67,6 +69,13 @@ export const RemotionRoot: React.FC = () => {
           durationInFrames={10 * 30}
           {...FORMATO}
           defaultProps={TESTE_MESA_PADRAO}
+        />
+        <Composition
+          id="TesteCorrida"
+          component={TesteCorrida}
+          durationInFrames={12 * 30}
+          {...FORMATO}
+          defaultProps={TESTE_CORRIDA_PADRAO}
         />
         <Composition
           id="TesteVinheta"

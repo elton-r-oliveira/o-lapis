@@ -38,6 +38,8 @@ export type CameraStoryboard = {
    * Antes do primeiro plano vale o enquadramento de cima (de/para).
    */
   planos?: PlanoCamera[];
+  /** Acompanhar o personagem (pan lateral junto com ele); ver SeguirCamera. */
+  seguir?: SeguirCamera;
   /**
    * Semente da deriva. Cenas seguidas com a MESMA semente tem deriva continua
    * atraves do corte (a deriva usa o tempo do episodio). Padrao: id da cena.
@@ -46,6 +48,46 @@ export type CameraStoryboard = {
 };
 
 export type Deriva = { amplitudePx: number; grausMax: number; cicloSegundos: number };
+
+/**
+ * Camera acompanhando o personagem (a cena informa onde ele esta: `alvo`).
+ * O x do enquadramento passa a vir dele: o personagem fica a `fracaoAtras` da
+ * largura do quadro contada da borda de TRAS (o lado de onde ele vem), com o
+ * resto livre na frente do rosto. Quem vem atras dele (perseguidores) puxa o
+ * enquadramento para caber, com `margemAtrasPx` de folga, ate `maxFracaoAtras`
+ * (mais longe que isso fica fora do quadro). O movimento e a media do alvo nos
+ * ultimos `suavizarSegundos` (pan macio, sem tranco quando ele vira). y e zoom
+ * continuam vindo de de/para.
+ */
+export type SeguirCamera = {
+  fracaoAtras: number;
+  maxFracaoAtras: number;
+  margemAtrasPx: number;
+  suavizarSegundos: number;
+  /**
+   * Zoom pela velocidade do alvo (substitui o zoom de de/para): devagar =
+   * `zoomLento`, rapido = `zoomRapido` (mais aberto), interpolado pela
+   * velocidade media nos ultimos `suavizarSegundos` (afasta aos poucos).
+   */
+  zoomVelocidade?: {
+    velocidadeLenta: number;
+    velocidadeRapida: number;
+    zoomLento: number;
+    zoomRapido: number;
+    suavizarSegundos: number;
+  };
+};
+
+/** Onde esta o personagem seguido no instante t (segundos da cena). */
+export type AlvoCamera = (t: number) => {
+  x: number;
+  /** Sentido do movimento (ou do ultimo): +1 direita, -1 esquerda. */
+  sentido: number;
+  /** Distancias (px do palco) de quem vem atras, ate a borda de tras de cada um. */
+  atras: number[];
+  /** Velocidade (px do palco/s), para zoom e efeitos de velocidade. */
+  v?: number;
+};
 export type CurvaCamera = "suave" | "linear";
 
 export type PlanoCamera = {
@@ -56,6 +98,8 @@ export type PlanoCamera = {
   deriva?: Deriva;
   /** Curva da passagem do plano (padrao "suave"). */
   curva?: CurvaCamera;
+  /** Acompanhar o personagem neste plano (padrao: nao). */
+  seguir?: SeguirCamera;
 };
 
 export const LARGURA_PALCO = 1080;
@@ -67,8 +111,10 @@ export const Camera2D: React.FC<{
   semente: string;
   /** Duracao da cena (s). Padrao: a da Sequence (que pode incluir a sobra de uma transicao). */
   duracaoSegundos?: number;
+  /** Personagem acompanhado nos planos com `seguir`. */
+  alvo?: AlvoCamera;
   children: React.ReactNode;
-}> = ({ camera, semente, duracaoSegundos, children }) => {
+}> = ({ camera, semente, duracaoSegundos, alvo, children }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = frame / fps;
@@ -90,8 +136,9 @@ export const Camera2D: React.FC<{
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   } as const;
-  const passo = (a: number, b: number) =>
-    fim > ini ? interpolate(t, [ini, fim], [a, b], opcoes) : b;
+  const passoEm = (tt: number, a: number, b: number) =>
+    fim > ini ? interpolate(tt, [ini, fim], [a, b], opcoes) : b;
+  const passo = (a: number, b: number) => passoEm(t, a, b);
 
   const { amplitudePx, grausMax, cicloSegundos } = plano?.deriva ?? camera.deriva;
   // deriva no tempo do EPISODIO: continua atraves dos cortes
@@ -102,9 +149,50 @@ export const Camera2D: React.FC<{
   const dy = noise2D(`${sem}-y`, u, 0) * amplitudePx;
   const dr = noise2D(`${sem}-r`, u, 0) * grausMax;
 
-  const x = passo(de.x, para.x) + dx;
+  const seguir = plano ? plano.seguir : camera.seguir;
+  // zoom no instante tt: de/para, ou pela velocidade do alvo (seguir.zoomVelocidade)
+  const zv = seguir?.zoomVelocidade;
+  const zoomEm = (tt: number) => {
+    if (!zv || !alvo) return passoEm(tt, de.zoom, para.zoom);
+    const M = 12;
+    let v = 0;
+    for (let i = 0; i < M; i++) v += alvo(tt - (zv.suavizarSegundos * (i + 0.5)) / M).v ?? 0;
+    v /= M;
+    const u = Math.max(
+      0,
+      Math.min(1, (v - zv.velocidadeLenta) / Math.max(1e-3, zv.velocidadeRapida - zv.velocidadeLenta)),
+    );
+    // suave nas pontas: o zoom sai e chega devagar
+    const s = u * u * (3 - 2 * u);
+    return zv.zoomLento + (zv.zoomRapido - zv.zoomLento) * s;
+  };
+  let xBase = passo(de.x, para.x);
+  if (seguir && alvo) {
+    // x que poe o alvo na fracao certa do quadro, no instante tt
+    const desejado = (tt: number) => {
+      const a = alvo(tt);
+      const W = LARGURA_PALCO / zoomEm(tt);
+      const f0 = seguir.fracaoAtras;
+      const fMax = Math.max(f0, seguir.maxFracaoAtras);
+      let f = f0;
+      for (const d of a.atras) {
+        if (d <= 0) continue;
+        const precisa = Math.min(fMax, (d + seguir.margemAtrasPx) / W);
+        // quem esta longe demais para caber entra aos poucos (sem pulo)
+        const peso = Math.max(0, Math.min(1, (fMax * W - seguir.margemAtrasPx - d) / (0.25 * W) + 1));
+        f = Math.max(f, f0 + (precisa - f0) * peso);
+      }
+      return a.x + (0.5 - f) * W * a.sentido;
+    };
+    const N = 16;
+    const janela = Math.max(0, Math.min(seguir.suavizarSegundos, t - ini));
+    let soma = 0;
+    for (let i = 0; i < N; i++) soma += desejado(t - (janela * (i + 0.5)) / N);
+    xBase = soma / N;
+  }
+  const x = xBase + dx;
   const y = passo(de.y, para.y) + dy;
-  const zoom = passo(de.zoom, para.zoom);
+  const zoom = zoomEm(t);
   const rot = passo(de.rotacaoGraus ?? 0, para.rotacaoGraus ?? 0) + dr;
 
   return (

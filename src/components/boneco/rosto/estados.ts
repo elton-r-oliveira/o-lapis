@@ -73,6 +73,8 @@ export const BOCAS = {
   mastiga: { larg: 13, cantos: 1, cima: -3, baixo: 8 },
   // assobiando: biquinho pequeno e redondo
   assobio: { larg: 6, cantos: 0, cima: -7, baixo: 8 },
+  // ofegante: aberta e tensa, cantos para baixo (cansado, correndo)
+  ofegante: { larg: 18, cantos: 6, cima: -4, baixo: 14 },
 } satisfies Record<string, ParamsBoca>;
 export type EstadoBoca = keyof typeof BOCAS;
 

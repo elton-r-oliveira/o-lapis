@@ -64,6 +64,10 @@ export type LapisStoryboard = {
   fora: "some" | "fica";
   /** Para onde o lapis vai fora do risco (px do desenho, relativo ao ponto). */
   afastamento: Pt;
+  /** O lapis gasta AO VIVO: o comprimento vai de `comprimento` a este ao longo do risco. */
+  encolherAte?: number;
+  /** Instante (segundos da cena) em que comeca a encolher; padrao: o inicio do risco. */
+  encolherDesde?: number;
 };
 
 export type DesenhoStoryboard = {
@@ -102,6 +106,8 @@ export type DesenhoStoryboard = {
   };
   /** A partir deste instante o desenho nao aparece mais (saiu do papel). */
   someEm?: number;
+  /** true = depois de `someEm` fica so o contorno de grafite, parado (a marca na parede). */
+  contornoFica?: boolean;
 };
 
 const COR_TRACO = PALETA.grafiteEscuro;
@@ -138,7 +144,18 @@ export const noPalco = (b: DesenhoStoryboard, p: Pt): Pt => ({
   y: b.y + p.y * b.escala * (b.plano ?? 1),
 });
 
-export type EstadoLapis = { ponta: Pt; anguloGraus: number; pegada: Pt } | null;
+export type EstadoLapis = { ponta: Pt; anguloGraus: number; pegada: Pt; comprimento: number } | null;
+
+/** Comprimento do lapis no instante t (encolhe ao longo do risco com `encolherAte`). */
+export const comprimentoLapis = (b: DesenhoStoryboard, t: number): number => {
+  const L = b.lapis;
+  if (!L) return 0;
+  if (L.encolherAte === undefined) return L.comprimento;
+  const ini = L.encolherDesde ?? b.risco.inicio;
+  const fim = b.risco.inicio + b.risco.duracao;
+  const u = clamp01((t - ini) / Math.max(1e-3, fim - ini));
+  return lerp(L.comprimento, L.encolherAte, u);
+};
 
 /**
  * Onde esta o lapis no instante t (palco, px): ponta, inclinacao e o ponto
@@ -192,7 +209,7 @@ export const estadoLapis = (amostras: Amostra[], b: DesenhoStoryboard, t: number
   const dist = (LAPIS.grafite + LAPIS.madeira + LAPIS.largura * 0.6) * L.escala;
   const rad = (ang * Math.PI) / 180;
   const pegada = { x: ponta.x + Math.sin(rad) * dist, y: ponta.y - Math.cos(rad) * dist };
-  return { ponta, anguloGraus: ang, pegada };
+  return { ponta, anguloGraus: ang, pegada, comprimento: comprimentoLapis(b, t) };
 };
 
 export const Desenho: React.FC<{
@@ -222,16 +239,18 @@ export const Desenho: React.FC<{
         x={lapisEstado.ponta.x}
         y={lapisEstado.ponta.y}
         anguloGraus={lapisEstado.anguloGraus}
-        comprimento={b.lapis.comprimento}
+        comprimento={lapisEstado.comprimento}
         escala={b.lapis.escala}
       />
     ) : null;
 
-  if (b.someEm !== undefined && t >= b.someEm) return <>{lapis}</>;
+  const saiu = b.someEm !== undefined && t >= b.someEm;
+  if (saiu && !b.contornoFica) return <>{lapis}</>;
 
   // ---- geometria no frame (irregular parado; fervendo depois da vida) ----
+  // depois de sair (contornoFica): so a marca de grafite, parada, sem cor
   const vida = b.vida;
-  const vivo = vida !== undefined && t >= vida.em;
+  const vivo = vida !== undefined && t >= vida.em && !saiu;
   const irr = b.traco.irregularidade;
   const pontosDe = (sufixo: string, ampPassada: number) =>
     amostras.map((a, i) => {

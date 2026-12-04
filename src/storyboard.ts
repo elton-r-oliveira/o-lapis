@@ -21,10 +21,13 @@ import type { RealStoryboard } from "./components/objetos/MacaReal";
 import type { LapisMesaStoryboard } from "./components/objetos/LapisMesa";
 import type { DesenhoStoryboard } from "./components/traco/Desenho";
 import type { NomeDesenho } from "./desenhos";
+import type { SkateStoryboard } from "./components/objetos/SkateReal";
+import type { BananaRealStoryboard } from "./components/objetos/BananaReal";
 import type { BalaoPensamentoStoryboard } from "./components/balao/BalaoPensamento";
 import type { InterrogacaoStoryboard } from "./components/balao/Interrogacao";
 import type { PosteStoryboard } from "./components/cenarios/Poste";
 import type { CarroStoryboard } from "./components/cenarios/Carro";
+import type { PortaStoryboard } from "./components/cenarios/Porta";
 import type { VinhetaStoryboard } from "./components/vinheta/Vinheta";
 import type { FolhaVentoStoryboard } from "./components/cenarios/FolhaVento";
 import type { GatoStoryboard } from "./components/personagens/Gato";
@@ -67,7 +70,8 @@ export type CenaPapelStoryboard = CenaBase & { cenario: "papel" };
 export type CenaRuaStoryboard = CenaBase & {
   cenario: "rua";
   rua: RuaStoryboard;
-  pacote: PacoteStoryboard;
+  /** Pacote encostado na parede (ep. 1); ausente = rua sem pacote. */
+  pacote?: PacoteStoryboard;
   teo: BonecoStoryboard;
   /** Titulo fixo na tela (fora da camera). */
   titulo?: TituloStoryboard;
@@ -84,6 +88,31 @@ export type CenaRuaStoryboard = CenaBase & {
   folhasVento?: FolhaVentoStoryboard[];
   /** Carros passando no asfalto (o mais perto da camera). */
   carros?: CarroStoryboard[];
+  /** Porta na parede (casa do Teo, ep. 2). */
+  porta?: PortaStoryboard;
+  /** Perseguidores na calcada, atras do Teo (lista de tras para a frente). */
+  perseguidores?: PerseguidorStoryboard[];
+  /**
+   * Desenhos riscados na rua (ex.: na parede). `maoDoTeo`: o Teo risca com a mao
+   * direita da tela (a mao vai ate o lapis e o lapis da mao some enquanto risca).
+   * Um nome que nao esta no catalogo nao desenha nada (peca ainda por fazer).
+   */
+  desenhos?: {
+    nome: string;
+    config: DesenhoStoryboard;
+    maoDoTeo?: boolean;
+    /** true = no chao NA FRENTE do Teo (mais perto da camera): desenhado por cima dele. */
+    naFrente?: boolean;
+  }[];
+  /** Cascas de banana reais (saem de um desenho no chao, na frente do Teo). */
+  bananas?: BananaRealStoryboard[];
+  /** Skate real (sai de um desenho na parede; o Teo anda nele). */
+  skate?: SkateStoryboard;
+  /**
+   * Paralaxe: a partir de `desde` a parede (tijolos) passa mais rapido que o
+   * Teo: anda `fator` x a distancia que ele percorre, no sentido contrario.
+   */
+  paralaxe?: { desde: number; fator: number };
 };
 
 // Quarto do Teo (ep. 1, cenas 3 a 6): parede com janela, mesa, folha. As pecas
@@ -97,6 +126,8 @@ export type CenaQuartoStoryboard = CenaBase & {
   janela: JanelaStoryboard;
   /** Na janela, la fora (coordenadas do palco). null/ausente = rua vazia. */
   perseguidor?: PerseguidorStoryboard | null;
+  /** Varios perseguidores na janela (ep. 2); lista de tras para a frente. */
+  perseguidores?: PerseguidorStoryboard[];
   /** Desenho riscado na folha; a mao direita do Teo segue a pegada do lapis. */
   desenho?: { nome: NomeDesenho; config: DesenhoStoryboard };
   maca?: {

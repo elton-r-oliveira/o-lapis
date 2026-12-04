@@ -245,7 +245,23 @@ export const BonecoVisual: React.FC<{
   separacao?: boolean;
   /** Objeto na mao direita da tela (ver Braco.naMao). */
   naMaoD?: (rotacaoAntebracoGraus: number) => React.ReactNode;
-}> = ({ estado, id, camada = "tudo", alvoMaoD, separacao = true, naMaoD }) => {
+  /** true = braco esquerdo da tela desenhado NA FRENTE da cabeca (mao na boca). */
+  maoENaFrente?: boolean;
+  /** Corrida de lado: os dois joelhos dobram para este lado (+1/-1, no boneco). Ausente = para fora. */
+  joelhos?: 1 | -1;
+  /** Algo preso a cabeca (ex.: suor), origem no centro dela; recebe a rotacao acumulada (graus) e o raio. */
+  naCabeca?: (rotacaoGraus: number, raio: number) => React.ReactNode;
+}> = ({
+  estado,
+  id,
+  camada = "tudo",
+  alvoMaoD,
+  separacao = true,
+  naMaoD,
+  maoENaFrente = false,
+  joelhos,
+  naCabeca,
+}) => {
   const corpo = camada !== "bracos";
   const uid = React.useId();
   const clipTronco = `${id}-tronco-${camada}-${uid}`.replace(
@@ -291,6 +307,17 @@ export const BonecoVisual: React.FC<{
     };
   }
 
+  const bracoE = (
+    <Braco
+      clipSeparacao={separacao ? clipTronco : null}
+      ombro={{ x: -ombroX, y: ombroY }}
+      angulo={pose.ombroE}
+      dobra={pose.cotoveloE}
+      lado={-1}
+      cor={corRoupa}
+    />
+  );
+
   return (
     <g transform={`scale(${deformacao[0]} ${deformacao[1]})`}>
       {corpo ? (
@@ -299,12 +326,12 @@ export const BonecoVisual: React.FC<{
           <Perna
             quadril={{ x: quadril.x - PR.quadrilLargura, y: quadril.y }}
             pe={{ x: pose.peEX, y: -pose.peEY }}
-            lado={-1}
+            lado={joelhos ?? -1}
           />
           <Perna
             quadril={{ x: quadril.x + PR.quadrilLargura, y: quadril.y }}
             pe={{ x: pose.peDX, y: -pose.peDY }}
-            lado={1}
+            lado={joelhos ?? 1}
           />
           <rect
             x={quadril.x - PR.quadrilLargura - PR.cos.folgaX}
@@ -339,14 +366,7 @@ export const BonecoVisual: React.FC<{
             <clipPath id={clipTronco}>
               <path d={dTronco} />
             </clipPath>
-            <Braco
-              clipSeparacao={separacao ? clipTronco : null}
-              ombro={{ x: -ombroX, y: ombroY }}
-              angulo={pose.ombroE}
-              dobra={pose.cotoveloE}
-              lado={-1}
-              cor={corRoupa}
-            />
+            {maoENaFrente ? null : bracoE}
             <Braco
               clipSeparacao={separacao ? clipTronco : null}
               ombro={{ x: ombroX, y: ombroY }}
@@ -369,9 +389,11 @@ export const BonecoVisual: React.FC<{
             >
               <Cabeca rosto={rosto} cabelo={cabelo} id={id} />
               {fig ? <Chapeu virar={fig.virar} /> : null}
+              {naCabeca?.(pose.tronco + pose.cabeca, PR.cabecaRaio)}
             </g>
           </g>
         ) : null}
+        {bracos && maoENaFrente ? bracoE : null}
       </g>
     </g>
   );

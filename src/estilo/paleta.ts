@@ -33,6 +33,12 @@ export const PALETA = {
   realPolpaSombra: "#dcbb6a",
   realMiolo: "#ead08a",
   realSemente: "#5b3720",
+  // real AMARELO (casca de banana, ep. 2): base escura, tom do meio, luz e a
+  // parte de dentro da casca (mais clara); a ponta do cabinho usa realSemente.
+  realAmarelo: "#f2c440",
+  realAmareloEscuro: "#d19a1c",
+  realAmareloClaro: "#f9e07a",
+  realAmareloDentro: "#fbefc0",
 } as const;
 
 export type CorPaleta = keyof typeof PALETA;
