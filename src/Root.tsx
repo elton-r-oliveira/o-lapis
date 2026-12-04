@@ -1,76 +1,90 @@
-import { Composition } from "remotion";
-import { Canal327Composition } from "./Canal327";
-import { TesteMascote } from "./cenas/TesteMascote";
-import { TesteSala } from "./cenas/TesteSala";
-import { TesteCrianca } from "./cenas/TesteCrianca";
-import { TesteMascoteAnimado } from "./cenas/TesteMascoteAnimado";
-import { TesteTelaNova } from "./cenas/TesteTelaNova";
-import { TesteSombrio } from "./cenas/TesteSombrio";
-import { TesteReflexo } from "./cenas/TesteReflexo";
+import React from "react";
+import { Composition, Folder } from "remotion";
+import { EpisodioComposition } from "./Episodio";
+import { FichaPoses, FichaRosto } from "./laboratorio/Fichas";
+import { TESTE_BONECO_PADRAO, TesteBoneco } from "./laboratorio/TesteBoneco";
+import { TESTE_CABELO_PADRAO } from "./laboratorio/TesteCabelo";
+import { TESTE_TRACO_PADRAO, TesteTraco } from "./laboratorio/TesteTraco";
+import { TESTE_MESA_PADRAO, TesteMesa } from "./laboratorio/TesteMesa";
+import { ComparaFontesVinheta } from "./laboratorio/ComparaFontesVinheta";
+import {
+  metadataTesteVinheta,
+  TESTE_VINHETA_PADRAO,
+  TesteVinheta,
+} from "./laboratorio/TesteVinheta";
+
+// Episodios registrados: cada um le public/<pasta>/storyboard.json.
+// Entra aqui quando o storyboard do episodio existir.
+const EPISODIOS: { id: string; pasta: string }[] = [
+  { id: "Ep1", pasta: "episodios/ep1" },
+];
+
+const FORMATO = { fps: 30, width: 1080, height: 1920 } as const;
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Canal327Composition />
-      <Composition
-        id="TesteMascote"
-        component={TesteMascote}
-        durationInFrames={150}
-        fps={30}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="TesteSala"
-        component={TesteSala}
-        durationInFrames={30}
-        fps={30}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="TesteCrianca"
-        component={TesteCrianca}
-        durationInFrames={60}
-        fps={30}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="TesteMascoteAnimado"
-        component={TesteMascoteAnimado}
-        durationInFrames={150}
-        fps={30}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="TesteTelaNova"
-        component={TesteTelaNova}
-        durationInFrames={30}
-        fps={30}
-        width={1080}
-        height={1920}
-        defaultProps={{ variante: "arcoIris" as const, guia: false }}
-      />
-      <Composition
-        id="TesteReflexo"
-        component={TesteReflexo}
-        durationInFrames={30}
-        fps={30}
-        width={1080}
-        height={1920}
-        defaultProps={{ variante: "silhueta" as const }}
-      />
-      <Composition
-        id="TesteSombrio"
-        component={TesteSombrio}
-        durationInFrames={150}
-        fps={30}
-        width={1080}
-        height={1920}
-        defaultProps={{}}
-      />
+      {EPISODIOS.map((ep) => (
+        <EpisodioComposition key={ep.id} id={ep.id} pasta={ep.pasta} />
+      ))}
+      <Folder name="laboratorio">
+        <Composition
+          id="FichaRosto"
+          component={FichaRosto}
+          durationInFrames={1}
+          {...FORMATO}
+        />
+        <Composition
+          id="FichaPoses"
+          component={FichaPoses}
+          durationInFrames={1}
+          {...FORMATO}
+        />
+        <Composition
+          id="TesteBoneco"
+          component={TesteBoneco}
+          durationInFrames={13 * 30}
+          {...FORMATO}
+          defaultProps={TESTE_BONECO_PADRAO}
+        />
+        <Composition
+          id="TesteCabelo"
+          component={TesteBoneco}
+          durationInFrames={10 * 30}
+          {...FORMATO}
+          defaultProps={TESTE_CABELO_PADRAO}
+        />
+        <Composition
+          id="TesteTraco"
+          component={TesteTraco}
+          durationInFrames={Math.round(10.5 * 30)}
+          {...FORMATO}
+          defaultProps={TESTE_TRACO_PADRAO}
+        />
+        <Composition
+          id="TesteMesa"
+          component={TesteMesa}
+          durationInFrames={10 * 30}
+          {...FORMATO}
+          defaultProps={TESTE_MESA_PADRAO}
+        />
+        <Composition
+          id="TesteVinheta"
+          component={TesteVinheta}
+          durationInFrames={4 * 30}
+          {...FORMATO}
+          defaultProps={TESTE_VINHETA_PADRAO}
+          calculateMetadata={metadataTesteVinheta}
+        />
+        <Composition
+          id="ComparaFontesVinheta"
+          component={ComparaFontesVinheta}
+          durationInFrames={4 * 30}
+          {...FORMATO}
+          defaultProps={TESTE_VINHETA_PADRAO}
+          calculateMetadata={metadataTesteVinheta}
+        />
+      </Folder>
     </>
   );
 };

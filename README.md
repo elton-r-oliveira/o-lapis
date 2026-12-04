@@ -1,54 +1,17 @@
-# Remotion video
+# O Lápis (título de trabalho)
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Série de curtas animados 2D, vertical 9:16 (1080x1920, 30fps), feita com Remotion + SVG.
 
-Welcome to your Remotion project!
+- Regras do projeto: `CLAUDE.md`
+- Estilo e regras da série: `HISTORIA.md` · premissa: `premissa-historia.md`
+- Paleta: `src/estilo/paleta.ts`
+- Episódios: `public/episodios/<ep>/` (`storyboard.json`, `timestamps.json`, narração)
 
-## Commands
-
-**Install Dependencies**
+## Comandos
 
 ```console
-npm i --loglevel=error
+npm i --loglevel=error   # instalar
+npm run dev              # Remotion Studio
+npm run lint             # eslint + tsc
+npx remotion render <id> # renderizar
 ```
-
-**Start Preview**
-
-```console
-npm run dev
-```
-
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).

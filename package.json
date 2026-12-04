@@ -1,7 +1,7 @@
 {
-  "name": "animações",
+  "name": "o-lapis",
   "version": "1.0.0",
-  "description": "My Remotion video",
+  "description": "O Lapis: serie de curtas animados 2D (9:16)",
   "repository": {},
   "license": "UNLICENSED",
   "engines": {
@@ -9,18 +9,19 @@
   },
   "private": true,
   "dependencies": {
-    "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "4.0.548",
-    "@remotion/three": "^4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/layout-utils": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "@remotion/noise": "4.0.548",
+    "@remotion/paths": "4.0.548",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.548",
-    "three": "^0.187.0"
+    "remotion": "4.0.548"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.548",
     "@types/react": "19.3.0",
-    "@types/three": "^0.187.0",
     "@types/web": "0.0.166",
     "eslint": "10.15.0",
     "prettier": "3.8.1",

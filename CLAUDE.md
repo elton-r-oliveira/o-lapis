@@ -1,30 +1,29 @@
-# Projeto: Canal 327 (curtas animados, 9:16)
+# Projeto: curtas animados 2D (9:16)
+
+Série atual: **O Lápis** (título de trabalho). Tudo o que é específico da série
+(estilo, personagens, regras de movimento e câmera) está em `HISTORIA.md`.
+**Leia `HISTORIA.md` antes de qualquer trabalho visual.**
 
 ## Stack
-Remotion + Three.js (@react-three/fiber, @remotion/three) + TypeScript.
-Formato: 1080x1920, 30fps.
-
-## Estilo visual (regras fixas)
-1. Paleta: azul-marinho, preto e amarelo (amarelo só como destaque). Nenhuma outra cor.
-   Exceção: o cenário do programa infantil dentro da tela da TV pode usar cores suaves
-   extras, sempre em formas chapadas (flat, sem gradiente nem textura).
-2. Materiais flat (MeshBasicMaterial ou toon), sem textura, sem sombra realista.
-3. Personagens: formas geométricas simples, proporções iguais em todas as cenas.
-4. Cenário: poucos objetos, só o que importa pra história.
-5. Expressões: olhos e boca com 3-4 estados trocáveis, sempre legíveis.
-6. Movimento: rápido, sempre ANTES da fala correspondente.
-   Exceção: movimentos de espera (idle) — respiração, balanço do corpo, aceno sem fala
-   correspondente — são lentos e contínuos. Tempos e amplitudes vêm do storyboard.json.
-   Cenas sentadas ("cenario-muda" depois que as mãos descem, "reflexo"): o mascote fica
-   IMÓVEL de propósito — sem respiração, balanço, aceno nem inclinação animada; pose congelada
-   e inclinacaoCabeca fixa. Isso é controlado por cena no storyboard.json (amplitudes 0 ou sem
-   `animacao`), nunca fixo no componente. Na "reflexo" só a prop `sombrio` muda.
-7. Câmera: nunca parada; movimento lento e contínuo.
+Remotion + SVG + TypeScript. Formato: 1080x1920, 30fps.
+Pacotes de animação: `remotion` (spring, interpolate, random), `@remotion/paths`
+(evolvePath, interpolatePath, getLength, getPointAtLength), `@remotion/noise`.
 
 ## Regras técnicas
-- Todo timing vem de `public/timestamps.json` (tempo por palavra). Nunca hardcode.
-- A história é descrita em `public/storyboard.json`; os componentes só leem esse arquivo.
-- Cada personagem/objeto é um componente reutilizável em `src/components/`.
+- Cores: só os tokens de `src/estilo/paleta.ts`. Nenhum hex fora desse arquivo.
+- Todo timing vem de `public/episodios/<ep>/timestamps.json` (tempo por palavra).
+  No storyboard, instantes são segundos da cena ou referência a palavra
+  (`{ "palavra": 12, "texto": "lápis", "antes": 0.3 }`, ver `src/animacao/timestamps.ts`).
+  Nunca hardcode tempo em componente.
+- A história de cada episódio está em `public/episodios/<ep>/storyboard.json`;
+  os componentes só leem esse arquivo (já resolvido por `src/storyboard.ts`).
+- Animação determinística: tudo é função do frame. Nada de `Math.random`, `Date`,
+  estado entre frames ou CSS animation. Aleatório só com `random(semente)` ou `noise2D`.
+- Cada personagem/objeto é um componente reutilizável em `src/components/`;
+  utilitários de animação em `src/animacao/`.
+- Composições de teste ficam em `src/laboratorio/`, dentro de `<Folder name="laboratorio">`.
+- Personagens e desenhos são ORIGINAIS: nunca copiar ou imitar personagem existente.
+- `npm run lint` (eslint + tsc) precisa passar.
 
 ## Fluxo
 roteiro → narração (ElevenLabs) → timestamps → storyboard.json → componentes → render

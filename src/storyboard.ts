@@ -1,141 +1,139 @@
 import { staticFile } from "remotion";
-import type { BalancoCamera, EasingCamera } from "./components/camera/CameraAproximacao";
-import type { ExpressaoCrianca } from "./components/personagens/Crianca";
-import type { AnimacaoMascote } from "./components/personagens/MascoteAnimado";
-import type { ExpressaoMascote, PoseMascote } from "./components/personagens/MascoteCoelho";
-import type { PALETA } from "./components/paleta";
-import type { CenarioTelaProps } from "./components/tela/CenarioTela";
+import {
+  carregarTimestamps,
+  ehRefPalavra,
+  Momento,
+  PalavraTempo,
+  segundosDaPalavra,
+} from "./animacao/timestamps";
+import type { BonecoStoryboard } from "./components/boneco/Boneco";
+import type { CameraStoryboard } from "./components/camera/Camera2D";
+import type { RuaStoryboard } from "./components/cenarios/Rua";
+import type { PacoteStoryboard } from "./components/objetos/Pacote";
+import type { TituloStoryboard } from "./components/tela/Titulo";
+import type {
+  FolhaStoryboard,
+  MesaStoryboard,
+} from "./components/cenarios/Mesa";
+import type { JanelaStoryboard } from "./components/cenarios/Janela";
+import type { PerseguidorStoryboard } from "./components/personagens/Perseguidor";
+import type { RealStoryboard } from "./components/objetos/MacaReal";
+import type { LapisMesaStoryboard } from "./components/objetos/LapisMesa";
+import type { DesenhoStoryboard } from "./components/traco/Desenho";
+import type { NomeDesenho } from "./desenhos";
+import type { BalaoPensamentoStoryboard } from "./components/balao/BalaoPensamento";
+import type { InterrogacaoStoryboard } from "./components/balao/Interrogacao";
+import type { PosteStoryboard } from "./components/cenarios/Poste";
+import type { CarroStoryboard } from "./components/cenarios/Carro";
+import type { VinhetaStoryboard } from "./components/vinheta/Vinheta";
+import type { FolhaVentoStoryboard } from "./components/cenarios/FolhaVento";
+import type { GatoStoryboard } from "./components/personagens/Gato";
+import type { PassaroStoryboard } from "./components/personagens/Passaro";
+import type { PedestreStoryboard } from "./components/personagens/Pedestre";
 
-export type Vec3 = [number, number, number];
+// Storyboard de um episodio: public/episodios/<ep>/storyboard.json.
+// Os tipos abaixo sao o storyboard JA RESOLVIDO: todo Momento vira numero
+// (segundos relativos ao inicio da cena). No JSON, onde o tipo diz `number`
+// para um instante, pode vir uma referencia a palavra (ver animacao/timestamps).
 
-export type CorPaleta = keyof typeof PALETA;
-
-// Omit que preserva unioes discriminadas.
-type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
-
-export type CameraStoryboard = {
-  tipo: "aproximacao";
-  de: Vec3;
-  para: Vec3;
-  /** Para onde a camera olha no inicio. */
-  alvo: Vec3;
-  /** Para onde olha no fim (padrao: igual a `alvo`). */
-  alvoPara?: Vec3;
-  /** Campo de visao vertical, em graus (padrao 40). */
-  fov?: number;
-  easing?: EasingCamera;
-  balanco?: BalancoCamera;
-  /** Segundos (relativos a cena) em que a aproximacao comeca (padrao 0). */
-  inicioSegundos?: number;
-};
-
-/** Camera parada (so quando pedido explicitamente; ver regra 7 do CLAUDE.md). */
-export type CameraFixaStoryboard = {
-  tipo: "fixa";
-  posicao: Vec3;
-  alvo: Vec3;
-  /** Campo de visao vertical, em graus. */
-  fov: number;
-};
-
-// O que aparece na tela da TV quando ela esta acesa.
-export type ConteudoTela =
-  | { tipo: "nenhum" }
-  | { tipo: "numero"; texto: string; cor: CorPaleta }
-  | { tipo: "programa"; numero: string }
-  | {
-      tipo: "mascote";
-      expressao: ExpressaoMascote;
-      inclinacaoCabeca: number;
-      /** Movimentos de espera (idle); ver excecao da regra 6 no CLAUDE.md. */
-      animacao?: AnimacaoMascote;
-      /** Deslocamento [x, y] no espaco da tela e pose; vale o ultimo cujo inicio ja passou.
-       *  Em pe, a origem sao os pes; sentado, e o assento. `escala` (padrao 1) multiplica o tamanho. */
-      posicoes?: {
-        aPartirDeSegundos: number;
-        x: number;
-        y: number;
-        pose?: PoseMascote;
-        escala?: number;
-        /** false = mascote some a partir daqui (padrao true). */
-        visivel?: boolean;
-      }[];
-      /** Rosto sombrio (0 a 1): valor fixo ou rampa de `de` a `para` entre
-       *  inicioSegundos e fimSegundos, com easing u^potencia (lento no comeco). */
-      sombrio?: number | SombrioStoryboard;
-      /** Fade de entrada (opacidade 0 -> 1 com easing u^potencia: quase nada no comeco). */
-      entrada?: { inicioSegundos: number; duracaoSegundos: number; potencia: number };
-    };
-
-export type SombrioStoryboard = {
-  de: number;
-  para: number;
-  inicioSegundos: number;
-  fimSegundos: number;
-  potencia: number;
-};
-
-export type TelaStoryboard = {
-  /** Segundos (relativos ao inicio da cena) em que a tela acende. null = desligada a cena toda. */
-  acendeEmSegundos: number | null;
-  /** Duracao do efeito de ligar do tubo (linha que abre na vertical). 0 = acende seco. */
-  efeitoAcenderSegundos: number;
-  /** Cor de fundo da tela acesa. */
-  fundo: CorPaleta;
-  conteudo: ConteudoTela;
-};
-
-export type CenaTVStoryboard = {
+type CenaBase = {
   id: string;
-  cenario: "tv-tubo";
   duracaoSegundos: number;
   camera: CameraStoryboard;
-  tela: TelaStoryboard;
+  /**
+   * Entrada da cena. Padrao: corte seco. "dissolver": esta cena aparece por
+   * cima da anterior em `segundos` (a anterior continua andando por baixo).
+   * Nao muda o tempo de nenhuma cena: a sincronia com a fala fica igual.
+   */
+  transicao?: { tipo: "dissolver"; segundos: number };
+  /**
+   * Efeitos sonoros RESERVADOS (ainda nao ha sistema de SFX: nada toca).
+   * Ficam no storyboard com o instante amarrado a palavra para a mixagem.
+   */
+  sons?: SomStoryboard[];
+  /**
+   * false = cena desligada: sai do episodio (nao conta no tempo). So para cenas
+   * sem fala, como a vinheta final.
+   */
+  ativa?: boolean;
 };
 
-export type TelaSalaStoryboard = {
-  /** Plano de cor atras do conteudo (o programa ja traz o proprio fundo). */
-  fundo?: CorPaleta;
-  conteudo: ConteudoTela;
-  /** Fracao da altura da tela, embaixo, reservada a legenda (so cor lisa escura). */
-  margemLegenda?: number;
-  /** Cenarios atras do mascote; vale o ultimo cujo inicio ja passou. */
-  cenarios?: (DistributiveOmit<CenarioTelaProps, "margemLegenda"> & { aPartirDeSegundos: number })[];
-  /** Flash de estatica cobrindo a tela. */
-  estatica?: { inicioSegundos: number; frames: number };
-  /** Efeito de TV de tubo desligando (imagem vira linha e depois ponto). */
-  desligar?: { inicioSegundos: number; duracaoSegundos: number; fracaoLinha: number };
-  /** A partir deste instante a TV fica desligada (sem brilho; so reflexo na tela). */
-  tvDesligadaAPartirDeSegundos?: number;
-  /** Numeros no balao de fala, um por vez, em ritmo constante. */
-  contagem?: { de: number; ate: number; inicioSegundos: number; intervaloSegundos: number };
+export type SomStoryboard = { em: number; nome: string; nota?: string };
+
+// Papel liso: cena vazia (fundo da serie). Novos cenarios entram na uniao.
+export type CenaPapelStoryboard = CenaBase & { cenario: "papel" };
+
+// Rua: parede, calcada, pacote e o Teo (ep. 1, cenas 1 e 2).
+export type CenaRuaStoryboard = CenaBase & {
+  cenario: "rua";
+  rua: RuaStoryboard;
+  pacote: PacoteStoryboard;
+  teo: BonecoStoryboard;
+  /** Titulo fixo na tela (fora da camera). */
+  titulo?: TituloStoryboard;
+  /** "?" de duvida acima da cabeca do Teo (na frente dele, dentro da camera). */
+  interrogacoes?: InterrogacaoStoryboard[];
+  /**
+   * Vida na rua (todos opcionais). Pedestres: silhueta chapada sem rosto, na
+   * altura do Teo, na mesma calcada, ATRAS dele.
+   */
+  pedestres?: PedestreStoryboard[];
+  gatos?: GatoStoryboard[];
+  postes?: PosteStoryboard[];
+  passaros?: PassaroStoryboard[];
+  folhasVento?: FolhaVentoStoryboard[];
+  /** Carros passando no asfalto (o mais perto da camera). */
+  carros?: CarroStoryboard[];
 };
 
-// Sala: crianca de costas no sofa assistindo a TV ligada.
-export type CenaSalaStoryboard = {
-  id: string;
-  cenario: "sala";
-  duracaoSegundos: number;
-  camera: CameraStoryboard | CameraFixaStoryboard;
-  tela: TelaSalaStoryboard;
-  /** Ausente = a crianca nao aparece na cena. */
-  crianca?: { expressao: ExpressaoCrianca };
+// Quarto do Teo (ep. 1, cenas 3 a 6): parede com janela, mesa, folha. As pecas
+// opcionais ligam/desligam por cena: o desenho sendo riscado (e a magia), a
+// maca real (na mesa, na mao, mordida), o lapis deitado (que encolhe), o
+// perseguidor na janela e o corte para a tela escura.
+export type CenaQuartoStoryboard = CenaBase & {
+  cenario: "quarto";
+  mesa: MesaStoryboard;
+  folha: FolhaStoryboard;
+  janela: JanelaStoryboard;
+  /** Na janela, la fora (coordenadas do palco). null/ausente = rua vazia. */
+  perseguidor?: PerseguidorStoryboard | null;
+  /** Desenho riscado na folha; a mao direita do Teo segue a pegada do lapis. */
+  desenho?: { nome: NomeDesenho; config: DesenhoStoryboard };
+  maca?: {
+    /** Posicao e escala vem do desenho de onde a maca saiu. */
+    desenho: DesenhoStoryboard;
+    real: RealStoryboard;
+    /** A maca sai da mesa e vai para a mao direita do Teo. */
+    naMao?: { em: number; deslocamento: { x: number; y: number } };
+    /** A partir deste instante a maca esta mordida. */
+    mordidaEm?: number;
+  };
+  lapisMesa?: LapisMesaStoryboard;
+  teo: BonecoStoryboard;
+  /** Balao de pensamento do Teo (na frente de tudo dentro da camera). */
+  pensamento?: BalaoPensamentoStoryboard;
+  /** Tela escura (grafiteEscuro) a partir deste instante. */
+  pretoEm?: number;
 };
 
-// Uniao de todos os tipos de cena. Novos cenarios entram aqui.
-export type CenaStoryboard = CenaTVStoryboard | CenaSalaStoryboard;
+// Vinheta final (titulo escrito a lapis). Sem fala: instantes em segundos da cena.
+export type CenaVinhetaStoryboard = CenaBase & {
+  cenario: "vinheta";
+  vinheta: VinhetaStoryboard;
+};
+
+export type CenaStoryboard =
+  | CenaVinhetaStoryboard
+  | CenaPapelStoryboard
+  | CenaRuaStoryboard
+  | CenaQuartoStoryboard;
 
 export type Storyboard = {
   fps: number;
   largura: number;
   altura: number;
-  /**
-   * Blocos de layout compartilhados entre cenas (ex.: a mesma sala miniatura na
-   * "cenario-muda" e no "reflexo"). Um cenario da tela com `"disposicao": "<nome>"`
-   * recebe o bloco como base do `layout`; o que o proprio `layout` traz
-   * (cores, rodape, camada...) e mesclado por cima. Ver resolverDisposicoes.
-   */
-  disposicoes?: Record<string, Record<string, unknown>>;
+  /** Arquivo de audio da narracao, relativo a pasta do episodio. */
+  narracao?: string;
   cenas: CenaStoryboard[];
 };
 
@@ -143,8 +141,8 @@ type Objeto = Record<string, unknown>;
 const ehObjeto = (v: unknown): v is Objeto =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 
-// Mescla profunda: `por cima` vence; objetos sao mesclados campo a campo.
-const mesclar = (base: Objeto, porCima: Objeto): Objeto => {
+/** Mescla profunda: `porCima` vence; objetos sao mesclados campo a campo. */
+export const mesclar = (base: Objeto, porCima: Objeto): Objeto => {
   const r: Objeto = { ...base };
   for (const [k, v] of Object.entries(porCima)) {
     r[k] = ehObjeto(v) && ehObjeto(r[k]) ? mesclar(r[k] as Objeto, v) : v;
@@ -152,43 +150,80 @@ const mesclar = (base: Objeto, porCima: Objeto): Objeto => {
   return r;
 };
 
+// Troca toda referencia a palavra por segundos relativos a cena.
+const resolverMomentos = (
+  v: unknown,
+  inicioCena: number,
+  palavras: PalavraTempo[],
+): unknown => {
+  if (ehRefPalavra(v)) return segundosDaPalavra(v, palavras) - inicioCena;
+  if (Array.isArray(v))
+    return v.map((x) => resolverMomentos(x, inicioCena, palavras));
+  if (ehObjeto(v)) {
+    const r: Objeto = {};
+    for (const [k, x] of Object.entries(v))
+      r[k] = resolverMomentos(x, inicioCena, palavras);
+    return r;
+  }
+  return v;
+};
+
 /**
- * Troca cada `disposicao` dos cenarios da tela pelo bloco de
- * `storyboard.disposicoes`, mesclado com o `layout` do cenario. Os numeros
- * do bloco estao no espaco da tela (escala = unidades da tela por unidade da
- * Sala); no tipo "sala" a `escala` geral fica 1 se o layout nao disser outra.
+ * Resolve as cenas em ordem. A duracao de cada cena vem de `duracaoSegundos`
+ * (numero) ou de `fim` (Momento ABSOLUTO: numero = segundos no episodio, ou
+ * referencia a palavra). Depois disso todo Momento dentro da cena vira
+ * segundos relativos ao inicio dela.
  */
-export const resolverDisposicoes = (sb: Storyboard): Storyboard => {
-  const blocos = sb.disposicoes ?? {};
-  return {
-    ...sb,
-    cenas: sb.cenas.map((cena) => {
-      const tela = (cena as Objeto).tela as Objeto | undefined;
-      const cenarios = tela?.cenarios as Objeto[] | undefined;
-      if (!tela || !cenarios) return cena;
-      return {
-        ...cena,
-        tela: {
-          ...tela,
-          cenarios: cenarios.map((c) => {
-            const nome = c.disposicao;
-            if (typeof nome !== "string") return c;
-            const bloco = blocos[nome];
-            if (!bloco) throw new Error(`storyboard: disposicao "${nome}" nao existe`);
-            const base = c.tipo === "sala" ? { escala: 1, ...bloco } : bloco;
-            const { disposicao: _d, ...resto } = c;
-            return { ...resto, layout: mesclar(base, (c.layout as Objeto) ?? {}) };
-          }),
-        },
-      } as CenaStoryboard;
-    }),
-  };
+export const resolverStoryboard = (
+  bruto: Objeto,
+  palavras: PalavraTempo[],
+  incluirDesligadas = false,
+): Storyboard => {
+  // cenas desligadas (`ativa: false`) saem antes de contar o tempo
+  const cenas = ((bruto.cenas as Objeto[]) ?? []).filter(
+    (c) => incluirDesligadas || c.ativa !== false,
+  );
+  let inicio = 0;
+  const resolvidas = cenas.map((cena) => {
+    const { fim, ...resto } = cena as Objeto & { fim?: Momento };
+    let duracao: number;
+    if (typeof resto.duracaoSegundos === "number") {
+      duracao = resto.duracaoSegundos;
+    } else if (fim !== undefined) {
+      const fimAbs =
+        typeof fim === "number" ? fim : segundosDaPalavra(fim, palavras);
+      duracao = fimAbs - inicio;
+    } else {
+      throw new Error(
+        `storyboard: cena "${String(resto.id)}" sem duracaoSegundos nem fim`,
+      );
+    }
+    if (duracao <= 0)
+      throw new Error(
+        `storyboard: cena "${String(resto.id)}" com duracao <= 0`,
+      );
+    const r = resolverMomentos(
+      { ...resto, duracaoSegundos: duracao },
+      inicio,
+      palavras,
+    );
+    inicio += duracao;
+    return r as CenaStoryboard;
+  });
+  return { ...(bruto as unknown as Storyboard), cenas: resolvidas };
 };
 
 export const duracaoCenaFrames = (cena: CenaStoryboard, fps: number): number =>
   Math.max(1, Math.round(cena.duracaoSegundos * fps));
 
-export const carregarStoryboard = async (): Promise<Storyboard> => {
-  const res = await fetch(staticFile("storyboard.json"));
-  return resolverDisposicoes((await res.json()) as Storyboard);
+export const carregarStoryboard = async (
+  pasta: string,
+  incluirDesligadas = false,
+): Promise<Storyboard> => {
+  const res = await fetch(staticFile(`${pasta}/storyboard.json`));
+  if (!res.ok)
+    throw new Error(`storyboard: ${pasta}/storyboard.json nao encontrado`);
+  const bruto = (await res.json()) as Objeto;
+  const palavras = await carregarTimestamps(pasta);
+  return resolverStoryboard(bruto, palavras, incluirDesligadas);
 };

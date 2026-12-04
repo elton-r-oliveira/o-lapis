@@ -1,0 +1,40 @@
+// Paleta da serie. UNICO lugar do projeto com valores de cor.
+// Componentes e storyboard usam sempre o NOME do token (ver HISTORIA.md).
+//
+// Camadas:
+//  - mundo: papel creme + grafite cinza;
+//  - personagens: cabeca branca com contorno de grafite;
+//  - magico: o instante da magia (o desenho fervendo), na cor viva da serie (vermelho);
+//  - real: o objeto de verdade que o desenho vira (so objetos criados pelo lapis),
+//    por fora (casca, folha) e por dentro (polpa, miolo, sementes).
+// A cor viva da serie e o VERMELHO da maca real: magico usa os mesmos valores.
+const VERMELHO = "#d63a3a";
+const VERMELHO_ESCURO = "#9e2430";
+export const PALETA = {
+  // mundo
+  papel: "#f3ecd9",
+  papelSombra: "#e4d9bf",
+  grafiteClaro: "#9a978f",
+  grafite: "#55534f",
+  grafiteEscuro: "#2c2b29",
+  // personagens
+  branco: "#ffffff",
+  // magico: cor viva da serie (igual ao vermelho real)
+  magico: VERMELHO,
+  magicoEscuro: VERMELHO_ESCURO,
+  // real: objetos que o lapis tornou reais (macã). Tons chapados de volume.
+  realVermelho: VERMELHO,
+  realVermelhoEscuro: VERMELHO_ESCURO,
+  realVermelhoClaro: "#f0786a",
+  realFolha: "#5e9a48",
+  // real POR DENTRO (mordida): polpa creme, mais amarelada que o papel para nao
+  // ler como "papel"; sombra da polpa (profundidade), miolo e sementes.
+  realPolpa: "#f8e3a0",
+  realPolpaSombra: "#dcbb6a",
+  realMiolo: "#ead08a",
+  realSemente: "#5b3720",
+} as const;
+
+export type CorPaleta = keyof typeof PALETA;
+
+export const cor = (nome: CorPaleta): string => PALETA[nome];
