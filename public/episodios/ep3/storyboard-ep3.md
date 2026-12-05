@@ -381,3 +381,9 @@ O vermelho `magico` aparece só no instante da magia da porta e da maçaneta.
   inclinação e respiração (olhar de alguém, não foto da porta).
 - A porta agora começa a abrir em +2,7, ainda dentro da primeira pessoa (a fresta mostra o rascunho); o plano aberto
   volta em +2,95, com a porta já aberta e ele entrando.
+
+### Correção: o lápis saía da mão ao riscar a porta
+- A porta (250 × 600 px na parede) passa do alcance do braço do Téo: no topo, no pé e no lado direito a mão parava no
+  limite e o lápis seguia sozinho. Agora o `Boneco` tem `alcanceAutomatico` (ligado no Téo da cena 3): quando a mão é
+  puxada para fora do alcance, o corpo acompanha (inclina o tronco para o lado do ponto, agacha para alvos baixos, sobe
+  na ponta dos pés para alvos altos), sempre função do alvo no tempo. Desligado por padrão (ep1/ep2 não mudam).

@@ -2334,7 +2334,8 @@
             "quiquePx": 3,
             "quadrilPx": 3
           }
-        ]
+        ],
+        "alcanceAutomatico": true
       },
       "sons": [
         {

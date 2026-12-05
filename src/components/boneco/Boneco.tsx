@@ -14,6 +14,7 @@ import { ciclo, suave } from "../../animacao/tempo";
 import { InicioCenaSegundos } from "../../tempoCena";
 import { PontaLapis } from "../traco/PontaLapis";
 import { BonecoVisual, CamadaBoneco } from "./BonecoVisual";
+import { PROPORCOES } from "./proporcoes";
 import {
   ConfigMarcha,
   corpoFluido,
@@ -194,6 +195,13 @@ export type BonecoStoryboard = {
   joelhosLado?: { de: number; ate: number; lado: 1 | -1 }[];
   /** Gotas de suor saindo da cabeca, para tras do movimento (intensidade no tempo). */
   suor?: SuorStoryboard;
+  /**
+   * true = quando a mao direita da tela e puxada para um ponto fora do alcance
+   * do braco (ex.: o lapis riscando algo grande), o corpo acompanha: inclina o
+   * tronco para o lado do ponto, agacha (alvo baixo) ou sobe na ponta dos pes
+   * (alvo alto). Continuo no tempo (funcao do alvo, sem estado).
+   */
+  alcanceAutomatico?: boolean;
   alcances?: {
     em: number;
     chegaSegundos: number;
@@ -739,6 +747,49 @@ export const Boneco: React.FC<{
     }
   }
 
+  // ---- alcance automatico: o corpo acompanha a mao quando o braco nao chega ----
+  let ergue = 0;
+  if (alcance && alcance.peso > 0 && b.alcanceAutomatico) {
+    const PR = PROPORCOES;
+    const ax =
+      (alcance.alvo.x - b.x - dxBoneco) / (b.escala * (b.espelhar ? -1 : 1));
+    const ay = (alcance.alvo.y - (b.y - quiqueAgora.px * b.escala)) / b.escala;
+    const oX = PR.tronco.meiaLarguraOmbros - PR.ombro.recuoX;
+    const oY = -PR.tronco.altura + PR.ombro.recuoY;
+    const ombroEm = (tronco: number, quadrilY: number) => {
+      const r = (tronco * Math.PI) / 180;
+      return {
+        x: pose.quadrilX + oX * Math.cos(r) - oY * Math.sin(r),
+        y: -PR.quadrilAltura + quadrilY + oX * Math.sin(r) + oY * Math.cos(r),
+      };
+    };
+    const alcanceBraco = (PR.braco + PR.antebraco) * 0.96;
+    const w = alcance.peso;
+    // 1. inclina o tronco para o lado do alvo
+    const o0 = ombroEm(pose.tronco, pose.quadrilY);
+    const dx0 = ax - o0.x;
+    const falta = Math.abs(dx0) - alcanceBraco * 0.75;
+    if (falta > 0) {
+      const graus =
+        (Math.asin(Math.min(1, falta / Math.abs(oY))) * 180) / Math.PI;
+      pose.tronco += Math.sign(dx0) * Math.min(35, graus) * w;
+    }
+    // 2. agacha (alvo baixo) ou sobe na ponta dos pes (alvo alto)
+    const o1 = ombroEm(pose.tronco, pose.quadrilY);
+    const dx = ax - o1.x;
+    const dy = ay - o1.y;
+    const d = Math.hypot(dx, dy);
+    const sobra = d - alcanceBraco;
+    if (sobra > 0) {
+      const vertical = Math.max(Math.abs(dy), 0.3 * d) / d;
+      if (dy > 0) {
+        pose.quadrilY += Math.min(175, sobra / vertical) * w;
+      } else {
+        ergue = Math.min(50, sobra / vertical) * w;
+      }
+    }
+  }
+
   // ---- lapis na mao (no referencial do antebraco) ----
   const L = b.lapisNaMao;
   // troca de comprimento valendo (o lapis encolheu num desenho)
@@ -790,7 +841,7 @@ export const Boneco: React.FC<{
 
   return (
     <g
-      transform={`translate(${b.x + dxBoneco} ${b.y - quiqueAgora.px * b.escala}) scale(${b.escala * (b.espelhar ? -1 : 1)} ${b.escala})`}
+      transform={`translate(${b.x + dxBoneco} ${b.y - (quiqueAgora.px + ergue) * b.escala}) scale(${b.escala * (b.espelhar ? -1 : 1)} ${b.escala})`}
     >
       <BonecoVisual
         id={b.semente}
@@ -836,7 +887,8 @@ export const Boneco: React.FC<{
                     (alcance.alvo.x - b.x - dxBoneco) /
                     (b.escala * (b.espelhar ? -1 : 1)),
                   y:
-                    (alcance.alvo.y - (b.y - quiqueAgora.px * b.escala)) /
+                    (alcance.alvo.y -
+                      (b.y - (quiqueAgora.px + ergue) * b.escala)) /
                     b.escala,
                 },
                 peso: alcance.peso,
