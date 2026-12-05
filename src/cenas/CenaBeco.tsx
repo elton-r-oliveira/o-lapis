@@ -111,10 +111,6 @@ export const CenaBeco: React.FC<{ cena: CenaBecoStoryboard }> = ({ cena }) => {
   const entrada = porta?.entrada;
   const teoEntrando = !!entrada && t >= entrada.inicio;
   const teoSumiu = !!porta && portaFechouAtras(porta, t);
-  // a folha aberta fica ATRAS do Teo (ele esta na soleira, mais perto da
-  // camera); so quando ela comeca a fechar ele ja esta la dentro, atras dela
-  const folhaNaFrente =
-    teoEntrando && !!porta?.fechar && t >= porta.fechar.em;
   let transformTeo: string | undefined;
   let recorte: React.ReactNode = null;
   const idRecorte = `vao-${cena.id}`;
@@ -128,19 +124,6 @@ export const CenaBeco: React.FC<{ cena: CenaBecoStoryboard }> = ({ cena }) => {
     const dy = (Math.min(b.y, chaoDaParede(cena.beco, pe.x)) - b.y) * u;
     const k = 1 + (entrada.escala - 1) * u;
     transformTeo = `translate(${pe.x} ${pe.y + dy}) scale(${k}) translate(${-pe.x} ${-pe.y})`;
-    // ja do outro lado: anda para o fundo do rascunho (diminui rumo ao
-    // horizonte, no meio do vao)
-    if (entrada.fundo && t > entrada.fim) {
-      const u2 = suave(
-        (t - entrada.fim) / Math.max(1e-3, entrada.fundo.ate - entrada.fim),
-      );
-      const k2 = 1 + (entrada.fundo.escala - 1) * u2;
-      const piv = {
-        x: pontoPorta(cena.beco, porta, 0.5, 0).x,
-        y: cena.beco.fuga.y,
-      };
-      transformTeo = `translate(${piv.x} ${piv.y}) scale(${k2}) translate(${-piv.x} ${-piv.y}) ${transformTeo}`;
-    }
     // visivel: antes da borda da folha, abaixo do pe da parede, e o vao
     const xBorda = pontoPorta(cena.beco, porta, 0.08, 0).x;
     const longe = 6000;
@@ -187,7 +170,7 @@ export const CenaBeco: React.FC<{ cena: CenaBecoStoryboard }> = ({ cena }) => {
             <PortaParedeReal
               beco={cena.beco}
               porta={porta}
-              parte={folhaNaFrente ? "fundo" : "tudo"}
+              parte={teoEntrando ? "fundo" : "tudo"}
             />
             {mac ? (
               <Desenho
@@ -220,7 +203,7 @@ export const CenaBeco: React.FC<{ cena: CenaBecoStoryboard }> = ({ cena }) => {
         ) : (
           <Boneco boneco={cena.teo} maoDireita={maoDireita} />
         )}
-        {porta && folhaNaFrente ? (
+        {porta && teoEntrando ? (
           <PortaParedeReal beco={cena.beco} porta={porta} parte="folha" />
         ) : null}
         {frente.map((p, k) => (
