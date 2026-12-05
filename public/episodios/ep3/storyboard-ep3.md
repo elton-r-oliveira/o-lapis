@@ -290,3 +290,50 @@ O vermelho `magico` aparece só no instante da magia da porta e da maçaneta.
 7. **Duração:** 48,2 s + 4 s (o roteiro pedia ~50 s). Quer mais tempo de silêncio no rascunho antes do apagador?
 8. **Braço esticado sincronizado sem atraso** na cena 1 (os três exatamente juntos, estranho de propósito), e com os
    atrasos de sempre no avanço da cena 3. Ok?
+
+
+---
+
+## Decisões do diretor na aprovação (e como ficou)
+
+1. **Abertura:** o Ep3 abre com o lápis ainda levantado (`levantaMao`, como o Ep2 terminou). O braço vai baixando de leve,
+   com mola `pesada`, enquanto ele olha: `ergueObjeto` em "parede", `examinaObjeto` em "lápis" e `encurralado` em "Depois" (o segundo).
+2. **(SUBSTITUÍDO, ver "Mesmo lugar do fim do Ep2") Parede alargada:** `beco.fundoX` 900 → 1110 em todas as cenas do beco. O Téo fica em x 720 e não anda em direção aos
+   perseguidores; a porta vai ser riscada à DIREITA dele (falta ajustar as posições da cena 3).
+3. **Fundo do rascunho:** token novo `rascunhoFundo` (cinza bem claro e frio).
+4. **Vinheta:** o lápis de 25 aparece sem ponta.
+5. **Paleta:** `realMadeira`, `realMadeiraEscura`, `realMadeiraClara` (a porta já usa). **Pose nova:** `ombrosCaidos`.
+
+### Implementado nas cenas 1 e 2
+- `exclamacao` virou `interrogacoes: [{ ..., "sinal": "!" }]` (o "?" do Ep1 ganhou a opção `sinal`; a CenaBeco mostra).
+- `bracosPerseguidores` virou o campo `braco` de cada perseguidor (`comprimentoPx` 170, chaves de `alcance`): o braço livre,
+  escondido atrás do casaco quando baixado, estica para o Téo.
+- Perseguidores: o do fundo lidera e os da frente vêm 60 e 120 px atrás. Líder em x 160 → 200 (cena 1), 200 → 230
+  (cena 2, um passo por segundo), 230 → 250 (cena 3, antes do avanço final). As mãos chegam perto do Téo sem tocar nele.
+- Câmera: cena 1 de {500, 1030, 1,0} a {560, 1040, 1,1}; cena 2 de {560, 1020, 1,05} a {600, 1010, 1,15}.
+
+### Revisão do início (pedido do diretor: "parece repetido, meio bugado")
+- O início refazia o fim do Ep2 (os três chegando devagar e o close do lápis de 140). Agora eles já estão perto e parados
+  (sem `caminhadas` na cena 1), sem close: uma aproximação contínua. O braço desce de `levantaMao` direto para
+  `examinaObjeto` (o lápis perto do rosto em "lápis") e abre em `encurralado` em "eles".
+- Na cena 2 ele não examina o lápis de novo (era a terceira vez); só o olhar passa por ele em "Faltava".
+- A câmera da cena 2 começa exatamente onde a da cena 1 termina (sem salto no corte).
+- Bug de 1 quadro: chaves "já valendo" com `em: 0` (braços esticados, virada dos perseguidores) começavam do zero no
+  primeiro quadro da cena e piscavam. Passaram para `em: -0.1`.
+
+### Mesmo lugar do fim do Ep2 (pedido do diretor)
+- O Ep3 começa EXATAMENTE onde o Ep2 terminou: beco com `fundoX` 900 de novo (o alargamento foi desfeito), o Téo em x 720
+  colado no canto, de frente para a parede do fundo (à direita), e é NESSA parede que ele vai riscar a porta (cena 3).
+- Perseguidores nas posições do fim do Ep2 (x 60 / 270 e 440; o do fundo 40 px atrás para o braço caber). Cada um estica
+  o braço só até quase encostar no Téo (`comprimentoPx` 283 / 167 / 80). Na cena 2 os dois da frente avançam 30 px.
+- A câmera abre no último plano do Ep2 ({510, 1025, 1,06}) e se aproxima até {590, 1018, 1,24} no fim da cena 2.
+
+### Chegada lenta e a porta na parede do fundo (pedido do diretor)
+- Cena 1: os três começam 150 px mais longe que no fim do Ep2 e vêm chegando BEM devagar (passo curto, ~10 px/s, juntos
+  com atrasos 0/0,05/0,09 s); em "eles" esticam o braço até a metade. Cena 2: continuam chegando (até as posições do fim
+  do Ep2) e o braço termina de esticar. Depois do "!", o Téo dá dois passos para a DIREITA (para a parede, longe deles).
+- Cena 3 = plano novo, virado para a parede que fecha o beco (`beco.fuga.x` −700: a parede fica mais de frente). Ele risca
+  a porta NA parede, em perspectiva (`portaParede`, componente `PortaParede`: batente, folha, painel de cima e de baixo),
+  o lápis encolhe de 140 para 40 durante o risco, e em "tinha" a folha ferve em vermelho e surge a PORTA VERMELHA real.
+- Ainda NÃO feito na cena 3 (campos guardados como `pendente_*`): a porta saindo da parede, a maçaneta riscada com a ponta
+  quebrando, o toco sem ponta e a entrada pela porta. Até lá, depois da porta ele fica parado ao lado dela.

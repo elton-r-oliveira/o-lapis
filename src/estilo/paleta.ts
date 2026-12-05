@@ -39,6 +39,13 @@ export const PALETA = {
   realAmareloEscuro: "#d19a1c",
   realAmareloClaro: "#f9e07a",
   realAmareloDentro: "#fbefc0",
+  // real MADEIRA (a porta, ep. 3): tom do meio, sombra e luz chapadas
+  realMadeira: "#b5763f",
+  realMadeiraEscura: "#7f4b25",
+  realMadeiraClara: "#d9a46a",
+  // mundo do RASCUNHO (ep. 3): o outro lado da folha, cinza bem claro e frio
+  // (nao e o creme do mundo comum); a cabeca branca do Teo continua legivel
+  rascunhoFundo: "#e3e7ec",
 } as const;
 
 export type CorPaleta = keyof typeof PALETA;

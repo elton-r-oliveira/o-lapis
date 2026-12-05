@@ -37,6 +37,11 @@ export const POSES = {
     quadrilX: -4, quadrilY: 4, peEX: -40, peEY: 0, peDX: 40, peDY: 0,
     tronco: 4, cabeca: 9, ombroE: -14, cotoveloE: 22, ombroD: 62, cotoveloD: 48,
   },
+  /** Desanimado: cabeca baixa, bracos largados rentes ao corpo, quadril um pouco caido. */
+  ombrosCaidos: {
+    quadrilX: 0, quadrilY: 8, peEX: -34, peEY: 0, peDX: 34, peDY: 0,
+    tronco: 2, cabeca: 16, ombroE: -3, cotoveloE: 2, ombroD: 3, cotoveloD: -2,
+  },
   levantaMao: {
     quadrilX: 0, quadrilY: 0, peEX: -40, peEY: 0, peDX: 42, peDY: 0,
     tronco: -3, cabeca: -5, ombroE: -14, cotoveloE: 10, ombroD: 162, cotoveloD: 14,

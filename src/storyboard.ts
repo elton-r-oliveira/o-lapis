@@ -30,6 +30,7 @@ import type { CarroStoryboard } from "./components/cenarios/Carro";
 import type { PortaStoryboard } from "./components/cenarios/Porta";
 import type { MuroObraStoryboard } from "./components/cenarios/MuroObra";
 import type { BecoStoryboard } from "./components/cenarios/Beco";
+import type { PortaParedeStoryboard } from "./components/cenarios/PortaParede";
 import type { VinhetaStoryboard } from "./components/vinheta/Vinheta";
 import type { FolhaVentoStoryboard } from "./components/cenarios/FolhaVento";
 import type { GatoStoryboard } from "./components/personagens/Gato";
@@ -157,6 +158,10 @@ export type CenaBecoStoryboard = CenaBase & {
   cenario: "beco";
   beco: BecoStoryboard;
   teo: BonecoStoryboard;
+  /** "?" de duvida ou "!" de ideia acima da cabeca (ep. 3). */
+  interrogacoes?: InterrogacaoStoryboard[];
+  /** Porta riscada pelo Teo na parede que fecha o beco, que vira real (ep. 3). */
+  portaParede?: PortaParedeStoryboard;
   /** Perseguidores (a cena ordena pela faixa do chao, `y`). */
   perseguidores?: PerseguidorStoryboard[];
   /** Tela escura (grafiteEscuro) a partir deste instante. */

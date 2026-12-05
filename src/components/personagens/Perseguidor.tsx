@@ -42,6 +42,15 @@ export type PerseguidorStoryboard = {
    * camera: o que tem dentro nunca aparece).
    */
   maleta?: { abreEm?: number; abrirSegundos?: number; solta?: VooObjeto };
+  /**
+   * Braco livre (lado direito da tela, sem maleta) esticando para pegar alguem:
+   * `alcance` 0 = escondido atras do casaco (como sempre), 1 = esticado na
+   * horizontal. Cada chave vai ao novo alcance em `segundos` (suave).
+   */
+  braco?: {
+    comprimentoPx: number;
+    chaves: { em: number; alcance: number; segundos: number }[];
+  };
   /** false = sem chapeu (cabeca lisa). Padrao: com chapeu. */
   chapeu?: boolean;
   /** O chapeu sai da cabeca em `em` e voa ate o chao (fica la). */
@@ -366,8 +375,50 @@ export const Perseguidor: React.FC<{
     </g>
   ) : null;
 
+  // braco livre esticando (atras do casaco quando baixado)
+  let alc = 0;
+  for (const ch of p.braco?.chaves ?? []) {
+    if (t < ch.em) break;
+    alc +=
+      (ch.alcance - alc) * suave((t - ch.em) / Math.max(1e-3, ch.segundos));
+  }
+  const bracoLivre =
+    p.braco && alc > 0.001
+      ? (() => {
+          const a = ((10 + 68 * alc) * Math.PI) / 180;
+          const L = p.braco.comprimentoPx * (0.6 + 0.4 * alc);
+          const ox = 56;
+          const oy = -312;
+          const mx = ox + L * Math.sin(a);
+          const my = oy + L * Math.cos(a);
+          return (
+            <g>
+              <line
+                x1={ox}
+                y1={oy}
+                x2={mx}
+                y2={my}
+                stroke={PALETA.grafiteEscuro}
+                strokeWidth={26}
+                strokeLinecap="round"
+              />
+              {/* mao aberta (dedos juntos), do mesmo cinza da cabeca */}
+              <ellipse
+                cx={mx + 10 * Math.sin(a)}
+                cy={my + 10 * Math.cos(a)}
+                rx={22}
+                ry={15}
+                transform={`rotate(${90 - (a * 180) / Math.PI} ${mx + 10 * Math.sin(a)} ${my + 10 * Math.cos(a)})`}
+                fill={PALETA.grafite}
+              />
+            </g>
+          );
+        })()
+      : null;
+
   const corpo = (
     <>
+      {bracoLivre}
       {/* sobretudo */}
       <path d={CASACO} fill={PALETA.grafiteEscuro} />
       {/* abertura do casaco: linha mais clara, desloca um pouco ao virar */}
