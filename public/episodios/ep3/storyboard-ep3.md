@@ -366,6 +366,9 @@ O vermelho `magico` aparece só no instante da magia da porta e da maçaneta.
 - **Porta mais rápida:** o risco caiu de 7,4 s para 4,6 s (começa em `Uma` −0,6, acaba em `Uma` +4,0); o lápis encolhe
   140 → 40 ao longo do risco inteiro. Para não ficar parado até a magia em "tinha", ele olha o lápis (`examinaObjeto`)
   e entra um **close do lápis gasto** (40) em "o lápis ainda tinha"; volta ao plano aberto em `tinha` fim −0,05.
-- **Plano do ponto de vista dos perseguidores** (cena 1, de `eles` −0,05 até o corte): por cima do ombro, um
-  perseguidor enorme de costas em primeiro plano (campo novo `primeiroPlano`, coordenadas da tela, `CenaBeco`) estica o
-  braço devagar na direção do Téo, encolhido no canto; a mão para quase no rosto dele.
+- **Plano em primeira pessoa de um perseguidor** (cena 1, de `eles` −0,05 até o corte; referência
+  `public/referencias/pov.png`): a câmera é o olho dele. O beco visto no comprimento (parede do fundo de frente, as duas
+  laterais de tijolo fugindo para o ponto de fuga), o Téo grande no fundo, encostado no canto, pose `assustado`
+  (mãos para cima), e os **dois braços** do perseguidor entrando pelos cantos de baixo (mangas `grafiteEscuro`, punho
+  `grafite`, mãos abertas sem contorno) indo pegar o Téo; param quase agarrando, com o balanço do passo. Componente
+  `PovBeco` (campo `pov` da `CenaBeco`, coordenadas da tela, cobre o quadro). Substitui o plano por cima do ombro.

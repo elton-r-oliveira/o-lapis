@@ -30,6 +30,7 @@ import { estadoMarcha } from "../components/boneco/marcha";
 import { PontaLapis } from "../components/traco/PontaLapis";
 import { suave } from "../animacao/tempo";
 import { Perseguidor } from "../components/personagens/Perseguidor";
+import { PovBeco } from "../components/cenarios/PovBeco";
 import { Palco, Papel } from "../components/palco/Palco";
 import { PALETA } from "../estilo/paleta";
 import { CenaBecoStoryboard } from "../storyboard";
@@ -219,11 +220,7 @@ export const CenaBeco: React.FC<{ cena: CenaBecoStoryboard }> = ({ cena }) => {
           <Interrogacao key={`q${k}`} interrogacao={q} />
         ))}
       </Camera2D>
-      {(cena.primeiroPlano ?? [])
-        .filter((pp) => t >= pp.de && t < pp.ate)
-        .map((pp, k) => (
-          <Perseguidor key={`pp${k}`} perseguidor={pp.perseguidor} />
-        ))}
+      {cena.pov ? <PovBeco pov={cena.pov} beco={cena.beco} /> : null}
       {cena.pretoEm !== undefined && t >= cena.pretoEm ? (
         <rect
           x={0}

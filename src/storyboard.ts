@@ -31,6 +31,7 @@ import type { PortaStoryboard } from "./components/cenarios/Porta";
 import type { MuroObraStoryboard } from "./components/cenarios/MuroObra";
 import type { BecoStoryboard } from "./components/cenarios/Beco";
 import type { PortaParedeStoryboard } from "./components/cenarios/PortaParede";
+import type { PovStoryboard } from "./components/cenarios/PovBeco";
 import type { VinhetaStoryboard } from "./components/vinheta/Vinheta";
 import type { FolhaVentoStoryboard } from "./components/cenarios/FolhaVento";
 import type { GatoStoryboard } from "./components/personagens/Gato";
@@ -164,12 +165,8 @@ export type CenaBecoStoryboard = CenaBase & {
   portaParede?: PortaParedeStoryboard;
   /** Perseguidores (a cena ordena pela faixa do chao, `y`). */
   perseguidores?: PerseguidorStoryboard[];
-  /**
-   * Primeiro plano em coordenadas da TELA (fora da camera), visivel entre `de`
-   * e `ate`: ex. um perseguidor enorme de costas, por cima do ombro, esticando
-   * o braco para o Teo (plano do ponto de vista deles, ep. 3).
-   */
-  primeiroPlano?: { de: number; ate: number; perseguidor: PerseguidorStoryboard }[];
+  /** Plano em primeira pessoa de um perseguidor (cobre o quadro na janela dele; ep. 3). */
+  pov?: PovStoryboard;
   /** Tela escura (grafiteEscuro) a partir deste instante. */
   pretoEm?: number;
 };
