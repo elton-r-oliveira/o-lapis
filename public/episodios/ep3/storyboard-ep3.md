@@ -387,3 +387,11 @@ O vermelho `magico` aparece só no instante da magia da porta e da maçaneta.
   limite e o lápis seguia sozinho. Agora o `Boneco` tem `alcanceAutomatico` (ligado no Téo da cena 3): quando a mão é
   puxada para fora do alcance, o corpo acompanha (inclina o tronco para o lado do ponto, agacha para alvos baixos, sobe
   na ponta dos pés para alvos altos), sempre função do alvo no tempo. Desligado por padrão (ep1/ep2 não mudam).
+
+### Porta reta e abrindo devagar (pedido do diretor)
+- A primeira pessoa do Téo não inclina mais (porta reta); só a respiração vertical.
+- `abrir.devagar`: a porta range e abre só uma fresta (metade dos 70°) em 1,2 s, ainda na primeira pessoa (a luz do
+  rascunho entrando aos poucos, a mão empurrando junto); depois do corte para o plano aberto (`tinha` fim +3,95) abre de
+  vez em 0,35 s e ele entra.
+- Para caber o suspense, o `timestamps.json` PROVISÓRIO ganhou +1,2 s de pausa antes de "Só" (palavra 35 em diante).
+  **Na narração real:** deixar ~4,9 s entre o fim de "tinha" e "Só".

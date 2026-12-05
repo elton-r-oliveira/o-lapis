@@ -1497,7 +1497,7 @@
               "palavra": 34,
               "texto": "tinha",
               "borda": "fim",
-              "depois": 2.95
+              "depois": 3.95
             },
             "de": {
               "x": 950,
@@ -1622,7 +1622,7 @@
                 "palavra": 34,
                 "texto": "tinha",
                 "borda": "fim",
-                "depois": 3.04
+                "depois": 4.14
               },
               "fim": {
                 "palavra": 35,
@@ -1715,7 +1715,7 @@
                 "palavra": 34,
                 "texto": "tinha",
                 "borda": "fim",
-                "depois": 3.0
+                "depois": 4.1
               },
               "fim": {
                 "palavra": 35,
@@ -1806,7 +1806,7 @@
                 "palavra": 34,
                 "texto": "tinha",
                 "borda": "fim",
-                "depois": 2.95
+                "depois": 4.05
               },
               "fim": {
                 "palavra": 35,
@@ -2057,7 +2057,7 @@
                 "palavra": 34,
                 "texto": "tinha",
                 "borda": "fim",
-                "depois": 2.95
+                "depois": 3.95
               }
             }
           ],
@@ -2120,7 +2120,7 @@
                 "palavra": 34,
                 "texto": "tinha",
                 "borda": "fim",
-                "depois": 3.05
+                "depois": 4.15
               },
               "valor": 0.8
             }
@@ -2217,7 +2217,7 @@
                 "palavra": 34,
                 "texto": "tinha",
                 "borda": "fim",
-                "depois": 3.05
+                "depois": 4.15
               },
               "olhos": "arregalado",
               "sobrancelhas": "preocupadas",
@@ -2294,7 +2294,7 @@
                   "palavra": 34,
                   "texto": "tinha",
                   "borda": "fim",
-                  "depois": 3.05
+                  "depois": 4.15
                 },
                 "x": -0.95,
                 "y": -0.05
@@ -2317,7 +2317,7 @@
               "palavra": 34,
               "texto": "tinha",
               "borda": "fim",
-              "depois": 2.95
+              "depois": 4.05
             },
             "fim": {
               "palavra": 35,
@@ -2421,17 +2421,17 @@
             "palavra": 34,
             "texto": "tinha",
             "borda": "fim",
-            "depois": 2.7
+            "depois": 2.75
           },
           "nome": "rangido",
-          "nota": "a porta abre"
+          "nota": "a porta range e abre DEVAGAR (fresta de 1,2 s, suspense), depois abre de vez"
         },
         {
           "em": {
             "palavra": 34,
             "texto": "tinha",
             "borda": "fim",
-            "depois": 2.95
+            "depois": 4.05
           },
           "nome": "passos-corrida",
           "nota": "os tres avancam de uma vez atras dele (atrasos 0/0.05/0.09 s)"
@@ -2648,7 +2648,7 @@
               "palavra": 34,
               "texto": "tinha",
               "borda": "fim",
-              "depois": 2.95
+              "depois": 3.95
             }
           },
           "mao": {
@@ -2663,7 +2663,7 @@
               "palavra": 34,
               "texto": "tinha",
               "borda": "fim",
-              "depois": 2.85
+              "depois": 3.95
             },
             "soltaSegundos": 0.2,
             "fracao": 1.05
@@ -2674,10 +2674,14 @@
             "palavra": 34,
             "texto": "tinha",
             "borda": "fim",
-            "depois": 2.7
+            "depois": 2.75
           },
-          "segundos": 0.3,
-          "graus": 70
+          "segundos": 0.35,
+          "graus": 70,
+          "devagar": {
+            "segundos": 1.2,
+            "fracao": 0.5
+          }
         },
         "fechar": {
           "em": {
@@ -2692,7 +2696,7 @@
             "palavra": 34,
             "texto": "tinha",
             "borda": "fim",
-            "depois": 2.95
+            "depois": 4.05
           },
           "fim": {
             "palavra": 35,
@@ -2712,7 +2716,7 @@
             "palavra": 34,
             "texto": "tinha",
             "borda": "fim",
-            "depois": 2.95
+            "depois": 3.95
           },
           "folha": {
             "x0": 150,

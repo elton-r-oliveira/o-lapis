@@ -36,8 +36,17 @@ export type PortaParedeStoryboard = {
   };
   /** A macaneta riscada depois (alavanca de latao, do lado solto da folha). */
   macaneta?: MacanetaStoryboard;
-  /** A folha abre para dentro (dobradica a direita) ate `graus`. */
-  abrir?: { em: number; segundos: number; graus: number };
+  /**
+   * A folha abre para dentro (dobradica a direita) ate `graus`. `devagar` =
+   * suspense: primeiro so uma fresta (`fracao` dos graus) em `segundos`,
+   * rangendo; depois o resto em `abrir.segundos`.
+   */
+  abrir?: {
+    em: number;
+    segundos: number;
+    graus: number;
+    devagar?: { segundos: number; fracao: number };
+  };
   /** A folha bate de volta (acelerando). */
   fechar?: { em: number; segundos: number };
   /**
@@ -160,7 +169,20 @@ const PAINEIS = [
 /** Abertura da folha no instante t: 0 = fechada, 1 = aberta em `abrir.graus`. */
 export const aberturaPorta = (p: PortaParedeStoryboard, t: number) => {
   if (!p.abrir || t < p.abrir.em) return 0;
-  let a = suave((t - p.abrir.em) / Math.max(1e-3, p.abrir.segundos));
+  const dv = p.abrir.devagar;
+  let a: number;
+  if (dv) {
+    const t1 = p.abrir.em + dv.segundos;
+    a =
+      t < t1
+        ? // fresta lenta: comeca quase parada e vai cedendo
+          dv.fracao * Math.pow(suave((t - p.abrir.em) / dv.segundos), 1.6)
+        : dv.fracao +
+          (1 - dv.fracao) *
+            suave((t - t1) / Math.max(1e-3, p.abrir.segundos));
+  } else {
+    a = suave((t - p.abrir.em) / Math.max(1e-3, p.abrir.segundos));
+  }
   if (p.fechar && t >= p.fechar.em) {
     const u = Math.min(1, (t - p.fechar.em) / Math.max(1e-3, p.fechar.segundos));
     a *= 1 - u * u;
@@ -650,11 +672,11 @@ export const PovMacaneta: React.FC<{
     [X(FOLHA.s0), Y(0.66), X(0.6), Y(0.6)],
   ];
   const T = v.toco;
-  // o olhar dele: levemente inclinado, respirando
+  // o olhar dele: a porta reta, so a respiracao
   const resp = Math.sin(((t - v.de) * 2 * Math.PI) / 1.6);
   return (
     <g
-      transform={`rotate(${-2.5 + resp * 0.4} 540 960) translate(0 ${resp * 5})`}
+      transform={`translate(0 ${resp * 4})`}
     >
       <rect x={-200} y={-200} width={1480} height={2320} fill={PALETA.papelSombra} />
       {tijolos}
