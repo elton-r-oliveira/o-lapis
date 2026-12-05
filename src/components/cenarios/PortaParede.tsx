@@ -54,7 +54,18 @@ export type PortaParedeStoryboard = {
    * ele diminui ate `escala` (vai para o fundo). Desde `inicio` ele so aparece
    * fora da parede ou dentro do vao; depois que a folha fecha, some.
    */
-  entrada?: { inicio: number; fim: number; escala: number };
+  entrada?: {
+    inicio: number;
+    fim: number;
+    escala: number;
+    /**
+     * Depois da soleira ele segue para DENTRO do rascunho: ate `ate` diminui
+     * para `escala` (fracao do tamanho na soleira), indo para o horizonte no
+     * meio do vao. Assim a folha fecha na frente de uma figura pequena, sem
+     * cortar o rosto dele.
+     */
+    fundo?: { ate: number; escala: number };
+  };
   /** Plano em primeira pessoa do Teo girando a macaneta (coordenadas da tela). */
   povMacaneta?: PovMacanetaStoryboard;
 };

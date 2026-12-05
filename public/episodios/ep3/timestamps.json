@@ -1,6 +1,6 @@
 {
   "provisorio": true,
-  "nota": "PROVISORIO: tempos estimados a partir das janelas de cena do roteiro-ep3.md (sem audio ainda). Ritmo ~0,12 s + 0,055 s por letra, pausa de 0,6 s entre frases e 0,2 s na virgula. Inicios: narr-1 1,0 s (cena 1, 0-8); narr-2 8,6 s (cena 2, 8-14); narr-3 16,0 s (cena 3, durante o desenho); narr-4 25,4 s (logo apos ele entrar, fim da cena 3); narr-5 29,4 s e narr-6 36,0 s (cena 4); narr-7 43,0 s (cena 5). Substituir pelo arquivo real do audio-sync-agent quando houver narracao e rodar o storyboard de novo. AJUSTE: +2,6 s de pausa antes de \"So\" (palavra 35 em diante) para a porta abrir devagar e ele entrar em velocidade normal.",
+  "nota": "PROVISORIO: tempos estimados a partir das janelas de cena do roteiro-ep3.md (sem audio ainda). Ritmo ~0,12 s + 0,055 s por letra, pausa de 0,6 s entre frases e 0,2 s na virgula. Inicios: narr-1 1,0 s (cena 1, 0-8); narr-2 8,6 s (cena 2, 8-14); narr-3 16,0 s (cena 3, durante o desenho); narr-4 25,4 s (logo apos ele entrar, fim da cena 3); narr-5 29,4 s e narr-6 36,0 s (cena 4); narr-7 43,0 s (cena 5). Substituir pelo arquivo real do audio-sync-agent quando houver narracao e rodar o storyboard de novo. AJUSTE: +2,9 s de pausa antes de \"So\" (palavra 35 em diante) para a porta abrir devagar e ele entrar em velocidade normal.",
   "palavras": [
     {
       "palavra": "O",
@@ -179,193 +179,193 @@
     },
     {
       "palavra": "Só",
-      "inicio": 28.0,
-      "fim": 28.23
+      "inicio": 28.3,
+      "fim": 28.53
     },
     {
       "palavra": "que",
-      "inicio": 28.27,
-      "fim": 28.56
+      "inicio": 28.57,
+      "fim": 28.86
     },
     {
       "palavra": "ele",
-      "inicio": 28.6,
-      "fim": 28.89
+      "inicio": 28.9,
+      "fim": 29.19
     },
     {
       "palavra": "não",
-      "inicio": 28.93,
-      "fim": 29.22
+      "inicio": 29.23,
+      "fim": 29.52
     },
     {
       "palavra": "sabia",
-      "inicio": 29.26,
-      "fim": 29.66
+      "inicio": 29.56,
+      "fim": 29.96
     },
     {
       "palavra": "para",
-      "inicio": 29.7,
-      "fim": 30.04
+      "inicio": 30.0,
+      "fim": 30.34
     },
     {
       "palavra": "onde",
-      "inicio": 30.08,
-      "fim": 30.42
+      "inicio": 30.38,
+      "fim": 30.72
     },
     {
       "palavra": "ela",
-      "inicio": 30.46,
-      "fim": 30.75
+      "inicio": 30.76,
+      "fim": 31.05
     },
     {
       "palavra": "levava",
-      "inicio": 30.79,
-      "fim": 31.24
+      "inicio": 31.09,
+      "fim": 31.54
     },
     {
       "palavra": "Do",
-      "inicio": 32.0,
-      "fim": 32.23
+      "inicio": 32.3,
+      "fim": 32.53
     },
     {
       "palavra": "outro",
-      "inicio": 32.27,
-      "fim": 32.67
+      "inicio": 32.57,
+      "fim": 32.97
     },
     {
       "palavra": "lado",
-      "inicio": 32.71,
-      "fim": 33.05
+      "inicio": 33.01,
+      "fim": 33.35
     },
     {
       "palavra": "não",
-      "inicio": 33.29,
-      "fim": 33.58
+      "inicio": 33.59,
+      "fim": 33.88
     },
     {
       "palavra": "havia",
-      "inicio": 33.62,
-      "fim": 34.02
+      "inicio": 33.92,
+      "fim": 34.32
     },
     {
       "palavra": "rua",
-      "inicio": 34.06,
-      "fim": 34.35
+      "inicio": 34.36,
+      "fim": 34.65
     },
     {
       "palavra": "Não",
-      "inicio": 34.99,
-      "fim": 35.28
+      "inicio": 35.29,
+      "fim": 35.58
     },
     {
       "palavra": "havia",
-      "inicio": 35.32,
-      "fim": 35.72
+      "inicio": 35.62,
+      "fim": 36.02
     },
     {
       "palavra": "nada",
-      "inicio": 35.76,
-      "fim": 36.1
+      "inicio": 36.06,
+      "fim": 36.4
     },
     {
       "palavra": "Só",
-      "inicio": 36.74,
-      "fim": 36.97
+      "inicio": 37.04,
+      "fim": 37.27
     },
     {
       "palavra": "rascunho",
-      "inicio": 37.01,
-      "fim": 37.57
+      "inicio": 37.31,
+      "fim": 37.87
     },
     {
       "palavra": "Um",
-      "inicio": 38.6,
-      "fim": 38.83
+      "inicio": 38.9,
+      "fim": 39.13
     },
     {
       "palavra": "mundo",
-      "inicio": 38.87,
-      "fim": 39.27
+      "inicio": 39.17,
+      "fim": 39.57
     },
     {
       "palavra": "que",
-      "inicio": 39.31,
-      "fim": 39.6
+      "inicio": 39.61,
+      "fim": 39.9
     },
     {
       "palavra": "ainda",
-      "inicio": 39.64,
-      "fim": 40.04
+      "inicio": 39.94,
+      "fim": 40.34
     },
     {
       "palavra": "não",
-      "inicio": 40.08,
-      "fim": 40.37
+      "inicio": 40.38,
+      "fim": 40.67
     },
     {
       "palavra": "tinha",
-      "inicio": 40.41,
-      "fim": 40.81
+      "inicio": 40.71,
+      "fim": 41.11
     },
     {
       "palavra": "sido",
-      "inicio": 40.85,
-      "fim": 41.19
+      "inicio": 41.15,
+      "fim": 41.49
     },
     {
       "palavra": "terminado",
-      "inicio": 41.23,
-      "fim": 41.84
+      "inicio": 41.53,
+      "fim": 42.14
     },
     {
       "palavra": "E",
-      "inicio": 45.6,
-      "fim": 45.77
+      "inicio": 45.9,
+      "fim": 46.07
     },
     {
       "palavra": "alguma",
-      "inicio": 45.81,
-      "fim": 46.26
+      "inicio": 46.11,
+      "fim": 46.56
     },
     {
       "palavra": "coisa",
-      "inicio": 46.3,
-      "fim": 46.7
+      "inicio": 46.6,
+      "fim": 47.0
     },
     {
       "palavra": "já",
-      "inicio": 46.74,
-      "fim": 46.97
+      "inicio": 47.04,
+      "fim": 47.27
     },
     {
       "palavra": "vinha",
-      "inicio": 47.01,
-      "fim": 47.41
+      "inicio": 47.31,
+      "fim": 47.71
     },
     {
       "palavra": "apagando",
-      "inicio": 47.45,
-      "fim": 48.01
+      "inicio": 47.75,
+      "fim": 48.31
     },
     {
       "palavra": "tudo",
-      "inicio": 48.05,
-      "fim": 48.39
+      "inicio": 48.35,
+      "fim": 48.69
     },
     {
       "palavra": "linha",
-      "inicio": 48.63,
-      "fim": 49.03
+      "inicio": 48.93,
+      "fim": 49.33
     },
     {
       "palavra": "por",
-      "inicio": 49.07,
-      "fim": 49.36
+      "inicio": 49.37,
+      "fim": 49.66
     },
     {
       "palavra": "linha",
-      "inicio": 49.4,
-      "fim": 49.8
+      "inicio": 49.7,
+      "fim": 50.1
     }
   ]
 }

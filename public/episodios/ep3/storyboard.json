@@ -2323,10 +2323,10 @@
             "fim": {
               "palavra": 35,
               "texto": "Só",
-              "antes": 0.9
+              "antes": 0.75
             },
             "deX": 0,
-            "paraX": 205,
+            "paraX": 235,
             "rampaSegundos": 0.35,
             "passoPx": 36,
             "levantarPx": 12,
@@ -2441,7 +2441,7 @@
           "em": {
             "palavra": 35,
             "texto": "Só",
-            "antes": 0.4
+            "antes": 0.25
           },
           "nome": "porta-batendo",
           "nota": "a porta fecha (0,45 s) e bate na cara deles; depois silencio"
@@ -2688,7 +2688,7 @@
           "em": {
             "palavra": 35,
             "texto": "Só",
-            "antes": 0.85
+            "antes": 0.7
           },
           "segundos": 0.45
         },
@@ -2702,9 +2702,17 @@
           "fim": {
             "palavra": 35,
             "texto": "Só",
-            "antes": 0.9
+            "antes": 1.2
           },
-          "escala": 0.88
+          "escala": 0.88,
+          "fundo": {
+            "ate": {
+              "palavra": 35,
+              "texto": "Só",
+              "antes": 0.75
+            },
+            "escala": 0.5
+          }
         },
         "povMacaneta": {
           "de": {

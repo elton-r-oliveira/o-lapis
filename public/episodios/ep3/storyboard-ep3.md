@@ -401,3 +401,12 @@ O vermelho `magico` aparece só no instante da magia da porta e da maçaneta.
   −0,9, rampa 0,35), olha para trás em +4,7 e para dentro em +5,15; os três avançam num trote (+4,4, chegam em `Só`
   −0,4); a porta fecha em 0,45 s (`Só` −0,85) e bate em `Só` −0,4.
 - Pausa provisória antes de "Só" agora é +2,6 s no total. **Na narração real:** ~6,3 s entre o fim de "tinha" e "Só".
+
+### Correção: a cabeça do Téo "esmagada" na entrada
+- A folha aberta era desenhada por cima do Téo e fatiava o rosto dele no vão, e depois o fechamento cortava o rosto
+  grande ao meio. Agora a folha aberta fica ATRÁS dele (ele está na soleira, mais perto da câmera) e só passa para a
+  frente quando começa a fechar (`fechar.em`).
+- Depois da soleira (`entrada.fim`, `Só` −1,2) ele segue para o fundo do rascunho (`entrada.fundo`: diminui até 0,5
+  rumo ao horizonte, no meio do vão, até `Só` −0,75); a porta fecha (`Só` −0,7, 0,45 s) na frente de uma figura
+  pequena. Batida em `Só` −0,25.
+- Pausa provisória antes de "Só": +2,9 s no total. **Na narração real:** ~6,6 s entre o fim de "tinha" e "Só".
