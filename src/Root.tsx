@@ -19,6 +19,7 @@ import {
 const EPISODIOS: { id: string; pasta: string }[] = [
   { id: "Ep1", pasta: "episodios/ep1" },
   { id: "Ep2", pasta: "episodios/ep2" },
+  { id: "Ep3", pasta: "episodios/ep3" },
 ];
 
 const FORMATO = { fps: 30, width: 1080, height: 1920 } as const;
