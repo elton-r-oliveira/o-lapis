@@ -164,6 +164,12 @@ export type CenaBecoStoryboard = CenaBase & {
   portaParede?: PortaParedeStoryboard;
   /** Perseguidores (a cena ordena pela faixa do chao, `y`). */
   perseguidores?: PerseguidorStoryboard[];
+  /**
+   * Primeiro plano em coordenadas da TELA (fora da camera), visivel entre `de`
+   * e `ate`: ex. um perseguidor enorme de costas, por cima do ombro, esticando
+   * o braco para o Teo (plano do ponto de vista deles, ep. 3).
+   */
+  primeiroPlano?: { de: number; ate: number; perseguidor: PerseguidorStoryboard }[];
   /** Tela escura (grafiteEscuro) a partir deste instante. */
   pretoEm?: number;
 };

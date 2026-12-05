@@ -219,6 +219,11 @@ export const CenaBeco: React.FC<{ cena: CenaBecoStoryboard }> = ({ cena }) => {
           <Interrogacao key={`q${k}`} interrogacao={q} />
         ))}
       </Camera2D>
+      {(cena.primeiroPlano ?? [])
+        .filter((pp) => t >= pp.de && t < pp.ate)
+        .map((pp, k) => (
+          <Perseguidor key={`pp${k}`} perseguidor={pp.perseguidor} />
+        ))}
       {cena.pretoEm !== undefined && t >= cena.pretoEm ? (
         <rect
           x={0}

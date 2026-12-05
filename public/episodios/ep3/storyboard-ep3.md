@@ -359,3 +359,13 @@ O vermelho `magico` aparece só no instante da magia da porta e da maçaneta.
 - Durante o detalhe o toco some da mão (truque de continuidade, `lapisNaMao.pausas`); volta no plano aberto.
 - Para caber antes do "Só", a maçaneta passou a ser riscada um pouco antes (+1,25, 0,5 s), a porta abre em +2,8 e a
   entrada é mais rápida (205 px até `Só` −0,35). A porta continua batendo antes da fala.
+
+### Ajustes do diretor: distância, porta mais rápida e o ponto de vista dos perseguidores
+- **Perseguidores mais longe:** os três recuaram 110 px nas cenas 1, 2 e 3 (braços iguais: as mãos param bem antes do
+  Téo). Na cena 3 o avanço final cresceu 110 px, para eles ainda pararem colados na porta.
+- **Porta mais rápida:** o risco caiu de 7,4 s para 4,6 s (começa em `Uma` −0,6, acaba em `Uma` +4,0); o lápis encolhe
+  140 → 40 ao longo do risco inteiro. Para não ficar parado até a magia em "tinha", ele olha o lápis (`examinaObjeto`)
+  e entra um **close do lápis gasto** (40) em "o lápis ainda tinha"; volta ao plano aberto em `tinha` fim −0,05.
+- **Plano do ponto de vista dos perseguidores** (cena 1, de `eles` −0,05 até o corte): por cima do ombro, um
+  perseguidor enorme de costas em primeiro plano (campo novo `primeiroPlano`, coordenadas da tela, `CenaBeco`) estica o
+  braço devagar na direção do Téo, encolhido no canto; a mão para quase no rosto dele.
