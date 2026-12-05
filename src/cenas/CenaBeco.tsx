@@ -12,6 +12,7 @@ import {
   chaoDaParede,
   desenhoMacaneta,
   desenhoPortaParede,
+  maoNaMacaneta,
   portaFechouAtras,
   PortaParedeReal,
   PontaQuebrando,
@@ -96,6 +97,8 @@ export const CenaBeco: React.FC<{ cena: CenaBecoStoryboard }> = ({ cena }) => {
       }
     }
   }
+  // depois do risco, a mao segura a alavanca e gira junto com ela
+  if (!maoDireita && porta) maoDireita = maoNaMacaneta(cena.beco, porta, t);
   // a ponta quebra no ultimo traco da macaneta: dali em diante, toco sem ponta
   const quebra = mac?.quebraPonta;
   const pontaQuebrada = !!quebra && t >= quebra.em;

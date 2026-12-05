@@ -68,6 +68,17 @@ export type MacanetaStoryboard = {
   };
   /** A alavanca gira para baixo em `em` e volta em `voltaEm`. */
   gira: { em: number; graus: number; segundos: number; voltaEm: number };
+  /**
+   * A mao direita do Teo segura a alavanca (em `fracao` do comprimento) e
+   * acompanha o giro: chega em `chegaSegundos`, solta em `soltaEm`.
+   */
+  mao?: {
+    em: number;
+    chegaSegundos: number;
+    soltaEm: number;
+    soltaSegundos: number;
+    fracao: number;
+  };
 };
 
 type Geo = {
@@ -166,14 +177,43 @@ const transformar = (pts: Pt[], c: Pt, sx: number, sy: number, graus: number) =>
 };
 
 /** Onde fica a ponta da alavanca (para a mao do Teo segurar). */
-export const pegadaMacaneta = (
+/** Giro da alavanca no instante t (graus, + = para baixo). */
+export const giroMacaneta = (m: MacanetaStoryboard, t: number) =>
+  m.gira.graus *
+  (t < m.gira.em
+    ? 0
+    : t < m.gira.voltaEm
+      ? suave((t - m.gira.em) / Math.max(1e-3, m.gira.segundos))
+      : 1 - suave((t - m.gira.voltaEm) / Math.max(1e-3, m.gira.segundos)));
+
+/**
+ * A mao do Teo na alavanca (palco) e o peso do alcance, no instante t; null
+ * fora do intervalo. A mao gira junto com a alavanca. (A porta esta fechada
+ * enquanto ele segura: sem a conta da folha aberta.)
+ */
+export const maoNaMacaneta = (
   beco: BecoStoryboard,
   p: PortaParedeStoryboard,
-): Pt => {
-  const m = p.macaneta!;
+  t: number,
+): { alvo: Pt; peso: number } | null => {
+  const m = p.macaneta;
+  if (!m || !m.mao || t < m.mao.em) return null;
+  const a = m.mao;
+  const peso = Math.min(
+    suave((t - a.em) / Math.max(1e-3, a.chegaSegundos)),
+    1 - suave((t - a.soltaEm) / Math.max(1e-3, a.soltaSegundos)),
+  );
+  if (peso <= 0) return null;
   const c = pontoPorta(beco, p, m.s, m.h);
   const e = escalaEm(beco, p, m.s);
-  return { x: c.x + MAC.alavanca * 0.7 * e * 0.8, y: c.y };
+  const [alvo] = transformar(
+    [{ x: MAC.alavanca * a.fracao, y: 0 }],
+    c,
+    e * 0.8,
+    e,
+    giroMacaneta(m, t),
+  );
+  return { alvo, peso };
 };
 
 /** O desenho a lapis da macaneta (espelho, depois a alavanca). */
@@ -291,13 +331,7 @@ export const PortaParedeReal: React.FC<{
         m.real.estalo.amortecimento,
       ),
     );
-    const giro =
-      m.gira.graus *
-      (t < m.gira.em
-        ? 0
-        : t < m.gira.voltaEm
-          ? suave((t - m.gira.em) / Math.max(1e-3, m.gira.segundos))
-          : 1 - suave((t - m.gira.voltaEm) / Math.max(1e-3, m.gira.segundos)));
+    const giro = giroMacaneta(m, t);
     const msx = es * 0.8 * fx * ex;
     const msy = es * ey;
     const luz = alavancaLocal().map((q) => ({

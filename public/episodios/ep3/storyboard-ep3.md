@@ -351,3 +351,11 @@ O vermelho `magico` aparece só no instante da magia da porta e da maçaneta.
   para 0,88 e é recortado pelo vão; a folha bate na frente dele e ele some.
 - Os três avançam de uma vez (atrasos 0 / 0,05 / 0,09), param colados na porta e baixam os braços em "não".
 - Câmera: close na maçaneta (`tinha` fim +1,1), plano da ação (+2,55), aproximação da porta fechada (`Só` −0,05).
+
+### Plano-detalhe da maçaneta girando (pedido do diretor)
+- Corte seco para um plano só da maçaneta (`camera.planos`, `tinha` fim +2,12 a +2,8; zoom 4,3): a porta, a alavanca de
+  latão, a mão e um pedaço do antebraço entrando pela esquerda; sem corpo nem cabeça. A alavanca gira 50° devagar
+  (0,45 s) e a mão desce junto (`portaParede.macaneta.mao`: a mão segura a ponta da alavanca e acompanha o giro).
+- Durante o detalhe o toco some da mão (truque de continuidade, `lapisNaMao.pausas`); volta no plano aberto.
+- Para caber antes do "Só", a maçaneta passou a ser riscada um pouco antes (+1,25, 0,5 s), a porta abre em +2,8 e a
+  entrada é mais rápida (205 px até `Só` −0,35). A porta continua batendo antes da fala.
