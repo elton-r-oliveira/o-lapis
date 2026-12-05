@@ -3,7 +3,8 @@ import { random, useCurrentFrame, useVideoConfig } from "remotion";
 import { escalaDeformacao, pulsoElastico } from "../../animacao/deformacao";
 import { suave } from "../../animacao/tempo";
 import { PALETA } from "../../estilo/paleta";
-import { LAPIS } from "../traco/PontaLapis";
+import { LinhaLapis } from "../traco/LinhaLapis";
+import { LAPIS, PontaLapis } from "../traco/PontaLapis";
 import type { DesenhoDados, DesenhoStoryboard } from "../traco/Desenho";
 import type { Pt } from "../traco/geometria";
 import type { BecoStoryboard } from "./Beco";
@@ -45,6 +46,29 @@ export type PortaParedeStoryboard = {
    * fora da parede ou dentro do vao; depois que a folha fecha, some.
    */
   entrada?: { inicio: number; fim: number; escala: number };
+  /** Plano em primeira pessoa do Teo girando a macaneta (coordenadas da tela). */
+  povMacaneta?: PovMacanetaStoryboard;
+};
+
+export type PovMacanetaStoryboard = {
+  /** Janela do plano (segundos da cena); cobre o quadro inteiro. */
+  de: number;
+  ate: number;
+  /** A folha de frente na tela: bordas x, pe da porta (y) e altura da porta (px). */
+  folha: { x0: number; x1: number; baseY: number; alturaPx: number };
+  tijolo: { larguraPx: number; alturaPx: number };
+  /** Braco do Teo (moletom): ombro fora do quadro; raio da mao (px da tela). */
+  ombro: Pt;
+  maoRaioPx: number;
+  /** A outra mao, no canto, segurando o toco sem ponta. */
+  toco?: {
+    ombro: Pt;
+    mao: Pt;
+    maoRaioPx: number;
+    anguloGraus: number;
+    escala: number;
+    comprimento: number;
+  };
 };
 
 export type MacanetaStoryboard = {
@@ -502,6 +526,217 @@ export const PontaQuebrando: React.FC<{
           />
         );
       })}
+    </g>
+  );
+};
+
+/**
+ * Primeira pessoa do Teo (ep. 3): a porta vermelha de frente, quase enchendo o
+ * quadro, na parede de tijolos; o braco dele (traco grosso de moletom, mao
+ * redonda branca com contorno) entra pelo canto de baixo, segura a ponta da
+ * alavanca e gira junto; a outra mao, no outro canto, segura o toco sem
+ * ponta. No fim a folha comeca a abrir para dentro e aparece a fresta do
+ * rascunho. Mesmas proporcoes do boneco (braco 16 / mao 15 / contorno 5).
+ */
+export const PovMacaneta: React.FC<{
+  beco: BecoStoryboard;
+  porta: PortaParedeStoryboard;
+}> = ({ beco, porta: p }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const v = p.povMacaneta;
+  const m = p.macaneta;
+  if (!v || !m || t < v.de || t >= v.ate) return null;
+  const { x0, x1, baseY, alturaPx: Hd } = v.folha;
+  // a porta inteira (batente) em coords da tela a partir da folha (s 0.08..0.92)
+  const larg = (x1 - x0) / (FOLHA.s1 - FOLHA.s0);
+  const X = (sv: number) => x0 + (sv - FOLHA.s0) * larg;
+  const Y = (h: number) => baseY - h * Hd;
+  // abertura: a borda solta (esquerda) corre para a dobradica
+  const ab = aberturaPorta(p, t);
+  const graus = (p.abrir?.graus ?? 0) * ab;
+  const cosA = Math.cos((graus * Math.PI) / 180);
+  const sSolta = FOLHA.s1 - (FOLHA.s1 - FOLHA.s0) * cosA;
+  const naFolha = (sv: number) =>
+    sSolta + ((sv - FOLHA.s0) / (FOLHA.s1 - FOLHA.s0)) * (FOLHA.s1 - sSolta);
+  const fx = (FOLHA.s1 - sSolta) / (FOLHA.s1 - FOLHA.s0);
+  const ret = (s0: number, s1: number, h0: number, h1: number) =>
+    `${X(s0)},${Y(h0)} ${X(s0)},${Y(h1)} ${X(s1)},${Y(h1)} ${X(s1)},${Y(h0)}`;
+  // escala da tela em relacao ao mundo (a macaneta e as medidas da porta)
+  const k = Hd / p.alturaPx;
+  const c = { x: X(naFolha(m.s)), y: Y(m.h) };
+  const giro = giroMacaneta(m, t);
+  const msx = k * 0.95 * fx;
+  const msy = k;
+  const [mao] = transformar([{ x: MAC.alavanca * 1.0, y: 0 }], c, msx, msy, giro);
+  const luz = alavancaLocal().map((q) => ({ x: q.x, y: Math.min(q.y, -MAC.grossura * 0.35) }));
+
+  // ---- tijolos da parede ao redor ----
+  const W = v.tijolo.larguraPx;
+  const H = v.tijolo.alturaPx;
+  const tijolos: React.ReactNode[] = [];
+  for (let f = 0, y = baseY + H * 2; y > -H * 2; f++, y -= H) {
+    tijolos.push(
+      <LinhaLapis
+        key={`f${f}`}
+        d={`M -200 ${y} L 1280 ${y}`}
+        semente={`pov-porta-f${f}`}
+        estilo={beco.tracoTijolo}
+        cor={PALETA.grafite}
+      />,
+    );
+    for (let x = (f % 2 ? W / 2 : 0) - 200; x < 1280; x += W) {
+      if (random(`pov-porta-j-${f}-${x}`) < 0.25) continue;
+      tijolos.push(
+        <LinhaLapis
+          key={`j${f}-${x}`}
+          d={`M ${x} ${y - 4} L ${x} ${y - H + 4}`}
+          semente={`pov-porta-j${f}-${x}`}
+          estilo={beco.tracoTijolo}
+          cor={PALETA.grafite}
+        />,
+      );
+    }
+  }
+
+  // ---- braco do Teo: traco grosso de moletom, mais grosso perto da camera ----
+  const braco = (ombro: Pt, ponta: Pt, raio: number, chave: string) => {
+    const meio = {
+      x: (ombro.x + ponta.x) / 2 + (ponta.y - ombro.y) * 0.12,
+      y: (ombro.y + ponta.y) / 2 - (ponta.x - ombro.x) * 0.12,
+    };
+    // traco do braco (16/15 da mao), mais grosso perto da camera
+    const wMao = raio * (16 / 15) * 1.25;
+    const wOmbro = wMao * 2.3;
+    const N = 16;
+    const pts = Array.from({ length: N + 1 }, (_, i) => {
+      const u = i / N;
+      const a = (1 - u) * (1 - u);
+      const b = 2 * u * (1 - u);
+      const cc = u * u;
+      const q = {
+        x: a * ombro.x + b * meio.x + cc * ponta.x,
+        y: a * ombro.y + b * meio.y + cc * ponta.y,
+      };
+      const tx = 2 * (1 - u) * (meio.x - ombro.x) + 2 * u * (ponta.x - meio.x);
+      const ty = 2 * (1 - u) * (meio.y - ombro.y) + 2 * u * (ponta.y - meio.y);
+      const L = Math.hypot(tx, ty) || 1;
+      const w = ((1 - u) * wOmbro + u * wMao) / 2;
+      return { q, nx: (-ty / L) * w, ny: (tx / L) * w, w };
+    });
+    const ida = pts.map((e) => `${e.q.x + e.nx},${e.q.y + e.ny}`);
+    const volta = pts.map((e) => `${e.q.x - e.nx},${e.q.y - e.ny}`).reverse();
+    return (
+      <g key={chave}>
+        <polygon points={[...ida, ...volta].join(" ")} fill={PALETA.grafite} />
+        <circle cx={ponta.x} cy={ponta.y} r={wMao / 2} fill={PALETA.grafite} />
+      </g>
+    );
+  };
+  const maoRedonda = (q: Pt, raio: number) => (
+    <circle
+      cx={q.x}
+      cy={q.y}
+      r={raio}
+      fill={PALETA.branco}
+      stroke={PALETA.grafite}
+      strokeWidth={raio * (5 / 15)}
+    />
+  );
+  const linhasVao = [
+    [X(FOLHA.s0), Y(0.4), X(FOLHA.s1), Y(0.44)],
+    [X(0.3), Y(0.75), X(0.3), Y(0.2)],
+    [X(FOLHA.s0), Y(0.66), X(0.6), Y(0.6)],
+  ];
+  const T = v.toco;
+  // o olhar dele: levemente inclinado, respirando
+  const resp = Math.sin(((t - v.de) * 2 * Math.PI) / 1.6);
+  return (
+    <g
+      transform={`rotate(${-2.5 + resp * 0.4} 540 960) translate(0 ${resp * 5})`}
+    >
+      <rect x={-200} y={-200} width={1480} height={2320} fill={PALETA.papelSombra} />
+      {tijolos}
+      {/* batente */}
+      <polygon points={ret(0, 1, 0, 1)} fill={PALETA.realVermelhoEscuro} />
+      {/* a fresta do outro lado (rascunho) quando a folha abre */}
+      {ab > 0 ? (
+        <>
+          <polygon points={ret(FOLHA.s0, FOLHA.s1, 0, FOLHA.topo)} fill={PALETA.rascunhoFundo} />
+          {linhasVao.map(([a, b, cc, d], i) => (
+            <line
+              key={i}
+              x1={a}
+              y1={b}
+              x2={cc}
+              y2={d}
+              stroke={PALETA.grafiteClaro}
+              strokeWidth={8}
+              strokeLinecap="round"
+            />
+          ))}
+        </>
+      ) : null}
+      {/* folha */}
+      <polygon points={ret(sSolta, FOLHA.s1, 0, FOLHA.topo)} fill={PALETA.realVermelho} />
+      <polygon
+        points={ret(sSolta, FOLHA.s1, FOLHA.topo - 0.035, FOLHA.topo)}
+        fill={PALETA.realVermelhoClaro}
+      />
+      {PAINEIS.map((q, i) => {
+        const ds = (q.s1 - q.s0) * 0.12;
+        const dh = (q.h1 - q.h0) * 0.12;
+        const b0 = naFolha(q.s0 + ds);
+        const b1 = naFolha(q.s1 - ds);
+        return (
+          <g key={i}>
+            <polygon
+              points={ret(naFolha(q.s0), naFolha(q.s1), q.h0, q.h1)}
+              fill={PALETA.realVermelhoEscuro}
+            />
+            <polygon points={ret(b0, b1, q.h0 + dh, q.h1 - dh)} fill={PALETA.realVermelho} />
+            <polygon
+              points={ret(b0, b1, q.h1 - dh * 1.6, q.h1 - dh)}
+              fill={PALETA.realVermelhoClaro}
+            />
+          </g>
+        );
+      })}
+      {graus > 45 ? (
+        <polygon points={ret(sSolta, FOLHA.s1, 0, FOLHA.topo)} fill={PALETA.realVermelhoEscuro} />
+      ) : null}
+      {/* macaneta de latao */}
+      <polygon
+        points={pontos(transformar(espelhoLocal(), c, msx, msy, 0))}
+        fill={PALETA.realAmareloEscuro}
+      />
+      <polygon
+        points={pontos(transformar(alavancaLocal(), c, msx, msy, giro))}
+        fill={PALETA.realAmarelo}
+      />
+      <polygon
+        points={pontos(transformar(luz, c, msx, msy, giro))}
+        fill={PALETA.realAmareloClaro}
+      />
+      {/* a outra mao com o toco sem ponta */}
+      {T ? (
+        <>
+          {braco(T.ombro, T.mao, T.maoRaioPx, "braco-toco")}
+          <PontaLapis
+            x={T.mao.x + Math.sin((T.anguloGraus * Math.PI) / 180) * -T.maoRaioPx * 0.2}
+            y={T.mao.y + T.maoRaioPx * 0.9}
+            anguloGraus={T.anguloGraus}
+            comprimento={T.comprimento}
+            escala={T.escala}
+            semPonta
+          />
+          {maoRedonda(T.mao, T.maoRaioPx)}
+        </>
+      ) : null}
+      {/* o braco que gira a macaneta */}
+      {braco(v.ombro, mao, v.maoRaioPx, "braco-mao")}
+      {maoRedonda(mao, v.maoRaioPx)}
     </g>
   );
 };

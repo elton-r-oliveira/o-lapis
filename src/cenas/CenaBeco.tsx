@@ -17,6 +17,7 @@ import {
   PortaParedeReal,
   PontaQuebrando,
   pontoPorta,
+  PovMacaneta,
 } from "../components/cenarios/PortaParede";
 import {
   Desenho,
@@ -221,6 +222,7 @@ export const CenaBeco: React.FC<{ cena: CenaBecoStoryboard }> = ({ cena }) => {
         ))}
       </Camera2D>
       {cena.pov ? <PovBeco pov={cena.pov} beco={cena.beco} /> : null}
+      {porta?.povMacaneta ? <PovMacaneta beco={cena.beco} porta={porta} /> : null}
       {cena.pretoEm !== undefined && t >= cena.pretoEm ? (
         <rect
           x={0}

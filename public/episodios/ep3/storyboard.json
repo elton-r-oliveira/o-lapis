@@ -1497,30 +1497,7 @@
               "palavra": 34,
               "texto": "tinha",
               "borda": "fim",
-              "depois": 2.12
-            },
-            "de": {
-              "x": 1150,
-              "y": 1252,
-              "zoom": 4.3
-            },
-            "para": {
-              "x": 1150,
-              "y": 1254,
-              "zoom": 4.45
-            },
-            "deriva": {
-              "amplitudePx": 1,
-              "grausMax": 0.05,
-              "cicloSegundos": 6
-            }
-          },
-          {
-            "em": {
-              "palavra": 34,
-              "texto": "tinha",
-              "borda": "fim",
-              "depois": 2.8
+              "depois": 2.95
             },
             "de": {
               "x": 950,
@@ -2080,7 +2057,7 @@
                 "palavra": 34,
                 "texto": "tinha",
                 "borda": "fim",
-                "depois": 2.8
+                "depois": 2.95
               }
             }
           ],
@@ -2436,14 +2413,14 @@
             "depois": 2.25
           },
           "nome": "clique",
-          "nota": "a macaneta gira devagar, no plano-detalhe (so a mao e a macaneta)"
+          "nota": "a macaneta gira devagar, em primeira pessoa (o Teo girando)"
         },
         {
           "em": {
             "palavra": 34,
             "texto": "tinha",
             "borda": "fim",
-            "depois": 2.8
+            "depois": 2.7
           },
           "nome": "rangido",
           "nota": "a porta abre"
@@ -2696,7 +2673,7 @@
             "palavra": 34,
             "texto": "tinha",
             "borda": "fim",
-            "depois": 2.8
+            "depois": 2.7
           },
           "segundos": 0.3,
           "graus": 70
@@ -2722,6 +2699,49 @@
             "antes": 0.35
           },
           "escala": 0.88
+        },
+        "povMacaneta": {
+          "de": {
+            "palavra": 34,
+            "texto": "tinha",
+            "borda": "fim",
+            "depois": 2.12
+          },
+          "ate": {
+            "palavra": 34,
+            "texto": "tinha",
+            "borda": "fim",
+            "depois": 2.95
+          },
+          "folha": {
+            "x0": 150,
+            "x1": 930,
+            "baseY": 2079,
+            "alturaPx": 2125
+          },
+          "tijolo": {
+            "larguraPx": 200,
+            "alturaPx": 92
+          },
+          "ombro": {
+            "x": 1250,
+            "y": 2250
+          },
+          "maoRaioPx": 70,
+          "toco": {
+            "ombro": {
+              "x": -200,
+              "y": 2350
+            },
+            "mao": {
+              "x": 170,
+              "y": 1760
+            },
+            "maoRaioPx": 85,
+            "anguloGraus": -28,
+            "escala": 3.6,
+            "comprimento": 25
+          }
         }
       }
     },

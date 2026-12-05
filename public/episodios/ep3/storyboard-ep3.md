@@ -372,3 +372,12 @@ O vermelho `magico` aparece só no instante da magia da porta e da maçaneta.
   (mãos para cima), e os **dois braços** do perseguidor entrando pelos cantos de baixo (mangas `grafiteEscuro`, punho
   `grafite`, mãos abertas sem contorno) indo pegar o Téo; param quase agarrando, com o balanço do passo. Componente
   `PovBeco` (campo `pov` da `CenaBeco`, coordenadas da tela, cobre o quadro). Substitui o plano por cima do ombro.
+
+### Maçaneta em primeira pessoa (pedido do diretor; substitui o plano-detalhe)
+- De `tinha` fim +2,12 a +2,95 (`portaParede.povMacaneta`, componente `PovMacaneta`, coordenadas da tela): o olhar do
+  Téo. A porta vermelha de frente quase enchendo o quadro, na parede de tijolos; o braço dele (moletom `grafite`,
+  engrossando perto da câmera, mão redonda `branco` com contorno, nas proporções do boneco) entra pelo canto de baixo à
+  direita, segura a ponta da alavanca e gira junto; no outro canto, a outra mão segura o **toco sem ponta**. Leve
+  inclinação e respiração (olhar de alguém, não foto da porta).
+- A porta agora começa a abrir em +2,7, ainda dentro da primeira pessoa (a fresta mostra o rascunho); o plano aberto
+  volta em +2,95, com a porta já aberta e ele entrando.
