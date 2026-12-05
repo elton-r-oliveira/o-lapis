@@ -173,6 +173,8 @@ export type BonecoStoryboard = {
       em: number;
       comprimento: number;
       deslocamento: { x: number; y: number };
+      /** true = a ponta quebrou: dai em diante e um toco sem ponta. */
+      semPonta?: boolean;
     }[];
   };
   /**
@@ -780,6 +782,7 @@ export const Boneco: React.FC<{
               anguloGraus={ang}
               comprimento={trocaL?.comprimento ?? L.comprimento}
               escala={L.escala}
+              semPonta={trocaL?.semPonta ?? false}
             />
           );
         }

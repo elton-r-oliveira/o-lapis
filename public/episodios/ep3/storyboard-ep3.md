@@ -337,3 +337,17 @@ O vermelho `magico` aparece só no instante da magia da porta e da maçaneta.
   o lápis encolhe de 140 para 40 durante o risco, e em "tinha" a folha ferve em vermelho e surge a PORTA VERMELHA real.
 - Ainda NÃO feito na cena 3 (campos guardados como `pendente_*`): a porta saindo da parede, a maçaneta riscada com a ponta
   quebrando, o toco sem ponta e a entrada pela porta. Até lá, depois da porta ele fica parado ao lado dela.
+
+### Cena 3 completa: maçaneta, ponta quebrando e a entrada (sem a porta sair da parede)
+- A porta **não sai da parede**: no plano novo a base dela já fica quase no chão do Téo, então ele entra direto por ela
+  (`pendente_portaReal` foi descartado). A porta ficou maior (`alturaPx` 520 → 600) para ser "grande" de fato e o Téo
+  caber no vão.
+- **Maçaneta** (`portaParede.macaneta`): alavanca riscada no lado solto da folha (s 0,2 / h 0,47), lápis 40 → 25; a
+  **ponta quebra** no último traço (cone de grafite voa girando + 3 lascas, `PontaQuebrando`). Vira real em **latão**
+  (`realAmarelo*`, objeto real em 3 tons, sem contorno) e gira 35° para baixo.
+- **Toco sem ponta:** `PontaLapis` ganhou `semPonta`; o `lapisNaMao.trocas` e a vinheta (lápis de 25) usam.
+- **Porta abre** para dentro (70°, dobradiça à direita); o vão mostra o rascunho (`rascunhoFundo` + linhas
+  `grafiteClaro`). O Téo anda 220 px para dentro; enquanto entra (`portaParede.entrada`) sobe até a soleira, diminui
+  para 0,88 e é recortado pelo vão; a folha bate na frente dele e ele some.
+- Os três avançam de uma vez (atrasos 0 / 0,05 / 0,09), param colados na porta e baixam os braços em "não".
+- Câmera: close na maçaneta (`tinha` fim +1,1), plano da ação (+2,55), aproximação da porta fechada (`Só` −0,05).

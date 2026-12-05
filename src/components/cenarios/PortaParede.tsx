@@ -1,7 +1,9 @@
 import React from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
+import { random, useCurrentFrame, useVideoConfig } from "remotion";
 import { escalaDeformacao, pulsoElastico } from "../../animacao/deformacao";
+import { suave } from "../../animacao/tempo";
 import { PALETA } from "../../estilo/paleta";
+import { LAPIS } from "../traco/PontaLapis";
 import type { DesenhoDados, DesenhoStoryboard } from "../traco/Desenho";
 import type { Pt } from "../traco/geometria";
 import type { BecoStoryboard } from "./Beco";
@@ -12,8 +14,11 @@ import type { BecoStoryboard } from "./Beco";
 //  - o desenho a lapis (batente, folha, painel de cima, painel de baixo, nessa
 //    ordem; a folha e o que ganha cor na magia);
 //  - a porta REAL vermelha que aparece no lugar (chapada, sem traco), com um
-//    estalo de esticar/achatar a partir da soleira.
-// Ainda sem macaneta (o roteiro pede que ela saia sem).
+//    estalo de esticar/achatar a partir da soleira;
+//  - a MACANETA, riscada depois com o ultimo grafite (a ponta quebra no fim),
+//    que tambem vira real (latao) e gira;
+//  - a folha abrindo para dentro (o vao mostra o rascunho) e batendo de volta.
+// A porta real sai SEM macaneta (o roteiro pede).
 
 export type PortaParedeStoryboard = {
   /** x (palco) das bordas da porta NA PAREDE do fundo: esquerda = mais perto do canto. */
@@ -28,6 +33,41 @@ export type PortaParedeStoryboard = {
     em: number;
     estalo: { limite: number; frequencia: number; amortecimento: number };
   };
+  /** A macaneta riscada depois (alavanca de latao, do lado solto da folha). */
+  macaneta?: MacanetaStoryboard;
+  /** A folha abre para dentro (dobradica a direita) ate `graus`. */
+  abrir?: { em: number; segundos: number; graus: number };
+  /** A folha bate de volta (acelerando). */
+  fechar?: { em: number; segundos: number };
+  /**
+   * O Teo entra pelo vao: entre `inicio` e `fim` os pes sobem ate a soleira e
+   * ele diminui ate `escala` (vai para o fundo). Desde `inicio` ele so aparece
+   * fora da parede ou dentro do vao; depois que a folha fecha, some.
+   */
+  entrada?: { inicio: number; fim: number; escala: number };
+};
+
+export type MacanetaStoryboard = {
+  /** Posicao na folha: s = 0..1 da largura da porta, h = fracao da altura. */
+  s: number;
+  h: number;
+  /** O risco (o desenho vem em coords do palco: x/y = 0, escala = 1). */
+  desenho: DesenhoStoryboard;
+  /** A ponta do lapis quebra: a ponta voa e caem lascas de madeira. */
+  quebraPonta: {
+    em: number;
+    semente: string;
+    lascas: number;
+    pontaVoaPx: { dx: number; alturaPx: number };
+    segundos: number;
+  };
+  /** Vira real (latao) em `em`, com estalo. */
+  real: {
+    em: number;
+    estalo: { limite: number; frequencia: number; amortecimento: number };
+  };
+  /** A alavanca gira para baixo em `em` e volta em `voltaEm`. */
+  gira: { em: number; graus: number; segundos: number; voltaEm: number };
 };
 
 type Geo = {
@@ -52,11 +92,110 @@ const geometria = (beco: BecoStoryboard, p: PortaParedeStoryboard): Geo => {
   return { P, H: p.alturaPx };
 };
 
+/** Escala da perspectiva no ponto s da porta (1 = no canto do beco). */
+const escalaEm = (beco: BecoStoryboard, p: PortaParedeStoryboard, s: number) => {
+  const F = beco.fuga;
+  const k = (x: number) => (x - F.x) / (beco.fundoX - F.x);
+  return 1 / ((1 - s) / k(p.xEsquerda) + s / k(p.xDireita));
+};
+
+/** Ponto da porta no palco: s = 0..1 da largura, h = fracao da altura. */
+export const pontoPorta = (
+  beco: BecoStoryboard,
+  p: PortaParedeStoryboard,
+  s: number,
+  h: number,
+): Pt => {
+  const g = geometria(beco, p);
+  return g.P(s, h * g.H);
+};
+
+/** y do pe da parede (linha do chao) no x do palco. */
+export const chaoDaParede = (beco: BecoStoryboard, x: number) => {
+  const F = beco.fuga;
+  return F.y + ((beco.paredeBaseY - F.y) * (x - F.x)) / (beco.fundoX - F.x);
+};
+
 const FOLHA = { s0: 0.08, s1: 0.92, topo: 0.95 };
 const PAINEIS = [
   { s0: 0.2, s1: 0.8, h0: 0.55, h1: 0.86 },
   { s0: 0.2, s1: 0.8, h0: 0.1, h1: 0.45 },
 ];
+
+/** Abertura da folha no instante t: 0 = fechada, 1 = aberta em `abrir.graus`. */
+export const aberturaPorta = (p: PortaParedeStoryboard, t: number) => {
+  if (!p.abrir || t < p.abrir.em) return 0;
+  let a = suave((t - p.abrir.em) / Math.max(1e-3, p.abrir.segundos));
+  if (p.fechar && t >= p.fechar.em) {
+    const u = Math.min(1, (t - p.fechar.em) / Math.max(1e-3, p.fechar.segundos));
+    a *= 1 - u * u;
+  }
+  return a;
+};
+
+/** true = a folha ja bateu e o Teo ficou do outro lado. */
+export const portaFechouAtras = (p: PortaParedeStoryboard, t: number) =>
+  !!p.entrada && !!p.fechar && t >= p.fechar.em + p.fechar.segundos;
+
+/** Medidas da macaneta (px no canto do beco, antes da perspectiva). */
+const MAC = { espelhoRx: 9, espelhoRy: 24, alavanca: 50, grossura: 7 };
+
+/** Contorno da macaneta em coords locais (centro no eixo, +x para a dobradica). */
+const espelhoLocal = (): Pt[] =>
+  Array.from({ length: 24 }, (_, i) => {
+    const a = (i / 24) * Math.PI * 2;
+    return { x: Math.sin(a) * MAC.espelhoRx, y: -Math.cos(a) * MAC.espelhoRy };
+  });
+const alavancaLocal = (): Pt[] => {
+  const r = MAC.grossura;
+  const pts: Pt[] = [{ x: 0, y: -r }, { x: MAC.alavanca, y: -r }];
+  for (let i = 1; i < 8; i++) {
+    const a = -Math.PI / 2 + (i / 8) * Math.PI;
+    pts.push({ x: MAC.alavanca + Math.cos(a) * r, y: Math.sin(a) * r });
+  }
+  pts.push({ x: MAC.alavanca, y: r }, { x: 0, y: r });
+  return pts;
+};
+const transformar = (pts: Pt[], c: Pt, sx: number, sy: number, graus: number) => {
+  const r = (graus * Math.PI) / 180;
+  return pts.map((q) => {
+    const x = q.x * Math.cos(r) - q.y * Math.sin(r);
+    const y = q.x * Math.sin(r) + q.y * Math.cos(r);
+    return { x: c.x + x * sx, y: c.y + y * sy };
+  });
+};
+
+/** Onde fica a ponta da alavanca (para a mao do Teo segurar). */
+export const pegadaMacaneta = (
+  beco: BecoStoryboard,
+  p: PortaParedeStoryboard,
+): Pt => {
+  const m = p.macaneta!;
+  const c = pontoPorta(beco, p, m.s, m.h);
+  const e = escalaEm(beco, p, m.s);
+  return { x: c.x + MAC.alavanca * 0.7 * e * 0.8, y: c.y };
+};
+
+/** O desenho a lapis da macaneta (espelho, depois a alavanca). */
+export const desenhoMacaneta = (
+  beco: BecoStoryboard,
+  p: PortaParedeStoryboard,
+): DesenhoDados => {
+  const m = p.macaneta!;
+  const c = pontoPorta(beco, p, m.s, m.h);
+  const e = escalaEm(beco, p, m.s);
+  const sx = e * 0.8;
+  const fechar = (pts: Pt[]) => dFechado(transformar(pts, c, sx, e, 0));
+  return {
+    tracos: [
+      { d: fechar(espelhoLocal()), preencher: true },
+      { d: fechar(alavancaLocal()), preencher: true },
+    ],
+    centroCor: { x: c.x + MAC.alavanca * 0.4 * sx, y: c.y },
+    pivoEstalo: c,
+    raioCor: MAC.alavanca * e,
+  };
+};
 
 const quad = (g: Geo, s0: number, s1: number, h0: number, h1: number) => [
   g.P(s0, h0),
@@ -99,11 +238,15 @@ export const desenhoPortaParede = (
   };
 };
 
-/** A porta real, vermelha, no lugar do desenho. */
+/**
+ * A porta real, vermelha, no lugar do desenho. `parte`: "fundo" = batente e o
+ * vao aberto; "folha" = a folha com a macaneta; "tudo" = as duas.
+ */
 export const PortaParedeReal: React.FC<{
   beco: BecoStoryboard;
   porta: PortaParedeStoryboard;
-}> = ({ beco, porta: p }) => {
+  parte?: "fundo" | "folha" | "tudo";
+}> = ({ beco, porta: p, parte = "tudo" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -115,56 +258,214 @@ export const PortaParedeReal: React.FC<{
     pulsoElastico(t - p.real.em, e.limite, e.frequencia, e.amortecimento),
   );
   const piv = g.P(0.5, 0);
+  // folha abrindo para dentro: a borda solta corre para a dobradica (direita)
+  const ab = aberturaPorta(p, t);
+  const graus = (p.abrir?.graus ?? 0) * ab;
+  const cosA = Math.cos((graus * Math.PI) / 180);
+  const sSolta = FOLHA.s1 - (FOLHA.s1 - FOLHA.s0) * cosA;
+  // posicao na folha (s da porta fechada) -> s na folha girada
+  const naFolha = (sv: number) =>
+    sSolta + ((sv - FOLHA.s0) / (FOLHA.s1 - FOLHA.s0)) * (FOLHA.s1 - sSolta);
+  const fx = (FOLHA.s1 - sSolta) / (FOLHA.s1 - FOLHA.s0);
+  const mostraFundo = parte !== "folha";
+  const mostraFolha = parte !== "fundo";
+  const vao = quad(g, FOLHA.s0, FOLHA.s1, 0, H * FOLHA.topo);
+  // linhas do rascunho vistas pelo vao (o outro lado: nada pronto)
+  const linhasVao = [
+    [g.P(FOLHA.s0, H * 0.42), g.P(FOLHA.s1, H * 0.46)],
+    [g.P(FOLHA.s0, H * 0.2), g.P(0.7, H * 0.44)],
+    [g.P(0.3, H * 0.44), g.P(0.3, H * 0.78)],
+    [g.P(0.3, H * 0.78), g.P(0.55, H * 0.8)],
+    [g.P(0.55, H * 0.8), g.P(0.55, H * 0.6)],
+  ];
+  const m = p.macaneta;
+  let macaneta: React.ReactNode = null;
+  if (m && t >= m.real.em) {
+    const c = g.P(naFolha(m.s), H * m.h);
+    const es = escalaEm(beco, p, m.s);
+    const [ex, ey] = escalaDeformacao(
+      pulsoElastico(
+        t - m.real.em,
+        m.real.estalo.limite,
+        m.real.estalo.frequencia,
+        m.real.estalo.amortecimento,
+      ),
+    );
+    const giro =
+      m.gira.graus *
+      (t < m.gira.em
+        ? 0
+        : t < m.gira.voltaEm
+          ? suave((t - m.gira.em) / Math.max(1e-3, m.gira.segundos))
+          : 1 - suave((t - m.gira.voltaEm) / Math.max(1e-3, m.gira.segundos)));
+    const msx = es * 0.8 * fx * ex;
+    const msy = es * ey;
+    const luz = alavancaLocal().map((q) => ({
+      x: q.x,
+      y: Math.min(q.y, -MAC.grossura * 0.35),
+    }));
+    macaneta = (
+      <g>
+        <polygon
+          points={pontos(transformar(espelhoLocal(), c, msx, msy, 0))}
+          fill={PALETA.realAmareloEscuro}
+        />
+        <polygon
+          points={pontos(transformar(alavancaLocal(), c, msx, msy, giro))}
+          fill={PALETA.realAmarelo}
+        />
+        <polygon
+          points={pontos(transformar(luz, c, msx, msy, giro))}
+          fill={PALETA.realAmareloClaro}
+        />
+      </g>
+    );
+  }
   return (
     <g
       transform={`translate(${piv.x} ${piv.y}) scale(${sx} ${sy}) translate(${-piv.x} ${-piv.y})`}
     >
-      {/* batente */}
-      <polygon
-        points={pontos(quad(g, 0, 1, 0, H))}
-        fill={PALETA.realVermelhoEscuro}
-      />
-      {/* folha */}
-      <polygon
-        points={pontos(quad(g, FOLHA.s0, FOLHA.s1, 0, H * FOLHA.topo))}
-        fill={PALETA.realVermelho}
-      />
-      {/* luz na borda de cima da folha */}
-      <polygon
-        points={pontos(
-          quad(g, FOLHA.s0, FOLHA.s1, H * (FOLHA.topo - 0.035), H * FOLHA.topo),
-        )}
-        fill={PALETA.realVermelhoClaro}
-      />
-      {/* paineis: rebaixo escuro com a almofada do meio em vermelho */}
-      {PAINEIS.map((q, i) => {
-        const ds = (q.s1 - q.s0) * 0.12;
-        const dh = (q.h1 - q.h0) * 0.12;
-        return (
-          <g key={i}>
+      {mostraFundo ? (
+        <>
+          {/* batente */}
+          <polygon
+            points={pontos(quad(g, 0, 1, 0, H))}
+            fill={PALETA.realVermelhoEscuro}
+          />
+          {ab > 0 ? (
+            <>
+              <polygon points={pontos(vao)} fill={PALETA.rascunhoFundo} />
+              {linhasVao.map(([a, b], i) => (
+                <line
+                  key={i}
+                  x1={a.x}
+                  y1={a.y}
+                  x2={b.x}
+                  y2={b.y}
+                  stroke={PALETA.grafiteClaro}
+                  strokeWidth={3}
+                  strokeLinecap="round"
+                  strokeDasharray={i === 1 ? "14 10" : undefined}
+                />
+              ))}
+            </>
+          ) : null}
+        </>
+      ) : null}
+      {mostraFolha ? (
+        <>
+          {/* folha */}
+          <polygon
+            points={pontos(quad(g, sSolta, FOLHA.s1, 0, H * FOLHA.topo))}
+            fill={PALETA.realVermelho}
+          />
+          {/* luz na borda de cima da folha */}
+          <polygon
+            points={pontos(
+              quad(g, sSolta, FOLHA.s1, H * (FOLHA.topo - 0.035), H * FOLHA.topo),
+            )}
+            fill={PALETA.realVermelhoClaro}
+          />
+          {/* paineis: rebaixo escuro com a almofada do meio em vermelho */}
+          {PAINEIS.map((q, i) => {
+            const ds = (q.s1 - q.s0) * 0.12;
+            const dh = (q.h1 - q.h0) * 0.12;
+            const a0 = naFolha(q.s0);
+            const a1 = naFolha(q.s1);
+            const b0 = naFolha(q.s0 + ds);
+            const b1 = naFolha(q.s1 - ds);
+            return (
+              <g key={i}>
+                <polygon
+                  points={pontos(quad(g, a0, a1, H * q.h0, H * q.h1))}
+                  fill={PALETA.realVermelhoEscuro}
+                />
+                <polygon
+                  points={pontos(
+                    quad(g, b0, b1, H * (q.h0 + dh), H * (q.h1 - dh)),
+                  )}
+                  fill={PALETA.realVermelho}
+                />
+                <polygon
+                  points={pontos(
+                    quad(g, b0, b1, H * (q.h1 - dh * 1.6), H * (q.h1 - dh)),
+                  )}
+                  fill={PALETA.realVermelhoClaro}
+                />
+              </g>
+            );
+          })}
+          {/* folha virada para dentro: passado de 45 graus a face fica na
+              sombra (tom chapado, sem transparencia) */}
+          {graus > 45 ? (
             <polygon
-              points={pontos(quad(g, q.s0, q.s1, H * q.h0, H * q.h1))}
+              points={pontos(quad(g, sSolta, FOLHA.s1, 0, H * FOLHA.topo))}
               fill={PALETA.realVermelhoEscuro}
             />
-            <polygon
-              points={pontos(
-                quad(g, q.s0 + ds, q.s1 - ds, H * (q.h0 + dh), H * (q.h1 - dh)),
-              )}
-              fill={PALETA.realVermelho}
-            />
-            <polygon
-              points={pontos(
-                quad(
-                  g,
-                  q.s0 + ds,
-                  q.s1 - ds,
-                  H * (q.h1 - dh * 1.6),
-                  H * (q.h1 - dh),
-                ),
-              )}
-              fill={PALETA.realVermelhoClaro}
-            />
-          </g>
+          ) : null}
+          {macaneta}
+        </>
+      ) : null}
+    </g>
+  );
+};
+
+/**
+ * A ponta do lapis quebrando: o cone de grafite voa girando e caem lascas de
+ * madeira. `de` = onde estava a ponta, `anguloGraus` e `escala` do lapis.
+ */
+export const PontaQuebrando: React.FC<{
+  quebra: MacanetaStoryboard["quebraPonta"];
+  de: Pt;
+  anguloGraus: number;
+  escala: number;
+}> = ({ quebra: q, de, anguloGraus, escala }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  if (t < q.em || t >= q.em + q.segundos) return null;
+  const u = (t - q.em) / q.segundos;
+  // parabola: sobe ate alturaPx e cai abaixo do ponto de partida
+  const voo = (dx: number, h: number) => ({
+    x: de.x + dx * u,
+    y: de.y - h * (4 * u - 3 * u * u),
+  });
+  const w = (LAPIS.largura / 2) * 0.38;
+  const gr = LAPIS.grafite;
+  const contorno = {
+    stroke: PALETA.grafiteEscuro,
+    strokeWidth: LAPIS.contorno,
+    strokeLinejoin: "round" as const,
+  };
+  const ponta = voo(q.pontaVoaPx.dx, q.pontaVoaPx.alturaPx);
+  return (
+    <g opacity={1 - Math.pow(u, 6)}>
+      <g
+        transform={`translate(${ponta.x} ${ponta.y}) rotate(${anguloGraus - 620 * u}) scale(${escala})`}
+      >
+        <path
+          d={`M ${-w} ${-gr} L ${w} ${-gr} L 0 0 Z`}
+          fill={PALETA.grafiteEscuro}
+          {...contorno}
+        />
+      </g>
+      {Array.from({ length: q.lascas }, (_, i) => {
+        const r = (k: string) => random(`${q.semente}-${i}-${k}`);
+        const dx = (r("dx") - 0.3) * q.pontaVoaPx.dx * 1.6 + 20 * (r("s") - 0.5);
+        const h = q.pontaVoaPx.alturaPx * (0.4 + 0.6 * r("h"));
+        const c = voo(dx, h);
+        const giro = (r("g") - 0.5) * 900 * u + r("a") * 360;
+        const tam = (6 + 5 * r("t")) * escala * 1.6;
+        return (
+          <polygon
+            key={i}
+            points={`${-tam},${-tam * 0.4} ${tam},${-tam * 0.1} ${-tam * 0.2},${tam * 0.5}`}
+            transform={`translate(${c.x} ${c.y}) rotate(${giro})`}
+            fill={PALETA.papelSombra}
+            stroke={PALETA.grafiteEscuro}
+            strokeWidth={2}
+            strokeLinejoin="round"
+          />
         );
       })}
     </g>

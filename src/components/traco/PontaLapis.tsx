@@ -4,6 +4,7 @@ import { PALETA } from "../../estilo/paleta";
 // O lapis, com a ponta de grafite na origem. `comprimento` e o tamanho do
 // corpo (px): o lapis encolhe a cada uso (continuidade entre cenas, vem do
 // storyboard). `anguloGraus` inclina o lapis (0 = em pe, ponta para baixo).
+// `semPonta` = a ponta quebrou (ep. 3): a madeira acaba lascada, sem grafite.
 
 export const LAPIS = {
   largura: 26,
@@ -21,7 +22,8 @@ export const PontaLapis: React.FC<{
   anguloGraus: number;
   comprimento: number;
   escala?: number;
-}> = ({ x, y, anguloGraus, comprimento, escala = 1 }) => {
+  semPonta?: boolean;
+}> = ({ x, y, anguloGraus, comprimento, escala = 1, semPonta = false }) => {
   const w = LAPIS.largura / 2;
   const g = LAPIS.grafite;
   const m = LAPIS.madeira;
@@ -63,18 +65,29 @@ export const PontaLapis: React.FC<{
         fill={PALETA.grafite}
         {...contorno}
       />
-      {/* madeira apontada */}
-      <path
-        d={`M ${-w} ${-(g + m)} L ${w} ${-(g + m)} L ${w * 0.38} ${-g} L ${-w * 0.38} ${-g} Z`}
-        fill={PALETA.papelSombra}
-        {...contorno}
-      />
-      {/* grafite */}
-      <path
-        d={`M ${-w * 0.38} ${-g} L ${w * 0.38} ${-g} L 0 0 Z`}
-        fill={PALETA.grafiteEscuro}
-        {...contorno}
-      />
+      {semPonta ? (
+        // madeira quebrada: um toco curto, borda lascada, sem grafite a mostra
+        <path
+          d={`M ${-w} ${-(g + m)} L ${w} ${-(g + m)} L ${w * 0.72} ${-(g + m) + 11} L ${w * 0.3} ${-(g + m) + 5} L ${w * 0.02} ${-(g + m) + 13} L ${-w * 0.34} ${-(g + m) + 6} L ${-w * 0.7} ${-(g + m) + 12} Z`}
+          fill={PALETA.papelSombra}
+          {...contorno}
+        />
+      ) : (
+        <>
+          {/* madeira apontada */}
+          <path
+            d={`M ${-w} ${-(g + m)} L ${w} ${-(g + m)} L ${w * 0.38} ${-g} L ${-w * 0.38} ${-g} Z`}
+            fill={PALETA.papelSombra}
+            {...contorno}
+          />
+          {/* grafite */}
+          <path
+            d={`M ${-w * 0.38} ${-g} L ${w * 0.38} ${-g} L 0 0 Z`}
+            fill={PALETA.grafiteEscuro}
+            {...contorno}
+          />
+        </>
+      )}
     </g>
   );
 };

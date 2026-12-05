@@ -76,6 +76,8 @@ export type VinhetaStoryboard = {
   };
   lapis: {
     comprimento: number;
+    /** true = toco de ponta quebrada (ep. 3). */
+    semPonta?: boolean;
     escala: number;
     anguloGraus: number;
     balancoGraus: number;
@@ -265,6 +267,7 @@ export const Vinheta: React.FC<{ vinheta: VinhetaStoryboard }> = ({ vinheta: v }
           anguloGraus={angulo}
           comprimento={L.comprimento}
           escala={L.escala}
+          semPonta={L.semPonta ?? false}
         />
       ) : null}
     </>
