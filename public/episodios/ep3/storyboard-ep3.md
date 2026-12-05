@@ -395,3 +395,9 @@ O vermelho `magico` aparece só no instante da magia da porta e da maçaneta.
   vez em 0,35 s e ele entra.
 - Para caber o suspense, o `timestamps.json` PROVISÓRIO ganhou +1,2 s de pausa antes de "Só" (palavra 35 em diante).
   **Na narração real:** deixar ~4,9 s entre o fim de "tinha" e "Só".
+
+### Entrada em velocidade normal (pedido do diretor: "parece 2x")
+- Depois do corte: a porta termina de abrir em 0,6 s; o Téo anda até ela em passo normal (`tinha` fim +4,1 até `Só`
+  −0,9, rampa 0,35), olha para trás em +4,7 e para dentro em +5,15; os três avançam num trote (+4,4, chegam em `Só`
+  −0,4); a porta fecha em 0,45 s (`Só` −0,85) e bate em `Só` −0,4.
+- Pausa provisória antes de "Só" agora é +2,6 s no total. **Na narração real:** ~6,3 s entre o fim de "tinha" e "Só".

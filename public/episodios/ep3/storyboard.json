@@ -1622,17 +1622,17 @@
                 "palavra": 34,
                 "texto": "tinha",
                 "borda": "fim",
-                "depois": 4.14
+                "depois": 4.49
               },
               "fim": {
                 "palavra": 35,
                 "texto": "Só",
-                "antes": 0.25,
+                "antes": 0.4,
                 "depois": 0.09
               },
               "deX": 60,
               "paraX": 540,
-              "rampaSegundos": 0.15,
+              "rampaSegundos": 0.3,
               "passoPx": 40,
               "levantarPx": 14,
               "bracosGraus": 8,
@@ -1715,17 +1715,17 @@
                 "palavra": 34,
                 "texto": "tinha",
                 "borda": "fim",
-                "depois": 4.1
+                "depois": 4.45
               },
               "fim": {
                 "palavra": 35,
                 "texto": "Só",
-                "antes": 0.25,
+                "antes": 0.4,
                 "depois": 0.05
               },
               "deX": 60,
               "paraX": 460,
-              "rampaSegundos": 0.15,
+              "rampaSegundos": 0.3,
               "passoPx": 40,
               "levantarPx": 14,
               "bracosGraus": 8,
@@ -1806,16 +1806,16 @@
                 "palavra": 34,
                 "texto": "tinha",
                 "borda": "fim",
-                "depois": 4.05
+                "depois": 4.4
               },
               "fim": {
                 "palavra": 35,
                 "texto": "Só",
-                "antes": 0.25
+                "antes": 0.4
               },
               "deX": 60,
               "paraX": 490,
-              "rampaSegundos": 0.15,
+              "rampaSegundos": 0.3,
               "passoPx": 40,
               "levantarPx": 14,
               "bracosGraus": 8,
@@ -2120,7 +2120,7 @@
                 "palavra": 34,
                 "texto": "tinha",
                 "borda": "fim",
-                "depois": 4.15
+                "depois": 4.7
               },
               "valor": 0.8
             }
@@ -2217,7 +2217,7 @@
                 "palavra": 34,
                 "texto": "tinha",
                 "borda": "fim",
-                "depois": 4.15
+                "depois": 4.7
               },
               "olhos": "arregalado",
               "sobrancelhas": "preocupadas",
@@ -2294,16 +2294,17 @@
                   "palavra": 34,
                   "texto": "tinha",
                   "borda": "fim",
-                  "depois": 4.15
+                  "depois": 4.7
                 },
                 "x": -0.95,
                 "y": -0.05
               },
               {
                 "em": {
-                  "palavra": 35,
-                  "texto": "Só",
-                  "antes": 0.5
+                  "palavra": 34,
+                  "texto": "tinha",
+                  "borda": "fim",
+                  "depois": 5.15
                 },
                 "x": 0.9,
                 "y": 0
@@ -2317,16 +2318,16 @@
               "palavra": 34,
               "texto": "tinha",
               "borda": "fim",
-              "depois": 4.05
+              "depois": 4.1
             },
             "fim": {
               "palavra": 35,
               "texto": "Só",
-              "antes": 0.35
+              "antes": 0.9
             },
             "deX": 0,
             "paraX": 205,
-            "rampaSegundos": 0.15,
+            "rampaSegundos": 0.35,
             "passoPx": 36,
             "levantarPx": 12,
             "bracosGraus": 8,
@@ -2431,19 +2432,19 @@
             "palavra": 34,
             "texto": "tinha",
             "borda": "fim",
-            "depois": 4.05
+            "depois": 4.4
           },
           "nome": "passos-corrida",
-          "nota": "os tres avancam de uma vez atras dele (atrasos 0/0.05/0.09 s)"
+          "nota": "os tres avancam num trote atras dele (atrasos 0/0.05/0.09 s)"
         },
         {
           "em": {
             "palavra": 35,
             "texto": "Só",
-            "antes": 0.1
+            "antes": 0.4
           },
           "nome": "porta-batendo",
-          "nota": "a porta fecha na cara deles; depois silencio"
+          "nota": "a porta fecha (0,45 s) e bate na cara deles; depois silencio"
         }
       ],
       "portaParede": {
@@ -2676,7 +2677,7 @@
             "borda": "fim",
             "depois": 2.75
           },
-          "segundos": 0.35,
+          "segundos": 0.6,
           "graus": 70,
           "devagar": {
             "segundos": 1.2,
@@ -2687,21 +2688,21 @@
           "em": {
             "palavra": 35,
             "texto": "Só",
-            "antes": 0.25
+            "antes": 0.85
           },
-          "segundos": 0.15
+          "segundos": 0.45
         },
         "entrada": {
           "inicio": {
             "palavra": 34,
             "texto": "tinha",
             "borda": "fim",
-            "depois": 4.05
+            "depois": 4.1
           },
           "fim": {
             "palavra": 35,
             "texto": "Só",
-            "antes": 0.35
+            "antes": 0.9
           },
           "escala": 0.88
         },
