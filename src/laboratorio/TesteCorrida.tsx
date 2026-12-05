@@ -1,5 +1,6 @@
 import React from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { PALETA } from "../estilo/paleta";
 import {
   Boneco,
   BonecoStoryboard,
@@ -26,6 +27,8 @@ import { CABELO_PADRAO } from "./TesteBoneco";
 // poucos (zoom pela velocidade) e a parede passa mais rapido (paralaxe). O Teo
 // sua cada vez mais ao longo de cada corrida (gotas para tras, `suor`). Os tres ficam cada vez
 // mais para tras conforme ele acelera.
+// COMPARACAO (`marchaAntes`): dois palcos lado a lado, mesmos trechos e mesma
+// camera; a esquerda o ciclo antigo, a direita o ciclo fluido (CicloFluido).
 // Os dados fazem o papel do storyboard (editaveis no painel de props do Studio).
 
 export type TesteCorridaProps = {
@@ -35,9 +38,47 @@ export type TesteCorridaProps = {
   rua: RuaStoryboard;
   /** A parede anda `fator` x o que o Teo anda, no sentido contrario. */
   paralaxeFator: number;
+  /** Presente = lado a lado: esta marcha (antes) a esquerda, a do boneco (depois) a direita. */
+  marchaAntes?: ConfigMarcha;
 };
 
-export const TesteCorrida: React.FC<TesteCorridaProps> = ({
+export const TesteCorrida: React.FC<TesteCorridaProps> = (props) => {
+  if (!props.marchaAntes) return <CenaCorrida {...props} />;
+  const coluna = (marcha: ConfigMarcha, x: number, rotulo: string) => (
+    <div
+      style={{
+        position: "absolute",
+        left: x,
+        top: 420,
+        width: 540,
+        height: 960,
+      }}
+    >
+      <CenaCorrida {...props} boneco={{ ...props.boneco, marcha }} />
+      <div
+        style={{
+          position: "absolute",
+          top: -90,
+          width: 540,
+          textAlign: "center",
+          fontSize: 56,
+          fontFamily: "sans-serif",
+          color: PALETA.grafiteEscuro,
+        }}
+      >
+        {rotulo}
+      </div>
+    </div>
+  );
+  return (
+    <AbsoluteFill style={{ backgroundColor: PALETA.papelSombra }}>
+      {coluna(props.marchaAntes, 0, "antes")}
+      {coluna(props.boneco.marcha ?? props.marchaAntes, 540, "depois (fluido)")}
+    </AbsoluteFill>
+  );
+};
+
+const CenaCorrida: React.FC<TesteCorridaProps> = ({
   boneco,
   perseguidores,
   camera,
@@ -94,6 +135,29 @@ export const MARCHA_TEO: ConfigMarcha = {
   virar: 0.9,
   olharX: 0.9,
   molaRosto: "elastica",
+};
+
+/**
+ * Ciclo FLUIDO: mesmo jeito de andar/correr, sem quique por pisada; cadencia
+ * em quadros inteiros (15 -> 10 por passo), fase de voo na corrida, achatar
+ * quase nulo (1,5% so correndo).
+ */
+export const MARCHA_TEO_FLUIDO: ConfigMarcha = {
+  ...MARCHA_TEO,
+  andar: { ...MARCHA_TEO.andar, achatar: 0 },
+  correr: { ...MARCHA_TEO.correr, achatar: 0.015 },
+  fluido: {
+    fps: 30,
+    quadrosPorPasso: { andar: 15, correr: 10 },
+    apoio: { andar: 0.6, correr: 0.36 },
+    chutePx: { andar: 4, correr: 45 },
+    alcancePx: { andar: 8, correr: 40 },
+    afundarPx: { andar: 2, correr: 6 },
+    vooPx: 8,
+    levantarPx: { andar: 18, correr: 60 },
+    picoBalanco: { andar: 0.5, correr: 0.35 },
+    cabeca: { graus: 1.5, atrasoPasso: 0.15 },
+  },
 };
 
 // Com marcha, o estilo de cada caminhada e ignorado: so tempos, posicoes,
@@ -157,6 +221,7 @@ export const TESTE_CORRIDA_PADRAO: TesteCorridaProps = {
     },
   },
   paralaxeFator: 0.6,
+  marchaAntes: MARCHA_TEO,
   rua: {
     semente: "rua-teste-corrida",
     paredeBaseY: 1480,
@@ -222,7 +287,7 @@ export const TESTE_CORRIDA_PADRAO: TesteCorridaProps = {
       balanco: { graus: 0.6, cicloSegundos: 4 },
     },
     deformacao: { limite: 0.08, frequencia: 2.4, amortecimento: 5 },
-    marcha: MARCHA_TEO,
+    marcha: MARCHA_TEO_FLUIDO,
     // suor: sobe ao longo de cada corrida (poucas gotas -> muitas), zera parado
     suor: {
       semente: "suor-teste",

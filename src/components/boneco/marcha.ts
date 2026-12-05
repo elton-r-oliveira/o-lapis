@@ -36,9 +36,49 @@ export type PassoMarcha = {
   cabeloGraus: number;
 };
 
+/**
+ * Ciclo FLUIDO (opcional): tudo sai da fase, de forma continua, sem quique da
+ * figura inteira a cada pisada.
+ * - cadencia em numero INTEIRO de quadros por passo (sem picote a 30 fps):
+ *   arredonda entre `andar` e `correr` pela velocidade, entao sobe de um em um
+ *   quadro conforme ele acelera;
+ * - pe de apoio plantado (anda para tras na velocidade do corpo, nao escorrega);
+ *   pe no ar volta por uma curva de Hermite com a mesma velocidade nas pontas
+ *   (sem tranco na troca apoio/balanco): o pe de tras sobe cedo e dobrado e o da
+ *   frente estica antes de pousar;
+ * - `apoio` = fracao do ciclo com o pe no chao: andando > 0.5 (apoio duplo),
+ *   correndo < 0.5 (fase de VOO: os dois pes no ar, o corpo sobe `vooPx`);
+ * - o quadril afunda um pouco no meio de cada apoio (2x por ciclo); a cabeca
+ *   acena com atraso.
+ */
+export type CicloFluido = {
+  fps: number;
+  quadrosPorPasso: { andar: number; correr: number };
+  apoio: { andar: number; correr: number };
+  /** Afundar do quadril no meio do apoio (px do boneco). */
+  afundarPx: { andar: number; correr: number };
+  /** Subida do corpo inteiro na fase de voo (px do boneco, so correndo). */
+  vooPx: number;
+  /** Altura maxima do pe no ar (px do boneco). */
+  levantarPx: { andar: number; correr: number };
+  /**
+   * Curso extra do pe no ar (px do boneco): o calcanhar vai para tras
+   * (`chute`, comeco do balanco) e a perna da frente estica (`alcance`, fim do
+   * balanco) antes de pousar. Entram e saem com velocidade zero (sem tranco).
+   */
+  chutePx: { andar: number; correr: number };
+  alcancePx: { andar: number; correr: number };
+  /** Onde o pe chega ao ponto mais alto (fracao do balanco; < 0.5 = sobe cedo, dobrado). */
+  picoBalanco: { andar: number; correr: number };
+  /** Aceno da cabeca (graus) e seu atraso (fracao de passo). */
+  cabeca: { graus: number; atrasoPasso: number };
+};
+
 export type ConfigMarcha = {
   andar: PassoMarcha;
   correr: PassoMarcha;
+  /** Presente = ciclo fluido (ver CicloFluido); ausente = ciclo antigo. */
+  fluido?: CicloFluido;
   /** Rosto e pupilas para o lado do movimento (0..1), com esta mola ao comecar e ao parar. */
   virar: number;
   olharX: number;
@@ -63,11 +103,100 @@ const CAMPOS: (keyof PassoMarcha)[] = [
 export const passoNaVelocidade = (m: ConfigMarcha, v: number): PassoMarcha => {
   const u = Math.max(
     0,
-    Math.min(1, (v - m.andar.velocidade) / Math.max(1e-3, m.correr.velocidade - m.andar.velocidade)),
+    Math.min(
+      1,
+      (v - m.andar.velocidade) /
+        Math.max(1e-3, m.correr.velocidade - m.andar.velocidade),
+    ),
   );
   const r = {} as PassoMarcha;
   for (const k of CAMPOS) r[k] = m.andar[k] + (m.correr[k] - m.andar[k]) * u;
   return r;
+};
+
+/** 0 = jeito de andar, 1 = jeito de correr, na velocidade v (px do boneco/s). */
+export const fracaoCorrida = (m: ConfigMarcha, v: number) =>
+  Math.max(
+    0,
+    Math.min(
+      1,
+      (v - m.andar.velocidade) /
+        Math.max(1e-3, m.correr.velocidade - m.andar.velocidade),
+    ),
+  );
+
+const mistura = (a: { andar: number; correr: number }, u: number) =>
+  a.andar + (a.correr - a.andar) * u;
+
+/** Quadros por passo (inteiro) na velocidade v (px do boneco/s). */
+export const quadrosPorPasso = (m: ConfigMarcha, F: CicloFluido, v: number) =>
+  Math.max(1, Math.round(mistura(F.quadrosPorPasso, fracaoCorrida(m, v))));
+
+/** Um pe no ciclo fluido: x/y (px do boneco) e `apoio` (0..1 no chao, -1 no ar). */
+const sen2 = (u: number) => (u <= 0 || u >= 1 ? 0 : Math.sin(Math.PI * u) ** 2);
+const peFluido = (
+  L: number,
+  H: number,
+  beta: number,
+  pico: number,
+  fase: number,
+  chute: number,
+  alcance: number,
+) => {
+  const q = fase - Math.floor(fase);
+  if (q < beta) return { x: L - (q / beta) * 2 * L, y: 0, apoio: q / beta };
+  const w = (q - beta) / (1 - beta);
+  // Hermite de -L a +L com a velocidade do apoio nas duas pontas (continua)
+  const m = (-2 * L * (1 - beta)) / beta;
+  const w2 = w * w;
+  const w3 = w2 * w;
+  const x =
+    (2 * w3 - 3 * w2 + 1) * -L +
+    (w3 - 2 * w2 + w) * m +
+    (-2 * w3 + 3 * w2) * L +
+    (w3 - w2) * m;
+  const a = Math.log(0.5) / Math.log(Math.min(0.9, Math.max(0.1, pico)));
+  const extra = -chute * sen2(w / 0.5) + alcance * sen2((w - 0.45) / 0.55);
+  return {
+    x: x + extra,
+    y: H * Math.sin(Math.PI * Math.pow(w, a)),
+    apoio: -1,
+  };
+};
+
+/** Corpo no ciclo fluido: pes, afundar do quadril, subida no voo e aceno da cabeca. */
+export const corpoFluido = (
+  m: ConfigMarcha,
+  F: CicloFluido,
+  v: number,
+  fase: number,
+) => {
+  const u = fracaoCorrida(m, v);
+  const n = quadrosPorPasso(m, F, v);
+  const T = (2 * n) / F.fps; // duracao do ciclo (2 passos)
+  const beta = mistura(F.apoio, u);
+  // passada limitada a 20% acima da velocidade de corrida: mais rapido que isso
+  // o pe escorrega um pouco em vez de abrir as pernas num espacate
+  const vPassada = Math.min(v, 1.2 * m.correr.velocidade);
+  const L = (vPassada * T * beta) / 2;
+  const H = mistura(F.levantarPx, u);
+  const pico = mistura(F.picoBalanco, u);
+  const ch = mistura(F.chutePx, u);
+  const al = mistura(F.alcancePx, u);
+  const peE = peFluido(L, H, beta, pico, fase, ch, al);
+  const peD = peFluido(L, H, beta, pico, fase + 0.5, ch, al);
+  const c = (p: { apoio: number }) =>
+    p.apoio >= 0 ? Math.sin(Math.PI * p.apoio) : 0;
+  const afundar = mistura(F.afundarPx, u) * Math.max(c(peE), c(peD));
+  // voo: os dois pes no ar ([beta, 0.5) e [0.5 + beta, 1))
+  let voo = 0;
+  const q = (fase - Math.floor(fase)) % 0.5;
+  if (beta < 0.5 && q >= beta)
+    voo = F.vooPx * u * Math.sin((Math.PI * (q - beta)) / (0.5 - beta));
+  const cabeca =
+    F.cabeca.graus *
+    Math.cos(4 * Math.PI * (fase - beta / 2 - F.cabeca.atrasoPasso / 2));
+  return { peE, peD, afundar, voo, cabeca };
 };
 
 /** Pe na fase do passo: apoio (vai de +S/2 a -S/2) e balanco (volta pelo ar). */
@@ -119,9 +248,13 @@ export const trechosMarcha = (lista: Caminhada[]): Trecho[] => {
   if (ja) return ja;
   const r: Trecho[] = [];
   lista.forEach((c) => {
-    const semSaida = lista.some((d) => d.emenda && Math.abs(d.inicio - c.fim) < 1e-6);
+    const semSaida = lista.some(
+      (d) => d.emenda && Math.abs(d.inicio - c.fim) < 1e-6,
+    );
     const D = Math.abs(c.paraX - c.deX);
-    const ant = c.emenda ? r.find((p) => Math.abs(p.c.fim - c.inicio) < 1e-6) : undefined;
+    const ant = c.emenda
+      ? r.find((p) => Math.abs(p.c.fim - c.inicio) < 1e-6)
+      : undefined;
     let r0 = 0;
     if (ant) {
       // velocidade que vinha (o anterior termina sem rampa: K * 1); I(r0) = a + b r0
@@ -169,13 +302,17 @@ export const estadoMarcha = (
   const lista = b.caminhadas ?? [];
   const trs = trechosMarcha(lista);
   let dx = 0;
-  let sentido = lista.length ? Math.sign(lista[0].paraX - lista[0].deX) || 1 : 1;
+  let sentido = lista.length
+    ? Math.sign(lista[0].paraX - lista[0].deX) || 1
+    : 1;
   let ativo: Caminhada | null = null;
   let v = 0;
   for (const tr of trs) {
     const { c } = tr;
     if (t >= c.inicio) {
-      dx = c.deX + (c.paraX - c.deX) * Math.min(1, integral(tr, t) / Math.max(1e-6, tr.I));
+      dx =
+        c.deX +
+        (c.paraX - c.deX) * Math.min(1, integral(tr, t) / Math.max(1e-6, tr.I));
       sentido = Math.sign(c.paraX - c.deX) || sentido;
     }
     const e = env(tr, t);
@@ -186,7 +323,20 @@ export const estadoMarcha = (
   }
   // fase: integral de passos/s (a cadencia muda com a velocidade)
   let fase = 0;
-  if (comFase && b.marcha && trs.length) {
+  const F = b.marcha?.fluido;
+  if (comFase && b.marcha && F && trs.length) {
+    // ciclo fluido: quadro a quadro, cada passo com um numero inteiro de quadros
+    const t0 = Math.min(...lista.map((c) => c.inicio));
+    const tf = Math.min(t, Math.max(...lista.map((c) => c.fim)));
+    const h = 1 / F.fps;
+    for (let s = t0; s < tf; s += h) {
+      const passo = Math.min(h, tf - s);
+      const vv = velocidadeEm(trs, s + passo / 2);
+      if (vv <= 0) continue;
+      fase +=
+        (passo * F.fps) / (2 * quadrosPorPasso(b.marcha, F, vv / b.escala));
+    }
+  } else if (comFase && b.marcha && trs.length) {
     const t0 = Math.min(...lista.map((c) => c.inicio));
     const tf = Math.min(t, Math.max(...lista.map((c) => c.fim)));
     const h = 1 / 60;

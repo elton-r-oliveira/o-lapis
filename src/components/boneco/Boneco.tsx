@@ -16,6 +16,7 @@ import { PontaLapis } from "../traco/PontaLapis";
 import { BonecoVisual, CamadaBoneco } from "./BonecoVisual";
 import {
   ConfigMarcha,
+  corpoFluido,
   estadoMarcha,
   PassoMarcha,
   passoNaVelocidade,
@@ -449,7 +450,27 @@ export const Boneco: React.FC<{
     pesoMarcha = marcha.ativo?.deslizar
       ? 0
       : Math.min(1, vb / Math.max(1e-3, 0.5 * b.marcha.andar.velocidade));
-    if (pesoMarcha > 0) {
+    const F = b.marcha.fluido;
+    if (pesoMarcha > 0 && F) {
+      // ciclo fluido: tudo continuo a partir da fase (ver CicloFluido)
+      const w = pesoMarcha;
+      const sx = sxMarcha;
+      const cf = corpoFluido(b.marcha, F, vb, marcha.fase);
+      pose.peEX += sx * cf.peE.x * w;
+      pose.peEY += cf.peE.y * w;
+      pose.peDX += sx * cf.peD.x * w;
+      pose.peDY += cf.peD.y * w;
+      pose.quadrilY += cf.afundar * w;
+      pose.quadrilX += sx * passoM.quadrilPx * w;
+      pose.tronco += sx * passoM.troncoGraus * w;
+      const A = passoM.bracosGraus * w;
+      const c = Math.cos(2 * Math.PI * marcha.fase);
+      pose.ombroE += -sx * A * c;
+      pose.ombroD += sx * A * c;
+      pose.cotoveloE += sx * passoM.dobraCotoveloGraus * w;
+      pose.cotoveloD += sx * passoM.dobraCotoveloGraus * w;
+      pose.cabeca += cf.cabeca * w;
+    } else if (pesoMarcha > 0) {
       const w = pesoMarcha;
       const sx = sxMarcha;
       // pes plantados (a fase anda com a distancia), passada cresce com a velocidade
@@ -540,7 +561,12 @@ export const Boneco: React.FC<{
       const w = mm.ativo?.deslizar
         ? 0
         : Math.min(1, vb / Math.max(1e-3, 0.5 * b.marcha.andar.velocidade));
-      if (w > 0) {
+      if (w > 0 && b.marcha.fluido) {
+        // fluido: a figura inteira so sobe na fase de voo (sem quique por pisada)
+        const voo = corpoFluido(b.marcha, b.marcha.fluido, vb, mm.fase).voo;
+        n += (w * voo) / Math.max(1, b.marcha.fluido.vooPx);
+        px += w * voo;
+      } else if (w > 0) {
         const v = w * (0.5 - 0.5 * Math.cos(4 * Math.PI * mm.fase));
         n += v;
         px += v * passoNaVelocidade(b.marcha, vb).quiquePx;

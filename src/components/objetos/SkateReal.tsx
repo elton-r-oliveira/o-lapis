@@ -21,6 +21,8 @@ import { DesenhoStoryboard } from "../traco/Desenho";
 // cima (a cena informa o x dessa pessoa) e as rodas giram pela distancia.
 // Mesmo sistema de coordenadas do desenho (src/desenhos/skate.ts).
 
+type MontaSkate = { em: number; desceEm?: number };
+
 export type SkateStoryboard = {
   /** O desenho de onde ele sai (posicao e escala iniciais). */
   desenho: DesenhoStoryboard;
@@ -40,8 +42,11 @@ export type SkateStoryboard = {
     /** Onde assenta: x do centro e y do chao (base das rodas), px do palco. */
     chao: { x: number; y: number };
   };
-  /** Alguem sobe e anda nele a partir de `em`; em `desceEm` ele para onde estiver. */
-  monta?: { em: number; desceEm?: number };
+  /**
+   * Alguem sobe e anda nele a partir de `em`; em `desceEm` ele para onde
+   * estiver. Lista = sobe e desce varias vezes (as distancias se somam).
+   */
+  monta?: MontaSkate | MontaSkate[];
 };
 
 /** Skate real com a base das rodas em (0, 0), coords do desenho. `giroRodas` em graus. */
@@ -120,12 +125,15 @@ export const SkateReal: React.FC<{
     y = R.chao.y - Math.sin(Math.PI * u) * R.quique.alturaPx * esc;
   }
   // andando com quem esta em cima
-  const m = S.monta;
+  const montas = S.monta ? (Array.isArray(S.monta) ? S.monta : [S.monta]) : [];
   let andou = 0;
-  if (m && xDeQuemMonta && t >= m.em) {
-    const tAte = m.desceEm !== undefined ? Math.min(t, m.desceEm) : t;
-    andou = xDeQuemMonta(tAte) - xDeQuemMonta(m.em);
-    x = R.chao.x + andou;
+  if (xDeQuemMonta) {
+    for (const m of montas) {
+      if (t < m.em) continue;
+      const tAte = m.desceEm !== undefined ? Math.min(t, m.desceEm) : t;
+      andou += xDeQuemMonta(tAte) - xDeQuemMonta(m.em);
+    }
+    if (montas.some((m) => t >= m.em)) x = R.chao.x + andou;
   }
   // rodas: giram pela distancia (e um pouco na queda)
   const raioRoda = SKATE_RODAS[0].r * esc;

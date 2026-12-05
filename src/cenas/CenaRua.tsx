@@ -12,6 +12,7 @@ import { Camera2D } from "../components/camera/Camera2D";
 import { Carro } from "../components/cenarios/Carro";
 import { FolhaVento } from "../components/cenarios/FolhaVento";
 import { Porta } from "../components/cenarios/Porta";
+import { MuroObra } from "../components/cenarios/MuroObra";
 import { Poste } from "../components/cenarios/Poste";
 import { Perseguidor } from "../components/personagens/Perseguidor";
 import { Gato } from "../components/personagens/Gato";
@@ -91,6 +92,9 @@ export const CenaRua: React.FC<{ cena: CenaRuaStoryboard }> = ({ cena }) => {
         <Papel />
         <Rua rua={cena.rua} fundoDx={fundoDx} />
         {cena.porta ? <Porta porta={cena.porta} /> : null}
+        {(cena.muros ?? []).map((m, k) => (
+          <MuroObra key={`m${k}`} muro={m} />
+        ))}
         {(cena.postes ?? []).map((p, k) => (
           <Poste key={k} poste={p} />
         ))}
@@ -109,9 +113,9 @@ export const CenaRua: React.FC<{ cena: CenaRuaStoryboard }> = ({ cena }) => {
         {(cena.pedestres ?? []).map((p, k) => (
           <Pedestre key={k} pedestre={p} />
         ))}
-        {(cena.perseguidores ?? []).map((p, k) => (
-          <Perseguidor key={k} perseguidor={p} />
-        ))}
+        {(cena.perseguidores ?? []).map((p, k) =>
+          p.naFrente ? null : <Perseguidor key={k} perseguidor={p} />,
+        )}
         {cena.skate ? (
           <SkateReal
             skate={cena.skate}
@@ -136,6 +140,18 @@ export const CenaRua: React.FC<{ cena: CenaRuaStoryboard }> = ({ cena }) => {
         {(cena.bananas ?? []).map((b, k) => (
           <BananaReal key={`b${k}`} banana={b} />
         ))}
+        {/* perseguidores na faixa da frente da calcada (pisam na casca) */}
+        {(cena.perseguidores ?? []).map((p, k) =>
+          p.naFrente ? (
+            <Perseguidor key={`pf${k}`} perseguidor={p} parte="corpo" />
+          ) : null,
+        )}
+        {/* chapeus e maletas que voaram: por cima da pilha */}
+        {(cena.perseguidores ?? []).map((p, k) =>
+          p.naFrente ? (
+            <Perseguidor key={`ps${k}`} perseguidor={p} parte="soltos" />
+          ) : null,
+        )}
         {(cena.gatos ?? []).map((g, k) => (
           <Gato key={k} gato={g} />
         ))}

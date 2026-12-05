@@ -91,22 +91,57 @@ diz da bicicleta, da pose `pedalando` e de `pedaladas`, que foram removidos):
   `deslizar`: o corpo anda, as pernas ficam na pose). Os três vêm de longe e chegam à parede depois que ele saiu,
   param e olham o contorno.
 - **Cena 4:** ele chega deslizando de skate e desce; lápis 150 → 140. Beco: lápis "pela metade" = 140.
-- **Cena 4, a casca sendo riscada:** o skate para em x 6700 (perto do muro); o Téo desce e volta até 6280,
-  agacha (pose nova `agachadoDesenha`: quadril baixo, tronco para a direita; `joelhosLado: -1` enquanto risca) e
-  risca a casca NA FRENTE dele na calçada, à direita (x 6450, base y 1640, desenhada por cima dele: `naFrente`).
-  A mão direita alcança sem cruzar o corpo. Plano C: o Téo agachado inteiro e a casca (zoom 1,6).
-  O desenho `cascaBanana` foi refeito no formato clássico (em pé: pescoço com cabinho, abas caídas para os lados
-  e para a frente). Logo depois do risco (`banana` −0,02) ela vira **casca REAL e AMARELA** (componente
-  `BananaReal`, tokens novos `realAmarelo`, `realAmareloEscuro`, `realAmareloClaro`, `realAmareloDentro`), com
-  estalo e um pulinho, sem vermelho mágico. Depois ele levanta e recua para x 6800, passando por trás da casca.
-  A queda em cadeia, o muro e as maletas ficam para a próxima etapa.
+- **Cena 4, a casca sendo riscada:** o skate para em x 6800 (a roda da frente quase no muro); o Téo desce e anda
+  até 6130 (de `segunda` −0,15 a `menor` −0,4), agacha (pose nova `agachadoDesenha`: quadril baixo, tronco para a
+  direita; `joelhosLado: -1` enquanto risca) e risca a casca NA FRENTE dele na calçada, à direita (x 6300, base
+  y 1640, desenhada por cima dele: `naFrente`). A mão direita alcança sem cruzar o corpo. Plano C: o Téo agachado
+  inteiro e a casca (zoom 1,6). O desenho `cascaBanana` foi refeito no formato clássico (em pé: pescoço com cabinho,
+  abas caídas para os lados e para a frente). Logo depois do risco (`banana` −0,02) ela vira **casca REAL e AMARELA**
+  (componente `BananaReal`, tokens novos `realAmarelo`, `realAmareloEscuro`, `realAmareloClaro`,
+  `realAmareloDentro`), com estalo e um pulinho, sem vermelho mágico. Depois ele levanta e volta para x 6600, entre
+  a casca e o skate.
+- **Cena 4, a queda em cadeia (como dominós):** os três correm na faixa da FRENTE da calçada (y 1650, a da casca;
+  `naFrente`: desenhados por cima do Téo), espaçados 220 px, de `vez` −0,45 até o ponto de cada um. O primeiro pisa
+  na casca em `Funcionou` −1,45: escorrega (os pés deslizam 90 px, as pernas chutam 40°) e cai de costas em cima do
+  segundo (+0,3), que cai em cima do terceiro (+0,6). O último deita no chão e os outros ficam inclinados,
+  apoiados um no outro (−88°, −71°, −62°; `queda.chaves`, o corpo acelera entre chaves e as costas apoiam no
+  chão). A casca escapa do pé e voa para a frente (`chutada`). Chapéus: o do primeiro sobe alto e cai de boca para
+  baixo nos pés do Téo; os outros voam para trás. Maletas: escapam da mão, caem deitadas no chão da frente, junto
+  ao meio-fio, e abrem (tampa erguida mostrando só o forro, risquinhos de estalo): o que tem dentro nunca aparece.
+  Chapéus e maletas soltos são desenhados por cima da pilha.
+- **Cena 4, a fuga (pedido do diretor):** ele desenha a casca e foge na hora: levanta em `banana` fim −0,15, corre
+  de volta até o skate (x 6800, +0,65), sobe (pose `skate`) e desliza até o muro de obra (+0,75 a +2,3, x 7240; o
+  skate anda nas duas montadas: `skate.monta` virou lista). Sem mão na boca nem sorrisinho: a câmera fica com os
+  três. Plano D aberto a partir de `banana` fim (zoom 0,84 → 0,98, aproximando devagar da pilha): o Téo saindo de
+  skate, os três chegando e o tombo em cadeia; "Funcionou. Até demais." sobre a pilha. Plano E (`demais` fim −0,05,
+  ~1 s): o Téo parado de skate diante do muro, olha o muro e olha para trás; corta para o beco.
+- **Muro de obra (`MuroObra`):** atravessado na calçada no fim da rua (x 7360, 420 × 364, base 1700): blocos de concreto desencontrados (fileira de cima
+  incompleta), cavalete listrado na frente e um bloco solto. Só grafite.
+- **Cena 5 (`beco`), cenário novo (`Beco` + `CenaBeco`):** vista de lado, como a rua. Ao fundo a parede comprida
+  inteira de tijolos; à direita (x 900) a parede que fecha o beco, em perspectiva (`papelSombra`, fileiras fugindo
+  para o ponto de fuga); chão com juntas em perspectiva; um cano na parede. O Téo entra correndo pela esquerda e para
+  de costas para a parede do fundo (x 720). Os três entram devagar, em silêncio, em formação (uma faixa do chão para
+  cada um, o do meio sem chapéu) e fecham o cerco: param a 300–600 px dele em `E` −0,7. Plano A aberto (zoom
+  0,8 → 0,92), B close do lápis pela metade (140) na mão com os dois olhos (zoom 2,4; o lápis fica firme na mão, sem
+girar), C o Téo e os três. Depois do close o lápis desce
+  para o peito (`examinaPerto`) enquanto ele olha parede, lápis e eles; decide (olhos semicerrados) e levanta o
+  lápis bem alto (`levantaMao`, `metade` fim +1,7); o preto corta no meio do gesto (+2,0), sem mostrar desenho.
+- **Vinheta:** a mesma do Ep1; o lápis entra com 140 (comprimento do fim do episódio).
+- **Marcha FLUIDA (aprovada):** o Téo anda e corre com o ciclo fluido (`marcha.fluido`, ver `CicloFluido` em
+  `src/components/boneco/marcha.ts`) em fuga-casa, skate, casca-de-banana e beco: contínuo pela fase, sem quique por
+  pisada, cadência em quadros inteiros (15 → 10 por passo), fase de voo na corrida, achatar 1,5% só correndo. A
+  passada é limitada a 1,2× a velocidade de corrida (trechos mais rápidos, como a entrada no beco, não abrem as pernas
+  em espacate). A vinheta continua com o ciclo antigo. A corrida de volta ao skate na cena 4 ficou 0,2 s mais longa
+  (sobe no skate em `banana` fim +0,95).
 - **Peças novas:** `src/desenhos/skate.ts` (`skate` e `skateEmPe`), `src/components/objetos/SkateReal.tsx`
   (vermelho real em três tons, rodas `grafiteEscuro` que giram pela distância, sombra chapada), pose `skate`,
   `Caminhada.deslizar`, `Desenho.lapis.encolherAte`, `Desenho.contornoFica`, CenaRua `desenhos` e `skate`.
 
-Peças já implementadas: `Perseguidor` (`semente`, `caminhadas`, `maleta`, `chapeu`), `perseguidores[]` no quarto e na rua,
-`Porta`, `pacote` opcional na rua, `Caminhada.emenda`, `Boneco.maoEsquerdaNaFrente`, poses `pedalando` (provisória, acertar
-com a bicicleta) e `maoNaBoca`. A queda do perseguidor e a maleta abrindo (`queda`, `maleta.abreEm`) ficam para a cena 4.
+Peças já implementadas: `Perseguidor` (`semente`, `caminhadas`, `maleta` com `solta`/`abreEm`, `chapeu`, `chapeuVoa`,
+`queda`, `naFrente`), `perseguidores[]` no quarto e na rua, `Porta`, `MuroObra`, `Beco`/`CenaBeco`, `pacote` opcional na
+rua, `Caminhada.emenda`, `Boneco.maoEsquerdaNaFrente`, `Boneco.joelhosLado`, poses `maoNaBoca` e `agachadoDesenha`,
+`BananaReal` (com `chutada`). As seções por cena abaixo são o plano original (bicicleta); onde divergem, vale a lista
+acima.
 
 ## Tabela-resumo
 

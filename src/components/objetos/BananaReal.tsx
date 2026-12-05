@@ -29,6 +29,18 @@ export type BananaRealStoryboard = {
     pulo: { alturaPx: number; segundos: number };
     estalo: { limite: number; frequencia: number; amortecimento: number };
   };
+  /**
+   * Pisaram nela: escapa do pe e voa para a frente em arco (px do palco),
+   * girando, e cai de novo no chao (`chaoDy` = mais perto da camera).
+   */
+  chutada?: {
+    em: number;
+    dx: number;
+    alturaPx: number;
+    segundos: number;
+    voltas: number;
+    chaoDy?: number;
+  };
 };
 
 const fechar = (d: string) => `${d} Z`;
@@ -100,18 +112,38 @@ export const BananaReal: React.FC<{ banana: BananaRealStoryboard }> = ({
           R.estalo.amortecimento,
         )
       : 0);
-  const [sx, sy] = escalaDeformacao(def);
+  // chutada: arco ate o novo lugar no chao
+  const C = B.chutada;
+  let x = d.x;
+  let chao = d.y;
+  let voo = 0;
+  let giro = 0;
+  let defChute = 0;
+  if (C && t >= C.em) {
+    const v = clamp01((t - C.em) / Math.max(1e-3, C.segundos));
+    x = d.x + C.dx * v;
+    chao = d.y + (C.chaoDy ?? 0) * v;
+    voo = Math.sin(Math.PI * v) * C.alturaPx;
+    giro = 360 * C.voltas * v;
+    defChute = pulsoElastico(
+      t - C.em - C.segundos,
+      -R.estalo.limite,
+      R.estalo.frequencia,
+      R.estalo.amortecimento,
+    );
+  }
+  const [sx, sy] = escalaDeformacao(def + defChute);
   return (
     <g>
       <ellipse
-        cx={d.x}
-        cy={d.y + 10 * esc}
-        rx={120 * esc}
+        cx={x}
+        cy={chao + 10 * esc}
+        rx={120 * esc * (1 - Math.min(0.6, voo / 400))}
         ry={14 * esc}
         fill={PALETA.papelSombra}
       />
       <g
-        transform={`translate(${d.x} ${d.y - sobe}) scale(${esc * sx} ${esc * sy})`}
+        transform={`translate(${x} ${chao - sobe - voo}) rotate(${giro} 0 ${-60 * esc}) scale(${esc * sx} ${esc * sy})`}
       >
         <BananaForma />
       </g>

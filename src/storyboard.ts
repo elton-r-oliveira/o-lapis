@@ -28,6 +28,8 @@ import type { InterrogacaoStoryboard } from "./components/balao/Interrogacao";
 import type { PosteStoryboard } from "./components/cenarios/Poste";
 import type { CarroStoryboard } from "./components/cenarios/Carro";
 import type { PortaStoryboard } from "./components/cenarios/Porta";
+import type { MuroObraStoryboard } from "./components/cenarios/MuroObra";
+import type { BecoStoryboard } from "./components/cenarios/Beco";
 import type { VinhetaStoryboard } from "./components/vinheta/Vinheta";
 import type { FolhaVentoStoryboard } from "./components/cenarios/FolhaVento";
 import type { GatoStoryboard } from "./components/personagens/Gato";
@@ -90,6 +92,8 @@ export type CenaRuaStoryboard = CenaBase & {
   carros?: CarroStoryboard[];
   /** Porta na parede (casa do Teo, ep. 2). */
   porta?: PortaStoryboard;
+  /** Muros baixos de obra na calcada (ep. 2, fim da rua). */
+  muros?: MuroObraStoryboard[];
   /** Perseguidores na calcada, atras do Teo (lista de tras para a frente). */
   perseguidores?: PerseguidorStoryboard[];
   /**
@@ -147,6 +151,18 @@ export type CenaQuartoStoryboard = CenaBase & {
   pretoEm?: number;
 };
 
+// Beco sem saida (ep. 2, cena 5): o Teo encurralado, os perseguidores chegando
+// devagar e o corte para a tela escura.
+export type CenaBecoStoryboard = CenaBase & {
+  cenario: "beco";
+  beco: BecoStoryboard;
+  teo: BonecoStoryboard;
+  /** Perseguidores (a cena ordena pela faixa do chao, `y`). */
+  perseguidores?: PerseguidorStoryboard[];
+  /** Tela escura (grafiteEscuro) a partir deste instante. */
+  pretoEm?: number;
+};
+
 // Vinheta final (titulo escrito a lapis). Sem fala: instantes em segundos da cena.
 export type CenaVinhetaStoryboard = CenaBase & {
   cenario: "vinheta";
@@ -157,7 +173,8 @@ export type CenaStoryboard =
   | CenaVinhetaStoryboard
   | CenaPapelStoryboard
   | CenaRuaStoryboard
-  | CenaQuartoStoryboard;
+  | CenaQuartoStoryboard
+  | CenaBecoStoryboard;
 
 export type Storyboard = {
   fps: number;

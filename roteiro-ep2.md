@@ -62,14 +62,14 @@
 - **Som:** lápis riscando, estalo, "pop" ao sair da parede, "toc" no chão e no quique, rodinhas afastando; trote cansado dos três.
 
 ### Cena 4: A casca de banana (0:31 a 0:41)
-- **Visual:** a rua termina num obstáculo (um muro baixo de obra). Ele chega de skate, freia, desce e olha para trás: os perseguidores vêm correndo, em fila. Desenha uma **casca de banana** pequena, rápida. O primeiro pisa e escorrega, e os outros dois caem em cadeia, como dominós; os chapéus rolam, as maletas se abrem sem mostrar o que tem dentro. O Téo olha, surpreso e meio culpado.
+- **Visual:** a rua termina num obstáculo (um muro baixo de obra). Ele chega de skate, freia, desce e olha para trás: os perseguidores vêm correndo, em fila. Ele volta uns passos e, agachado, desenha uma **casca de banana** pequena e rápida na calçada, na frente dele; ela vira uma casca de verdade, amarela. Ele se levanta, corre de volta para o skate e foge deslizando até o muro de obra; a câmera fica com os três. O primeiro pisa na casca e escorrega (a casca voa do pé) e cai de costas em cima do segundo, que cai em cima do terceiro: dominós, um apoiado no outro. Os chapéus voam e as maletas caem e se abrem sem mostrar o que tem dentro. Corta para o Téo, parado de skate diante do muro (a rua acabou), e daí para o beco.
 - **Narração:** "Na segunda vez, ele pensou ainda menor. Uma casca de banana." e, depois do tombo, "Funcionou. Até demais."
 - **Close do lápis:** de 150 para 140 (um desenho pequeno gasta pouco).
-- **Téo:** olhos arregalados vendo o tombo, depois mão na boca e um sorrisinho culpado.
+- **Téo:** concentrado desenhando; olha os três vindo e foge.
 - **Som:** lápis curto, "pisão", escorregão, queda em cadeia.
 
 ### Cena 5: O beco (0:41 a 0:52,5)
-- **Visual:** o Téo foge por um beco e dá de cara com o fundo: uma parede de tijolos. Os perseguidores, de pé de novo (um sem chapéu), chegam à entrada do beco e **andam devagar**, em silêncio, cercando. Close do lápis na mão do Téo: pela metade. Ele olha para a parede, para o lápis, para eles. Corte para preto na hora em que ele levanta o lápis (sem mostrar o desenho).
+- **Visual:** o Téo foge por um beco (vista de lado: parede de tijolos ao fundo e a parede que fecha o beco à direita) e dá de cara com o fundo. Os perseguidores, de pé de novo (um sem chapéu), chegam à entrada do beco e **andam devagar**, em silêncio, cercando. Close do lápis na mão do Téo: pela metade. Ele olha para a parede, para o lápis, para eles. Corte para preto na hora em que ele levanta o lápis (sem mostrar o desenho).
 - **Narração:** "Só que dessa vez não havia para onde correr. E o lápis estava pela metade."
 - **Téo:** sobrancelhas preocupadas, boca tensa, olhar indo da parede para o lápis e para eles; no final, olhos semicerrados (decidindo).
 - **Câmera:** aproximação lenta no Téo, depois close no lápis, depois preto.

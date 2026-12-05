@@ -43,10 +43,30 @@ const deformacao = { limite: 0.08, frequencia: 2.4, amortecimento: 5 };
 // Marcha do Teo no ep. 2: ciclo UNICO de andar e correr guiado pela velocidade (src/components/boneco/marcha.ts,
 // mesmos valores de MARCHA_TEO em src/laboratorio/TesteCorrida.tsx). Com marcha, o estilo de cada caminhada e
 // ignorado: valem so tempos, posicoes, rampaSegundos e emenda (numa emenda ele acelera continuamente).
-const marcha = {
+const marchaAntiga = {
   andar: { velocidade: 160, passoPx: 70, levantarPx: 16, bracosGraus: 20, troncoGraus: 4, quiquePx: 5, quadrilPx: 5, dobraCotoveloGraus: 20, cabecaBalancoGraus: 1, achatar: 0.02, cabeloGraus: 4 },
   correr: { velocidade: 420, passoPx: 125, levantarPx: 42, bracosGraus: 42, troncoGraus: 11, quiquePx: 12, quadrilPx: 6, dobraCotoveloGraus: 80, cabecaBalancoGraus: 2.5, achatar: 0.06, cabeloGraus: 12 },
   virar: 0.9, olharX: 0.9, molaRosto: "elastica",
+};
+// Ciclo FLUIDO (aprovado; MARCHA_TEO_FLUIDO em src/laboratorio/TesteCorrida.tsx): continuo pela fase, sem quique
+// por pisada, cadencia em quadros inteiros (15 -> 10 por passo), fase de voo na corrida, achatar quase nulo.
+// Vale em todas as cenas com o Teo andando/correndo (fuga-casa, skate, banana, beco); a vinheta fica no antigo.
+const marcha = {
+  ...marchaAntiga,
+  andar: { ...marchaAntiga.andar, achatar: 0 },
+  correr: { ...marchaAntiga.correr, achatar: 0.015 },
+  fluido: {
+    fps: 30,
+    quadrosPorPasso: { andar: 15, correr: 10 },
+    apoio: { andar: 0.6, correr: 0.36 },
+    chutePx: { andar: 4, correr: 45 },
+    alcancePx: { andar: 8, correr: 40 },
+    afundarPx: { andar: 2, correr: 6 },
+    vooPx: 8,
+    levantarPx: { andar: 18, correr: 60 },
+    picoBalanco: { andar: 0.5, correr: 0.35 },
+    cabeca: { graus: 1.5, atrasoPasso: 0.15 },
+  },
 };
 const teoBase = { semente: "teo", escala: 1.2, acompanhamentoSegundos: 0.07, cabelo, idle, deformacao, marcha };
 // Camera acompanhando o Teo (pan lateral): ele a ~1/3 da borda de tras, espaco livre na frente do rosto; quem vem
@@ -486,7 +506,7 @@ const freia = W(47, "Na", { antes: 0.15 });
 const riscoBananaIni = W(54, "Uma", { antes: 0.55 });
 const riscoBananaFim = W(57, "banana", { antes: 0.12 });
 const duracaoBanana = r3(T(57, "banana").inicio - 0.12 - (T(54, "Uma").inicio - 0.55));
-const BANANA = { x: 6450, y: 1640 }; // base da casca: na calcada, NA FRENTE (perto da camera) e a DIREITA do Teo agachado (a mao alcanca sem cruzar o corpo) // no chao, logo a frente e a esquerda dos pes do Teo (no caminho dos tres)
+const BANANA = { x: 6300, y: 1640 }; // base da casca: na calcada, NA FRENTE (perto da camera) e a DIREITA do Teo agachado (a mao alcanca sem cruzar o corpo) // no chao, logo a frente e a esquerda dos pes do Teo (no caminho dos tres)
 const desenhoBanana = {
   semente: "banana-ep2", x: BANANA.x, y: BANANA.y, escala: 0.7, plano: 1,
   risco: { inicio: riscoBananaIni, duracao: duracaoBanana, pausaEntreTracos: 0.08 },
@@ -502,22 +522,52 @@ const bananaReal = {
 };
 const pausaBanana = { de: mais(riscoBananaIni, -0.25), ate: mais(riscoBananaFim, 0.25) };
 // o skate ja e real (saiu da parede na cena 3): instantes no passado; ele chega deslizando
-const X_TEO4 = 6700; // onde o skate para (perto do muro); o Teo desce e volta uns passos para a esquerda
+const X_TEO4 = 6800; // onde o skate para (a roda da frente quase no muro); o Teo desce e volta uns passos para a esquerda
 const skateChegando = {
   desenho: { ...desenhoSkate, risco: { inicio: -40, duracao: duracaoSkate, pausaEntreTracos: 0.12 }, vida: { em: -31, ...vidaPadrao }, someEm: -30 },
   real: { ...realSkate, em: -30, chao: { x: X_TEO4 - 900, y: SKATE.chaoY } },
-  // anda com o Teo desde antes da cena e para quando ele desce
-  monta: { em: -1.2, desceEm: W(48, "segunda", { antes: 0.15 }) },
+  // anda com o Teo desde antes da cena e para quando ele desce; depois da casca ele volta, sobe de novo e
+  // desliza ate o muro
+  monta: [
+    { em: -1.2, desceEm: W(48, "segunda", { antes: 0.15 }) },
+    { em: W(57, "banana", { borda: "fim", depois: 0.95 }), desceEm: W(57, "banana", { borda: "fim", depois: 2.3 }) },
+  ],
 };
-// quedas em cadeia: cada um cai no ponto onde a corrida termina (perseguidor-k a 130 px atras do anterior)
-const quedaEm = [W(58, "Funcionou", { antes: 1.45 }), W(58, "Funcionou", { antes: 1.15 }), W(58, "Funcionou", { antes: 0.88 })];
+// Queda em cadeia, como dominos: os tres correm na faixa da FRENTE da calcada (a da casca, y 1650) e
+// sao desenhados por cima do Teo. O primeiro pisa na casca e escorrega (os pes vao para a frente, as
+// pernas chutam) caindo de costas em cima do segundo, que cai em cima do terceiro; o ultimo deita no
+// chao e os outros ficam inclinados, apoiados um no outro (dominos caidos). Cada um chega ao seu ponto
+// no instante em que o da frente encosta nele.
+const Y_P4 = 1650;
+const ESPACO_P4 = 220;
+const X_QUEDA = BANANA.x - 10; // os pes do primeiro em cima da casca
+const q0 = W(58, "Funcionou", { antes: 1.45 });
+const quedaEm = [q0, mais(q0, 0.3), mais(q0, 0.6)];
+const assenta = (s) => mais(q0, 0.6 + s);
+const pousoQueda = { limite: 0.1, frequencia: 3, amortecimento: 7 };
 const quedas = [
-  { tipo: "escorrega", chapeu: { voaPx: 140, dx: 170, segundos: 1.0, voltas: 1.5 } }, // rola ate os pes do Teo
-  { tipo: "tropeca", chapeu: { voaPx: 90, dx: -220, segundos: 0.8, voltas: 1 } },
-  { tipo: "tropeca", chapeu: { voaPx: 60, dx: 120, segundos: 0.6, voltas: 0.75 } },
+  {
+    chaves: [{ em: quedaEm[0], graus: 0 }, { em: quedaEm[1], graus: -24 }, { em: assenta(0.35), graus: -62 }],
+    escorrega: { px: 90, chuteGraus: 40, segundos: 0.3 },
+    pouso: pousoQueda,
+  },
+  { chaves: [{ em: quedaEm[1], graus: 0 }, { em: quedaEm[2], graus: -24 }, { em: assenta(0.4), graus: -71 }], pouso: pousoQueda },
+  { chaves: [{ em: quedaEm[2], graus: 0 }, { em: assenta(0.45), graus: -88 }], pouso: pousoQueda },
 ];
-const pouso = { limite: 0.15, frequencia: 3, amortecimento: 6 };
-const X0_P4 = 4500;
+// chapeus: o do primeiro vai parar nos pes do Teo (de cabeca para baixo); os outros voam para tras
+const chapeus = [
+  { em: mais(quedaEm[0], 0.08), dx: 100, alturaPx: 560, segundos: 1.1, voltas: 1.5, chaoDy: 40 }, // cai ao lado da casca, a esquerda dos pes do Teo
+  { em: mais(quedaEm[1], 0.1), dx: -330, alturaPx: 170, segundos: 0.8, voltas: 1, chaoDy: 60 },
+  { em: mais(quedaEm[2], 0.1), dx: -380, alturaPx: 130, segundos: 0.7, voltas: 1, chaoDy: 30 },
+];
+// maletas: escapam da mao, caem deitadas e a tampa abre de costas para a camera (dentro nunca aparece)
+const maletas = [
+  // caem no chao da FRENTE, junto ao meio-fio (desenhadas por cima da pilha), espalhadas
+  { solta: { em: mais(quedaEm[0], 0.05), dx: 60, alturaPx: 260, segundos: 0.55, voltas: 1, chaoDy: 60 } },
+  { solta: { em: mais(quedaEm[1], 0.05), dx: -120, alturaPx: 300, segundos: 0.6, voltas: 1.25, chaoDy: 70 } },
+  { solta: { em: mais(quedaEm[2], 0.05), dx: -230, alturaPx: 240, segundos: 0.55, voltas: 1, chaoDy: 55 } },
+].map((m, k) => ({ ...m, abreEm: mais(m.solta.em, m.solta.segundos + 0.12 + 0.08 * k), abrirSegundos: 0.18 }));
+const X0_P4 = 4200; // longe o bastante para ficarem fora do close da casca
 const cena4 = {
   id: "casca-de-banana", cenario: "rua",
   fim: W(60, "demais", { borda: "fim", depois: 1.0 }),
@@ -530,25 +580,30 @@ const cena4 = {
       // C: close da casca sendo riscada ("pensou ainda menor"), o lapis 150 -> 140, a magia
       // o Teo agachado inteiro e a casca no chao da frente, a direita dele
       { em: W(53, "menor"), de: { x: BANANA.x - 60, y: 1380, zoom: 1.6 }, para: { x: BANANA.x - 58, y: 1385, zoom: 1.7 }, deriva: derivaClose },
-      // D: o tombo em cadeia e a reacao
-      { em: W(57, "banana", { borda: "fim", depois: 0.15 }), de: { x: 6300, y: 1000, zoom: 1.2 }, para: { x: 6330, y: 990, zoom: 1.3 } },
+      // D: plano aberto: o Teo sai correndo pela direita, os tres chegam e caem em cadeia; a camera fica com
+      // eles e aproxima devagar da pilha ("Funcionou. Ate demais.")
+      { em: W(57, "banana", { borda: "fim" }), de: { x: 6090, y: 1010, zoom: 0.84 }, para: { x: 5980, y: 1060, zoom: 0.98 } },
+      // E: o Teo parado de skate na frente do muro de obra (a rua acabou): olha o muro e corta para o beco
+      { em: W(60, "demais", { borda: "fim", antes: 0.05 }), de: { x: 7230, y: 1080, zoom: 1.1 }, para: { x: 7240, y: 1070, zoom: 1.16 } },
     ],
   },
   rua,
-  muros: [{ semente: "muro-obra-ep2", x: 6900, largura: 420, baseY: 1700, altura: 370, traco }],
+  // a rua termina num muro baixo de obra atravessado na calcada: ele foge de skate ate ele
+  muros: [{ semente: "muro-obra-ep2", x: 7360, largura: 420, baseY: 1700, altura: 364, traco }],
   skate: skateChegando,
   desenhos: [{ nome: "cascaBanana", config: desenhoBanana, maoDoTeo: true, naFrente: true }],
-  bananas: [bananaReal],
+  // o primeiro pisa: a casca escapa do pe e voa para a frente, girando
+  bananas: [{ ...bananaReal, chutada: { em: mais(quedaEm[0], 0.03), dx: 200, alturaPx: 150, segundos: 0.5, voltas: 1, chaoDy: 30 } }],
   perseguidores: tres((k, a) => ({
-    x: X0_P4 - 130 * k,
+    x: X0_P4 - ESPACO_P4 * k, y: Y_P4, naFrente: true,
+    // B: vem correndo em fila (fora de quadro no close da casca) e cada um chega ao seu ponto no instante
+    // da sua queda
     caminhadas: [
-      // B: correm em fila
-      { inicio: mais(W(49, "vez", { antes: 0.45 }), a), fim: mais(W(54, "Uma"), a), deX: 0, paraX: 1000, ...pCorrida },
-      // (fora de quadro no close) disparam e cada um chega ao ponto da queda no instante dela
-      { inicio: mais(quedaEm[k], -1.4), fim: quedaEm[k], deX: 1000, paraX: BANANA.x - X0_P4, ...pCorrida, rampaSegundos: 0.1 },
+      { inicio: mais(W(49, "vez", { antes: 0.45 }), a), fim: quedaEm[k], deX: 0, paraX: X_QUEDA - X0_P4, ...pCorrida },
     ],
-    queda: { em: quedaEm[k], segundos: 0.45, pouso, ...quedas[k] },
-    maleta: { abreEm: mais(quedaEm[k], 0.2), abrirSegundos: 0.15 },
+    queda: quedas[k],
+    chapeuVoa: chapeus[k],
+    maleta: maletas[k],
   })),
   teo: {
     ...teoBase, x: X_TEO4, y: 1610,
@@ -556,25 +611,24 @@ const cena4 = {
       { em: 0, pose: "skate" },
       { em: W(48, "segunda", { antes: 0.2 }), pose: "neutro", antecipacao: 0.1, antecipacaoSegundos: 0.1 },
       { em: W(53, "menor", { antes: 0.35 }), pose: "agachadoDesenha", antecipacao: 0.08, antecipacaoSegundos: 0.1 },
+      // levanta, corre ate o skate e sobe nele
       { em: W(57, "banana", { borda: "fim", antes: 0.15 }), pose: "neutro" },
-      { em: W(59, "Até", { antes: 0.45 }), pose: "maoNaBoca", mola: "rapida" },
-      { em: W(60, "demais", { borda: "fim", depois: 0.15 }), pose: "neutro" },
+      { em: W(57, "banana", { borda: "fim", depois: 0.85 }), pose: "skate", antecipacao: 0.1, antecipacaoSegundos: 0.08 },
     ],
     // agachado riscando: os dois joelhos para a esquerda (a casca, a direita, fica a vista)
     joelhosLado: [{ de: W(53, "menor", { antes: 0.35 }), ate: W(57, "banana", { borda: "fim", antes: 0.15 }), lado: -1 }],
-    // a mao cobre a boca (fica na frente do rosto) enquanto dura a pose maoNaBoca
-    maoEsquerdaNaFrente: [{ de: W(59, "Até", { antes: 0.3 }), ate: W(60, "demais", { borda: "fim", depois: 0.3 }) }],
     caminhadas: [
       // chega deslizando de skate e freia
       { inicio: -1.2, fim: freia, deX: -900, paraX: 0, ...tSkate, rampaSegundos: 0.5 },
       // desce do skate para a esquerda
-      { inicio: W(48, "segunda", { antes: 0.15 }), fim: W(49, "vez", { antes: 0.3 }), deX: 0, paraX: -420, ...tPassoCurto },
-      // levanta e recua para longe da casca
-      { inicio: W(57, "banana", { borda: "fim" }), fim: W(57, "banana", { borda: "fim", depois: 0.45 }), deX: -420, paraX: 100, ...tPassoCurto },
+      { inicio: W(48, "segunda", { antes: 0.15 }), fim: W(53, "menor", { antes: 0.4 }), deX: 0, paraX: -670, ...tAndarRapido },
+      // desenhou a casca e SAI CORRENDO ate o skate (passa por tras da casca), sobe e desliza ate o muro
+      // (sai do quadro); a camera fica nos tres
+      { inicio: W(57, "banana", { borda: "fim" }), fim: W(57, "banana", { borda: "fim", depois: 0.85 }), deX: -670, paraX: 0, ...tCorrida, rampaSegundos: 0.25 },
+      { inicio: W(57, "banana", { borda: "fim", depois: 0.95 }), fim: W(57, "banana", { borda: "fim", depois: 2.3 }), deX: 0, paraX: 440, ...tSkate, rampaSegundos: 0.4 },
     ],
     sustos: [
       { em: W(47, "Na", { antes: 0.12 }), intensidade: 0.5 },
-      { em: mais(quedaEm[0], 0.05), intensidade: 0.4 },
     ],
     lapisNaMao: {
       em: 0, ...lapisMao(150),
@@ -590,14 +644,10 @@ const cena4 = {
         { em: W(49, "vez", { antes: 0.3 }), olhos: "aberto", sobrancelhas: "preocupadas", boca: "tensa" },
         // "pensou pequeno": decide
         { em: W(51, "pensou", { antes: 0.3 }), olhos: "semicerrado", sobrancelhas: "franzidas", boca: "tensa" },
+        // foge
         { em: W(57, "banana", { borda: "fim", antes: 0.15 }), olhos: "aberto", sobrancelhas: "preocupadas", boca: "tensa" },
-        // o primeiro pisa na casca
-        { em: W(58, "Funcionou", { antes: 1.6 }), olhos: "arregalado", sobrancelhas: "levantadas", boca: "aberta" },
-        { em: W(58, "Funcionou", { antes: 0.3 }), olhos: "aberto", sobrancelhas: "levantadas", boca: "fechada" },
-        // mao na boca: culpa
-        { em: W(59, "Até", { antes: 0.35 }), olhos: "arregalado", sobrancelhas: "levantadas", boca: "fechada" }, // mao na boca
-        // tira a mao: sorrisinho culpado
-        { em: W(60, "demais", { borda: "fim", depois: 0.05 }), olhos: "semicerrado", sobrancelhas: "preocupadas", boca: "sorriso" },
+        // parado no muro: e agora?
+        { em: W(60, "demais", { borda: "fim", antes: 0.2 }), olhos: "arregalado", sobrancelhas: "preocupadas", boca: "tensa" },
       ],
       {
         inicial: { x: 0.7, y: 0.1 }, cabecaSegue: 0.5, atrasoCabecaSegundos: 0.1,
@@ -605,24 +655,25 @@ const cena4 = {
           { em: W(47, "Na", { antes: 0.3 }), x: 0.85, y: -0.1 },           // o muro
           { em: W(49, "vez", { antes: 0.4 }), x: -0.95, y: -0.05 },        // os tres vindo
           { em: W(53, "menor", { antes: 0.2 }), x: 0.45, y: 0.85 },      // o chao onde vai riscar
-          { em: W(57, "banana", { borda: "fim", antes: 0.1 }), x: -0.9, y: 0.1 },
-          { em: W(58, "Funcionou", { antes: 1.5 }), x: -0.6, y: 0.55 },    // o tombo
-          { em: W(58, "Funcionou", { antes: 0.75 }), x: 0.05, y: 0.9 },    // o chapeu parando no pe dele
-          { em: W(59, "Até", { antes: 0.4 }), x: -0.5, y: 0.4 },           // a pilha
-          { em: W(60, "demais", { borda: "fim", depois: 0.1 }), x: 0, y: 0 }, // sorrisinho para a camera
+          { em: W(57, "banana", { borda: "fim", antes: 0.1 }), x: -0.9, y: 0.1 },   // olha os tres vindo
+          { em: W(57, "banana", { borda: "fim", depois: 0.3 }), x: 0.9, y: 0 },     // e corre olhando para a frente
+          { em: W(60, "demais", { borda: "fim", antes: 0.3 }), x: 0.85, y: -0.3 }, // o muro
+          { em: W(60, "demais", { borda: "fim", depois: 0.45 }), x: -0.9, y: 0 },  // olha para tras (eles)
         ],
       },
     ),
   },
   sons: [
-    { em: W(47, "Na", { antes: 0.45 }), nome: "rodinhas-freando", nota: "o skate freia perto do muro" },
+    { em: W(47, "Na", { antes: 0.45 }), nome: "rodinhas-freando", nota: "o skate freia (ve os tres vindo)" },
     { em: riscoBananaIni, nome: "lapis-riscando", nota: `curto (${duracaoBanana} s)` },
     { em: W(57, "banana", { antes: 0.02 }), nome: "estalo", nota: "a casca vira real e amarela (pulinho)" },
+    { em: W(57, "banana", { borda: "fim" }), nome: "passos-corrida", nota: "o Teo corre de volta ao skate" },
+    { em: W(57, "banana", { borda: "fim", depois: 0.95 }), nome: "rodinhas", nota: "sobe no skate e foge ate o muro (sai do quadro)" },
     { em: quedaEm[0], nome: "pisao" },
     { em: mais(quedaEm[0], 0.05), nome: "escorregao" },
     ...quedaEm.map((q, k) => ({ em: mais(q, 0.4), nome: "baque", nota: `queda do perseguidor-${k + 1}` })),
     ...quedaEm.map((q, k) => ({ em: mais(q, 0.2), nome: "maleta-abre", nota: `clique da maleta do perseguidor-${k + 1}` })),
-    { em: mais(quedaEm[0], 0.3), nome: "chapeu-rolando", nota: "chapeu do primeiro rola ate os pes do Teo (1.0 s)" },
+    { em: mais(quedaEm[0], 0.3), nome: "chapeu-rolando", nota: "chapeu do primeiro sobe alto e cai de boca para baixo ao lado da casca (1.1 s)" },
   ],
 };
 
@@ -632,58 +683,62 @@ const cena4 = {
 // Indices: 61 So, 62 que, 65 nao, 68 onde, 69 correr | 70 E, 73 estava, 75 metade.
 // =====================================================================================
 const depoisMetade = (s) => W(75, "metade", { borda: "fim", depois: s });
+// Vista de lado, como a rua: a parede comprida do beco inteira de tijolos ao fundo e, a direita, a parede
+// que fecha o beco em perspectiva (o Teo fica de costas para ela).
 const beco = {
-  semente: "beco-ep2", paredeBaseY: 1480, esquerda: -900, direita: 1700,
-  entradaX: -380, fundoX: 900,
-  tijolo: { larguraPx: 92, alturaPx: 44 },
-  tijolos: [{ x: -700, y: 640 }, { x: -300, y: 1050 }, { x: 80, y: 700 }, { x: 420, y: 1120 }, { x: 560, y: 520 }],
+  semente: "beco-ep2", paredeBaseY: 1480, topoY: -260, esquerda: -1300, fundoX: 900, fundoProfundidadePx: 1500,
+  fuga: { x: 480, y: 1080 },
+  tijolo: { larguraPx: 92, alturaPx: 44 }, canoX: 60,
   traco,
+  tracoTijolo: { pressao: { espessura: 4, pontas: 0.4, variacao: 0.15 }, irregularidade: { amplitude: 1, ondaPx: 70 } },
 };
+// Os tres entram em formacao, cada um numa faixa do chao, e fecham o cerco: os dos lados (faixa do fundo e
+// da frente) chegam mais perto; o do meio, sem chapeu (perdeu na queda), para um pouco atras.
+const faixasBeco = [{ y: 1600, ate: 270 }, { y: 1530, ate: 480 }, { y: 1690, ate: 60 }];
 const cena5 = {
   id: "beco", cenario: "beco",
   fim: depoisMetade(2.6),
   camera: {
-    // A: aproximacao lenta no Teo encurralado; os tres entram pela esquerda
-    de: { x: 420, y: 960, zoom: 1.0 }, para: { x: 520, y: 1000, zoom: 1.12 }, deriva, semente: "camera-beco-ep2", seguir,
+    // A: plano aberto do beco (ele entra correndo pela esquerda e da de cara com a parede), aproximacao
+    // lenta enquanto os tres entram devagar pela esquerda
+    de: { x: 360, y: 1010, zoom: 0.8 }, para: { x: 450, y: 1030, zoom: 0.92 }, deriva, semente: "camera-beco-ep2",
     planos: [
       // B: close do lapis na mao: pela metade
-      { em: W(70, "E", { antes: 0.2 }), de: { x: 930, y: 960, zoom: 3.0 }, para: { x: 932, y: 955, zoom: 3.2 }, deriva: derivaClose },
+      { em: W(70, "E", { antes: 0.2 }), de: { x: 870, y: 950, zoom: 2.4 }, para: { x: 872, y: 945, zoom: 2.55 }, deriva: derivaClose }, // os dois olhos e o lapis
       // C: Teo decide (parede, lapis, eles); levanta o lapis -> preto
-      { em: depoisMetade(0.2), de: { x: 640, y: 1020, zoom: 1.35 }, para: { x: 660, y: 1000, zoom: 1.45 } },
+      { em: depoisMetade(0.2), de: { x: 480, y: 1040, zoom: 0.98 }, para: { x: 510, y: 1025, zoom: 1.06 } },
     ],
   },
   beco,
   perseguidores: tres((k, a) => ({
-    x: -300 - 140 * k, y: 1560,
+    x: -420 - 60 * k, y: faixasBeco[k].y,
     // o primeiro perdeu o chapeu na queda (ficou nos pes do Teo na cena 4)
     chapeu: k !== 0,
-    caminhadas: trajeto(-300 - 140 * k, [
-      { inicio: W(61, "Só", { antes: 0.6 }), fim: W(70, "E", { antes: 0.7 }), ate: 300 - 140 * k, ...pLento },
+    caminhadas: trajeto(-420 - 60 * k, [
+      { inicio: W(61, "Só", { antes: 0.6 }), fim: W(70, "E", { antes: 0.7 }), ate: faixasBeco[k].ate, ...pLento },
     ], a),
   })),
   pretoEm: depoisMetade(2.0),
   teo: {
-    ...teoBase, x: 120, y: 1610,
+    ...teoBase, x: -380, y: 1610,
     poses: [
       { em: 0, pose: "neutro" },
       { em: W(69, "correr", { antes: 0.55 }), pose: "encurralado", antecipacao: 0.08, antecipacaoSegundos: 0.1 },
       { em: W(69, "correr", { borda: "fim", depois: 0.4 }), pose: "examinaObjeto" },
-      // levanta o lapis para a parede (o corte para preto vem no meio do gesto)
-      { em: depoisMetade(1.75), pose: "ergueObjeto", antecipacao: 0.12, antecipacaoSegundos: 0.12 },
+      // depois do close o lapis desce para a altura do peito enquanto ele olha parede, lapis e eles
+      { em: depoisMetade(0.15), pose: "examinaPerto" },
+      // decide: levanta o lapis bem alto, para a parede (o corte para preto vem no meio do gesto)
+      { em: depoisMetade(1.7), pose: "levantaMao", antecipacao: 0.15, antecipacaoSegundos: 0.1 },
     ],
-    caminhadas: trajeto(120, [
+    caminhadas: trajeto(-380, [
       { inicio: -0.25, fim: W(61, "Só", { antes: 1.05 }), ate: 680, ...tCorrida, rampaSegundos: 0.2 },
       // recua ate quase encostar na parede
       { inicio: W(69, "correr", { antes: 0.55 }), fim: W(69, "correr", { antes: 0.15 }), ate: 720, ...tPassoCurto },
     ]),
     // da de cara com a parede
     sustos: [{ em: W(61, "Só", { antes: 1.0 }), intensidade: 1.0 }],
-    lapisNaMao: {
-      em: 0, ...lapisMao(140),
-      // no close, vira o lapis na mao (mostra o tamanho) e volta antes de "metade"
-      giros: [{ em: W(70, "E", { antes: 0.1 }), graus: -25 }, { em: W(73, "estava", { antes: 0.2 }), graus: 10 }, { em: W(75, "metade", { antes: 0.5 }), graus: 0 }],
-      giroSegundos: 0.45,
-    },
+    // o lapis fica firme na mao no close (sem girar: o giro era pela ponta e o lapis saia do punho)
+    lapisNaMao: { em: 0, ...lapisMao(140) },
     rosto: rosto(
       [
         { em: 0, olhos: "aberto", sobrancelhas: "preocupadas", boca: "tensa" },
@@ -718,12 +773,12 @@ const cena5 = {
 
 // =====================================================================================
 // Cena 6: vinheta final, a mesma do ep1 (cena7 do gerador do ep1). Unica mudanca: o lapis entra com o
-// comprimento em que o episodio 2 termina (120; no ep1 era 185, tambem por continuidade).
+// comprimento em que o episodio 2 termina (140; no ep1 era 185, tambem por continuidade).
 // =====================================================================================
 const VINHETA_LIGADA = true;
 const TEO_NA_VINHETA = true;
 const FONTE_VINHETA = "baloo2";
-const LAPIS_FIM_EP = 120;
+const LAPIS_FIM_EP = 140; // termina "pela metade" (beco), como no ep1 a vinheta usa o comprimento do fim
 const cena6 = {
   id: "vinheta", cenario: "vinheta", ativa: VINHETA_LIGADA,
   duracaoSegundos: 4.0,
@@ -747,7 +802,7 @@ const cena6 = {
       abaixo: 0.1, rabiscoPx: 14, levantarPx: 120 },
     mostrarTeo: TEO_NA_VINHETA,
     teo: {
-      ...teoBase, x: 1370, y: 2120,
+      ...teoBase, marcha: marchaAntiga, x: 1370, y: 2120, // vinheta: ciclo antigo (igual ao que ja estava)
       molaAcompanhamento: "rapida",
       poses: [
         { em: 0, pose: "neutro" },
