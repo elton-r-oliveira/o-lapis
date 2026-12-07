@@ -151,7 +151,7 @@ seguem trajetos no chão, com o tamanho pela profundidade. Sempre correndo para 
 1. O que vem depois das piscinas (ideias guardadas no `storyboard-ep4.md`: setas cada vez mais novas, o sorriso perseguindo, as piscinas do outro lado).
 2. Gravar a narração e rodar o audio-sync.
 3. Sons só anotados no storyboard.
-4. Nada do Ep4 foi commitado ainda.
+4. Commitado na branch `episodios-4-e-5` (07/12/2026).
 5. A narr-4 é a única fala das cenas 3 e 4; o portal (12,75 s) não tem narração: ver se precisa de uma fala nas piscinas.
 
 ## Pendente (07/12/2026)
@@ -159,4 +159,4 @@ seguem trajetos no chão, com o tamanho pela profundidade. Sempre correndo para 
 - O diretor vai testar no Studio o portal novo (travessia lateral para o laboratório) e o desempenho (fps) da travessia.
 - Decisão em aberto: aplicar `nevoa.exata` (escurecimento correto de teto e chão) nas outras cenas das salas (setas do Ep4, Ep3) ou deixar só no portal.
 - Detalhes menores anotados pelo revisor: riscos claros no moletom, cunha na ponta da faixa listrada do lab e emendas de sombra no pé da parede amarela.
-- Nada commitado.
+- Commitado na branch `episodios-4-e-5` (07/12/2026).

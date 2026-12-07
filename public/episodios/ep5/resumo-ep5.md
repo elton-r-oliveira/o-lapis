@@ -99,4 +99,4 @@ Total: **62,9 s (1887 quadros)**.
 1. Gravar a narração e rodar o audio-sync (os tempos são estimados).
 2. Sons só anotados no storyboard.
 3. Revisão do revisor-agent.
-4. Nada commitado.
+4. Commitado na branch `episodios-4-e-5` (07/12/2026).
