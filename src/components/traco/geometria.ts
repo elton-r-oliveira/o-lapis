@@ -1,5 +1,10 @@
 import { noise2D } from "@remotion/noise";
-import { getLength, getPointAtLength } from "@remotion/paths";
+import {
+  getLength,
+  getPointAtLength,
+  parsePath,
+  reduceInstructions,
+} from "@remotion/paths";
 import { suave } from "../../animacao/tempo";
 
 // Geometria do traco de lapis: amostragem do path, irregularidade por ruido,
@@ -17,7 +22,97 @@ export type Amostra = {
 };
 
 /** Amostra o path a cada ~`passo` px (calcule uma vez por path: use useMemo). */
+/**
+ * Segmentos retos do path (curvas achatadas em pedacos curtos), ou null se
+ * houver um comando desconhecido. Sao amostrados direto, sem o getPointAtLength, que
+ * rele o path inteiro a cada ponto (caro com a camera andando, quando os
+ * paths mudam todo quadro).
+ */
+const segmentosRetos = (d: string): [Pt, Pt][] | null => {
+  const segs: [Pt, Pt][] = [];
+  let atual: Pt = { x: 0, y: 0 };
+  let inicio: Pt = { x: 0, y: 0 };
+  for (const ins of reduceInstructions(parsePath(d))) {
+    if (ins.type === "M") {
+      atual = { x: ins.x, y: ins.y };
+      inicio = atual;
+    } else if (ins.type === "L") {
+      const p = { x: ins.x, y: ins.y };
+      segs.push([atual, p]);
+      atual = p;
+    } else if (ins.type === "Z") {
+      segs.push([atual, inicio]);
+      atual = inicio;
+    } else if (ins.type === "C") {
+      // curva (o reduceInstructions ja converte arcos e quadraticas em C)
+      // achatada em pedacos retos bem curtos (erro bem abaixo de 1 px)
+      const c1 = { x: ins.cp1x, y: ins.cp1y };
+      const c2 = { x: ins.cp2x, y: ins.cp2y };
+      const fim = { x: ins.x, y: ins.y };
+      const poligono =
+        Math.hypot(c1.x - atual.x, c1.y - atual.y) +
+        Math.hypot(c2.x - c1.x, c2.y - c1.y) +
+        Math.hypot(fim.x - c2.x, fim.y - c2.y);
+      const passos = Math.max(8, Math.min(1200, Math.ceil(poligono / 0.5)));
+      let ant = atual;
+      for (let j = 1; j <= passos; j++) {
+        const u = j / passos;
+        const v = 1 - u;
+        const p = {
+          x:
+            v * v * v * atual.x +
+            3 * v * v * u * c1.x +
+            3 * v * u * u * c2.x +
+            u * u * u * fim.x,
+          y:
+            v * v * v * atual.y +
+            3 * v * v * u * c1.y +
+            3 * v * u * u * c2.y +
+            u * u * u * fim.y,
+        };
+        segs.push([ant, p]);
+        ant = p;
+      }
+      atual = fim;
+    } else {
+      return null;
+    }
+  }
+  return segs;
+};
+
+const amostrarRetos = (segs: [Pt, Pt][], passo: number): Amostra => {
+  const comps = segs.map(([a, b]) => Math.hypot(b.x - a.x, b.y - a.y));
+  const L = comps.reduce((t, c) => t + c, 0);
+  const n = Math.max(2, Math.min(600, Math.ceil(L / passo) + 1));
+  const pts: Pt[] = [];
+  const s: number[] = [];
+  let k = 0;
+  let base = 0;
+  for (let i = 0; i < n; i++) {
+    const si = Math.max(0, Math.min(L - 1e-6, (L * i) / (n - 1)));
+    while (k < segs.length - 1 && base + comps[k] < si) {
+      base += comps[k];
+      k++;
+    }
+    const seg = segs[k];
+    if (!seg) {
+      pts.push(pts[pts.length - 1] ?? { x: 0, y: 0 });
+    } else {
+      const u = comps[k] > 0 ? (si - base) / comps[k] : 0;
+      pts.push({
+        x: seg[0].x + (seg[1].x - seg[0].x) * u,
+        y: seg[0].y + (seg[1].y - seg[0].y) * u,
+      });
+    }
+    s.push(si);
+  }
+  return { pts, s, comprimento: L };
+};
+
 export const amostrar = (d: string, passo: number): Amostra => {
+  const retos = segmentosRetos(d);
+  if (retos && retos.length > 0) return amostrarRetos(retos, passo);
   const L = getLength(d);
   const n = Math.max(2, Math.min(600, Math.ceil(L / passo) + 1));
   const pts: Pt[] = [];

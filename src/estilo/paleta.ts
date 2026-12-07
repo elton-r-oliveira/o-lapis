@@ -43,9 +43,39 @@ export const PALETA = {
   realMadeira: "#b5763f",
   realMadeiraEscura: "#7f4b25",
   realMadeiraClara: "#d9a46a",
-  // mundo do RASCUNHO (ep. 3): o outro lado da folha, cinza bem claro e frio
-  // (nao e o creme do mundo comum); a cabeca branca do Teo continua legivel
-  rascunhoFundo: "#e3e7ec",
+  // as SALAS AMARELAS (ep. 3, SalasOliva): o outro lado da porta. O unico
+  // lugar da serie que NAO parece desenhado: amarelo-oliva sujo, carpete
+  // marrom-oliva, teto de placas, luz fluorescente, escuro que vem da distancia.
+  salasOlivaParede: "#d6c672",
+  salasOlivaParedeLado: "#bcab58",
+  salasOlivaCarpete: "#7a6d3d",
+  salasOlivaTeto: "#c2ba94",
+  salasOlivaRejunte: "#8f8762",
+  salasOlivaLuz: "#fdfbec",
+  salasOlivaLuzApagada: "#7b7659",
+  salasOlivaBrilho: "#fff1a8",
+  salasOlivaEscuro: "#1b180c",
+  // fita azul colada na parede (ep. 4): o contorno de uma "porta" que nao e
+  // porta. O UNICO azul do episodio.
+  salasOlivaFitaAzul: "#2f6cc0",
+  // as PISCINAS (ep. 4, PiscinasOliva): o lugar do outro lado do contorno azul.
+  // Claro e silencioso: azulejo branco, rejunte cinza-esverdeado, agua quase
+  // sem cor (verde-agua bem palido; o unico azul continua sendo a fita).
+  piscinaAzulejo: "#eef1ec",
+  piscinaAzulejoLado: "#dfe5e0",
+  piscinaAzulejoFundo: "#c9d6d0",
+  piscinaRejunte: "#b9c4be",
+  piscinaTeto: "#e7eae5",
+  piscinaAgua: "#cfe2da",
+  piscinaReflexo: "#fbfdf9",
+  // o "BAM!" de HQ (ep. 4, efeitos/Bam): efeito grafico de impacto, fora do
+  // mundo de grafite e NAO criado pelo lapis (excecao em HISTORIA.md). Letras
+  // amarelas (sombra chapada mais escura), explosao no vermelho da serie e a
+  // retícula (pontinhos de meio-tom) no vermelho escuro.
+  hqAmarelo: "#ffd329",
+  hqAmareloEscuro: "#e89a12",
+  hqVermelho: VERMELHO,
+  hqReticula: VERMELHO_ESCURO,
 } as const;
 
 export type CorPaleta = keyof typeof PALETA;

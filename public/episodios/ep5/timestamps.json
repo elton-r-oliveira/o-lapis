@@ -1,0 +1,196 @@
+{
+  "provisorio": true,
+  "nota": "PROVISORIO: tempos estimados (sem audio), 0,12 s + 0,055 s por letra, 0,04 s entre palavras e 0,6 s entre frases. Ep5 produzido em 07/12/2026 pelo roteiro-ep5.md: narr-1 (no escuro do armario) e narr-2 (de jaleco) entraram antes; narr-3 e narr-4 (as antigas narr-6/narr-7 do Ep4, da sala do vidro) andaram 25.20 s para o novo inicio da cena `vidro` e mais 3.60 s porque a `vidro` agora comeca com o Teo travando a porta com a cadeira e mais 0.90 s (depois de 8.14 s da cena) com o close da porta na batida forte (as falas ficam no mesmo ponto da acao).",
+  "palavras": [
+    {
+      "palavra": "O",
+      "inicio": 0.35,
+      "fim": 0.52
+    },
+    {
+      "palavra": "Téo",
+      "inicio": 0.56,
+      "fim": 0.85
+    },
+    {
+      "palavra": "esperou",
+      "inicio": 0.89,
+      "fim": 1.4
+    },
+    {
+      "palavra": "até",
+      "inicio": 1.44,
+      "fim": 1.72
+    },
+    {
+      "palavra": "não",
+      "inicio": 1.76,
+      "fim": 2.04
+    },
+    {
+      "palavra": "ouvir",
+      "inicio": 2.08,
+      "fim": 2.48
+    },
+    {
+      "palavra": "mais",
+      "inicio": 2.52,
+      "fim": 2.86
+    },
+    {
+      "palavra": "nada",
+      "inicio": 2.9,
+      "fim": 3.24
+    },
+    {
+      "palavra": "O",
+      "inicio": 11.6,
+      "fim": 11.78
+    },
+    {
+      "palavra": "disfarce",
+      "inicio": 11.81,
+      "fim": 12.38
+    },
+    {
+      "palavra": "era",
+      "inicio": 12.41,
+      "fim": 12.7
+    },
+    {
+      "palavra": "perfeito",
+      "inicio": 12.74,
+      "fim": 13.3
+    },
+    {
+      "palavra": "Quase",
+      "inicio": 13.94,
+      "fim": 14.33
+    },
+    {
+      "palavra": "O",
+      "inicio": 31.4,
+      "fim": 31.57
+    },
+    {
+      "palavra": "lápis",
+      "inicio": 31.62,
+      "fim": 32.01
+    },
+    {
+      "palavra": "dele",
+      "inicio": 32.05,
+      "fim": 32.39
+    },
+    {
+      "palavra": "estava",
+      "inicio": 32.43,
+      "fim": 32.88
+    },
+    {
+      "palavra": "cego",
+      "inicio": 32.92,
+      "fim": 33.26
+    },
+    {
+      "palavra": "O",
+      "inicio": 34.8,
+      "fim": 34.97
+    },
+    {
+      "palavra": "desenho",
+      "inicio": 35.01,
+      "fim": 35.52
+    },
+    {
+      "palavra": "ia",
+      "inicio": 35.56,
+      "fim": 35.79
+    },
+    {
+      "palavra": "sair",
+      "inicio": 35.83,
+      "fim": 36.17
+    },
+    {
+      "palavra": "do",
+      "inicio": 36.21,
+      "fim": 36.44
+    },
+    {
+      "palavra": "jeito",
+      "inicio": 36.48,
+      "fim": 36.87
+    },
+    {
+      "palavra": "que",
+      "inicio": 36.91,
+      "fim": 37.2
+    },
+    {
+      "palavra": "desse",
+      "inicio": 37.24,
+      "fim": 37.63
+    },
+    {
+      "palavra": "Pela",
+      "inicio": 45.1,
+      "fim": 45.44
+    },
+    {
+      "palavra": "primeira",
+      "inicio": 45.48,
+      "fim": 46.04
+    },
+    {
+      "palavra": "vez",
+      "inicio": 46.08,
+      "fim": 46.36
+    },
+    {
+      "palavra": "em",
+      "inicio": 46.4,
+      "fim": 46.63
+    },
+    {
+      "palavra": "muito",
+      "inicio": 46.67,
+      "fim": 47.07
+    },
+    {
+      "palavra": "tempo",
+      "inicio": 47.11,
+      "fim": 47.5
+    },
+    {
+      "palavra": "o",
+      "inicio": 47.74,
+      "fim": 47.92
+    },
+    {
+      "palavra": "Téo",
+      "inicio": 47.96,
+      "fim": 48.24
+    },
+    {
+      "palavra": "tinha",
+      "inicio": 48.28,
+      "fim": 48.68
+    },
+    {
+      "palavra": "um",
+      "inicio": 48.72,
+      "fim": 48.95
+    },
+    {
+      "palavra": "lápis",
+      "inicio": 48.99,
+      "fim": 49.38
+    },
+    {
+      "palavra": "inteiro",
+      "inicio": 49.42,
+      "fim": 49.93
+    }
+  ]
+}

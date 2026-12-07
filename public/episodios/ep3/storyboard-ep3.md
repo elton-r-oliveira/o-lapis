@@ -1,3 +1,6 @@
+> **Para entender como o episódio está AGORA, leia `resumo-ep3.md`** (este arquivo é o histórico: o começo é o
+> rascunho original e as decisões vêm em ordem no fim; várias foram substituídas depois).
+
 # Storyboard, Episódio 3: "A porta" (RASCUNHO para aprovação)
 
 > **TEMPOS PROVISÓRIOS.** Ainda não existe narração: `public/episodios/ep3/timestamps.json` é **estimado** a partir
@@ -17,7 +20,7 @@
 > migalhas `"migalhas-ep3"`, suor `"suor-teo-<cena>-ep3"`, câmeras `"camera-beco-ep3"`, `"camera-rascunho-ep3"`,
 > `"camera-vinheta"`.
 
-## Tabela-resumo
+## Tabela-resumo (ANTIGA, do plano do rascunho; a atual está em `resumo-ep3.md`)
 
 | # | Cena (`id`) | Início | Fim | Duração | Cenário | Ideia |
 |---|---|---|---|---|---|---|
@@ -401,3 +404,123 @@ O vermelho `magico` aparece só no instante da magia da porta e da maçaneta.
   −0,9, rampa 0,35), olha para trás em +4,7 e para dentro em +5,15; os três avançam num trote (+4,4, chegam em `Só`
   −0,4); a porta fecha em 0,45 s (`Só` −0,85) e bate em `Só` −0,4.
 - Pausa provisória antes de "Só" agora é +2,6 s no total. **Na narração real:** ~6,3 s entre o fim de "tinha" e "Só".
+
+### Cena 4 refeita: as salas amarelas (pedido do diretor: "estilo backrooms")
+- O outro lado da porta NÃO é mais o rascunho: é um lugar amarelado, estranho, estilo "backrooms". Cenário novo
+  `salas` (`Salas.tsx` / `CenaSalas.tsx`): parede do fundo de papel de parede amarelo com listras finas e rodapé,
+  carpete com manchas de umidade, teto de placas com luzes fluorescentes, e passagens na parede que dão para outra
+  sala igual, que dá para outra (a mesma sala redesenhada pela metade no ponto de fuga, 4 níveis, cada um um pouco
+  mais escuro). Linhas a lápis paradas em `salasLinha` (é mundo, não ferve).
+- **Cores:** tokens novos `salas*` na paleta (exceção ao mundo de grafite: é outro mundo). `rascunhoFundo` saiu.
+- **A porta vermelha** fica na parede do fundo, atrás dele, SEM maçaneta deste lado; dá um tremidinho de quem
+  acabou de bater (cena começa) e **some** em "nada" (−0,3, 0,35 s): fecha numa fresta vertical pelo meio e sobra o papel de parede.
+- **Téo:** toco sem ponta na mão; dá um passo cauteloso (600 → 740) em "Do", olha esquerda/direita, olha para trás
+  quando a porta some, olha as luzes em "corredores", fica cético em "Um" e, em "que", a luz acima dele **falha**
+  (pisca 0,9 s, `luz-falhando`): susto, olha para cima; no fim, preocupado, olha para longe à direita.
+- Duas luzes da sala da frente são "instáveis" (falham rapidinho de vez em quando, aleatório com semente; `luzes.zumbido` e `piscadas` têm ritmo e chance no storyboard).
+- **Câmera:** A perto (`{600, 1130, 1.3}`); B em "não" abre devagar até `{690, 1080, 0.8}` (as salas sem fim);
+  C em "Um" volta para o Téo (`{720, 1180, 1.05}`).
+- **Narração (provisória) mudou:** "Do outro lado, não havia rua. Não havia nada. Só corredores." e
+  "Um lugar vazio, que parecia não ter fim." (mesma contagem de palavras, índices iguais; tempos mantidos).
+- O vão da porta na cena 3 (aberta e na fresta em primeira pessoa) agora mostra as salas amarelas.
+- **Pendente:** a cena 5 (`apagador`) ainda é do rascunho e cai no papel liso; decidir o que acontece nas salas.
+
+### Cena 4: ele foge correndo pelas salas (pedido do diretor)
+- A ideia: os perseguidores podem entrar também, então assim que passa pela porta ele dispara pelas salas infinitas.
+- **0 a ~1,4 s:** o Téo (x 760) acabou de sair; a porta atrás dele treme com **três pancadas** do outro lado
+  (0,3 / 0,58 / 0,82 s, `porta.batidas`, todas antes de ele disparar); ele se assusta, olha para a porta (pânico). A porta não some mais.
+- **"lado" −0,15:** dispara correndo para a direita (3750 px até "fim" fim +0,2), câmera acompanhando
+  (`seguir` desde o início da cena, sem corte; abre com a velocidade, como a fuga do Ep2). Olha para trás em "Não" (olhos arregalados), as luzes passando em "corredores".
+- **Salas infinitas:** a parede vai até x 9000, as passagens se repetem a cada 1700 px (`salas.repetir`) e o
+  **ponto de fuga anda com o Téo** (`fugaSegueTeo`): a parede do fundo quase parada e o teto/carpete passando mais
+  rápido (travelling). Só é desenhado o que está perto do ponto de fuga (`meiaJanelaPx`). Algumas luzes falham ao
+  acaso (`fracaoInstaveis`, `zumbido`).
+- **No fim:** para, sem fôlego (boca `ofegante`), olha para trás (ninguém, ainda) e para a frente: salas sem fim.
+
+### Cena 4 com o cenário "foto" (SalasOliva, aprovado pelo diretor no laboratório)
+- O cenário desenhado das salas (`Salas.tsx`) saiu. A cena 4 agora usa `SalasOliva`: câmera 3D simples (metros),
+  blocos de parede que avançam e recuam, corredores fundos, teto de placas com painéis fluorescentes, carpete,
+  escuro com a distância, sombras suaves, e por cima o VHS (granulado, linhas, faixa, vinheta). Referência:
+  `public/referencias/backrooms-referencia.png`. Teste: `laboratorio/TesteSalasOliva`.
+- **Sem fim para o lado:** `salas.padrao` repete um trecho de 9 m (parede com a porta/vão para corredor fundo,
+  pilar, paredes mais ao fundo) de x −3 a 66 m; luzes numa grade (`luzes.grade`), 7 % apagadas e 10 % instáveis.
+- **A porta vermelha** está na parede atrás dele (x −0,8 m, z 4,5 m, 1,15 × 2,15 m), sem maçaneta deste lado, e
+  treme com as três pancadas.
+- **O Téo** pisa a 3,2 m da câmera (`teoM`), com 1,75 m de altura; a escala vem disso. A câmera do cenário
+  acompanha 95 % do que ele anda (`acompanhar`); as ações, a corrida (~11 m) e os tempos são os mesmos de antes.
+- O vão da porta na cena 3 usa as cores novas.
+- Preparados no componente, ainda SEM uso na história: o **buraco baixo** na parede (`buracos`) e o **X a lápis**
+  (`marcas`, com `idade` 0 = recente, 1 = velho).
+
+### Cena nova "vagando" e câmera 3D de verdade (pedido do diretor)
+- Ideia do diretor: nas salas ele fica perdido, vai se esconder de criaturas e um dia acha uma porta para outro mundo.
+  Por enquanto: ele **vaga por salas e salas** com a câmera mudando de ângulo.
+- `SalasOliva` virou um motor 3D simples de verdade: câmera com giro (`yawGraus`) e inclinação (`pitchGraus`),
+  polígonos recortados no plano perto, escuro da distância exato em qualquer ângulo, faces de todos os lados, topo
+  das paredes visto de cima (`semTeto`), e "atores" na ordem de pintura (o Téo).
+- `CenaSalas` agora tem **planos** (`planos[]`: câmera, onde o Téo está, quanto a câmera acompanha, trocas no
+  cenário). O Téo é um adesivo 2D de frente para a câmera, pousado no carpete, no tamanho da profundidade.
+- Cena 5 nova, `vagando` (18 s, sem fala): câmera de segurança → terceira pessoa por trás → de cima → de lado,
+  cada plano numa sala diferente. Ele anda devagar, a luz falha no primeiro plano, e no último ele para e olha em volta.
+- Mais salas no mundo: blocos também do outro lado do corredor (z negativo), padrão até x 210 m.
+- `timestamps.json` provisório: palavra 63 ("E") em diante +18 s. A cena 4 agora termina em "fim" fim +2,56 (o mesmo
+  instante de antes, sem depender do "E").
+- Correção do revisor: a sombra no pé das paredes agora é perpendicular à base na tela (antes virava faixa dura).
+- Segunda revisão: o escuro da distância vai a preto total antes do fim da área desenhada (o carpete não "acaba" mais
+  no vazio); as sombras do pé da parede são feitas em pedaços de 1 m (sem cunha dura nas paredes que vão para o
+  fundo); o plano 1 ficou mais perto, o plano 2 mais de perfil (o boneco não tem pose de costas, e de costas ele
+  parecia vir de frente), e o plano de cima mais baixo (o Téo maior, rosto legível).
+- Pedido do diretor (referência `public/referencias/terceira-pessoa.jpeg`): o plano de cima virou **câmera de jogo**,
+  por cima do ombro, seguindo ele por trás. Novo no boneco: `deCostas` (intervalos) desenha o Téo de costas, sem
+  rosto e com a cabeça toda de cabelo; o boneco espelha (a mão do lápis troca de lado), sem a linha cor de papel
+  nos braços, e o passo vai para o fundo (pernas retas, o pé da frente sobe na tela). O "de costas" vem do plano
+  (`teoDeCostas` em `planos[]`), sem tempo repetido. Câmera colada no ombro (1,7 m atrás).
+- Revisão do plano de costas: proporções inteiras de costas (cabeça redonda); o pé plantado acompanha o chão (a
+  cena calcula `passoFundo` pela projeção do carpete); braços quase parados junto do corpo (o balanço vai para a
+  profundidade); a perna nunca passa de coxa + canela; sem o arco de contorno do cabelo dentro da cabeça.
+- Conferência final: o avanço de cada pé é medido a partir da posição neutra dele (passada simétrica); o pé de trás
+  desce com o chão e, quando a perna não alcança, o quadril desce junto (balanço do corpo, a perna nunca estica).
+
+### Cena nova "entidade" (pedido do diretor)
+- Depois de vagar, ele chega numa área em que as luzes piscam (uma entidade por perto); um rugido alto; ele corre
+  desesperado até um buraco numa parede e se esconde. Cena de 16 s, sem fala, entre `vagando` e `apagador`.
+- Planos: de lado (para, luzes falhando, rugido com a câmera tremendo) → câmera na frente dele recuando (ele corre
+  de frente para ela) → de lado na parede do buraco (agacha, entra, some; depois só os olhos no escuro).
+- Novo no motor: `luzes.piscadas[].escurecer` (o lugar todo escurece nas falhas); `buracos[].olhos` (olhos de quem
+  está escondido, piscando e olhando para os lados); um bloco fixo no lugar de uma cópia do padrão a substitui (a
+  parede com o buraco).
+- Novo na cena: `tremores` (a câmera 3D treme, diminuindo), `planos[].teoZ` (ele se enfia no buraco: anda para o
+  fundo e a parede passa na frente), `planos[].teoDeFrente` (de frente andando para a câmera: passo em
+  profundidade, o rosto não vira para o lado).
+- `timestamps.json` provisório: palavra 63 em diante +16 s.
+- Revisão da `entidade`: ao chegar no buraco ele agacha, **vira de costas** (`teoDeCostasEm`) e se enfia; a partir
+  de z 3,9 só aparece pela abertura do buraco (`teoBuraco`, recorte pelo contorno), escurecendo lá dentro (antes ele
+  sumia num salto e a cabeça ficava por cima da parede). Buraco mais alto (1,2 m; depois 1,45 m). De costas agachado, os joelhos
+  abrem para fora. Correndo de frente: braços balançam e os joelhos dobram para fora. Sem piscar no pico do susto
+  e na hora de agachar (`rosto.semPiscar`). Olhar para trás mais forte. Câmera do plano 3 meio metro à esquerda (ele
+  não entra com o rosto cortado). Os parâmetros dos olhos no buraco e a frequência do tremor foram para o storyboard.
+- Pedido do diretor: (1) a corrida de frente parecia de lado: os braços agora ficam espelhados (abrem um pouco e
+  dobram o cotovelo, bombeando) e o joelho levantado só abre um pouco (vem na direção da câmera); (2) enquanto ele
+  está escondido, o **vulto do monstro** passa colado na câmera da esquerda para a direita (13,6 a 15,0 s), sem forma:
+  componente novo `VultoSalas` (massa escura com borda de ruído, desfocada; `vultos[]` na cena). As luzes falham na
+  passagem e os olhos no buraco ficam fechados (`olhos.fechadosEntre`). Som anotado: passos pesados da coisa.
+- Ajustes: o joelho só abre para fora agachado (o passo de costas da `vagando` voltou a ter perna reta); agachado
+  de costas, pés mais afastados (sem as pernas fechando num "O"); buraco com 1,45 m (ele cabe agachado: a cabeça
+  entra visível pela abertura, sem tronco "sem cabeça").
+- Pedido do diretor (referência `public/referencias/smile.jpg`, desenho nosso, não cópia): no canto escuro do fundo,
+  à esquerda do plano do buraco, **um sorriso no escuro** aparece bem sutil (12,2 a 13,5 s: entra devagar,
+  tremeluz, some de uma vez logo antes do vulto passar). Novo no motor: `salas.sorrisos[]` (ponto no mundo, sempre
+  de frente, na ordem de pintura, com halo). `HISTORIA.md`: a exceção das salas agora cita o desfoque do vulto e o
+  halo do sorriso.
+- Revisão: braços da corrida de frente bem mais dobrados (bombeando); o suor some antes de ele entrar no buraco;
+  buraco com 1,6 m (a cabeça não é mais "mordida" pela borda); o vulto atravessa a tela até o fim da janela.
+- Revisão final: correndo de frente, o braço que vai para a frente no ciclo dobra e a mão sobe, o outro fica baixo
+  (alternando); o suor para em 10,5 s; quem entra no buraco é recortado com o topo no ponto mais alto da borda (os
+  dentes da borda não mordem a cabeça) e some aos poucos lá dentro (opacidade); os olhos no buraco ficam na altura
+  da cabeça (`olhos.alturaM` 1,05 m), sem a silhueta dele por trás.
+
+### Final do episódio (pedido do diretor)
+- O episódio termina com ele escondido. O sorriso no escuro agora aparece **depois** que o vulto passa (15,6 s,
+  entra devagar, tremeluz) e fica até o corte seco para preto (17,9 s); a cena `entidade` passou a 18,5 s.
+- A cena `apagador` saiu do `storyboard.json`, e o trecho 7 da narração saiu do roteiro e do `timestamps.json`.
+  Episódio com ~85 s: cenas beco → ideia → porta → outro-lado → vagando → entidade → vinheta.

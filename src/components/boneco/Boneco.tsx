@@ -13,7 +13,17 @@ import { balancoRuido } from "../../animacao/ruido";
 import { ciclo, suave } from "../../animacao/tempo";
 import { InicioCenaSegundos } from "../../tempoCena";
 import { PontaLapis } from "../traco/PontaLapis";
-import { BonecoVisual, CamadaBoneco } from "./BonecoVisual";
+import {
+  BonecoVisual,
+  CamadaBoneco,
+  EstadoBoneco,
+  LadoMao,
+  maoNoBoneco,
+  ObjetoNaMaoVisual,
+  PegadaMaos,
+  pegadaNoTronco,
+} from "./BonecoVisual";
+import { Ponto } from "./membros";
 import { PROPORCOES } from "./proporcoes";
 import {
   ConfigMarcha,
@@ -29,6 +39,7 @@ import {
   CAMPOS_POSE,
   NomePose,
   POSES,
+  POSES_GIRO_CURTO,
   PoseValores,
 } from "./poses";
 import {
@@ -57,7 +68,41 @@ export type ChavePose = {
   /** Recuo antes do movimento (fracao do deslocamento) e sua duracao. */
   antecipacao?: number;
   antecipacaoSegundos?: number;
+  /**
+   * Ombros pelo caminho mais curto ate a pose (ex.: o braco passando por cima
+   * da cabeca em vez de por baixo). A volta extra (360 graus) continua valendo
+   * nas chaves seguintes, sem o braco girar de volta. Padrao: so as poses de
+   * POSES_GIRO_CURTO.
+   */
+  giroCurto?: boolean;
 };
+
+/**
+ * De quatro visto de frente: cabeca baixa entre os ombros (o tronco vai para o
+ * fundo, ver ENCURTA_ENGATINHANDO; pernas escondidas atras dele), bracos retos
+ * ate o chao, abertos. A mao que sobe (0..1) sai do chao com o cotovelo para
+ * fora e vai para a frente; o corpo pende para o lado apoiado.
+ */
+/**
+ * Engatinhando de frente: o tronco esta deitado, indo para o fundo (escorco),
+ * entao na tela sobra so a linha dos ombros embaixo da cabeca (px que somem).
+ */
+const ENCURTA_ENGATINHANDO = 185;
+
+const engatinhando = (sobeE: number, sobeD: number, s: number): PoseValores => ({
+  quadrilX: 10 * s,
+  quadrilY: 31 + 8 * Math.abs(s),
+  peEX: POSES.neutro.peEX,
+  peEY: 0,
+  peDX: POSES.neutro.peDX,
+  peDY: 0,
+  tronco: 4 * s,
+  cabeca: 3 * s,
+  ombroE: -25 - 22 * sobeE,
+  cotoveloE: 58 * sobeE,
+  ombroD: 25 + 22 * sobeD,
+  cotoveloD: -58 * sobeD,
+});
 
 export type ChaveExpressao = {
   em: number;
@@ -100,6 +145,17 @@ export type BonecoStoryboard = {
     };
   };
   sustos?: { em: number; intensidade: number }[];
+  /**
+   * Acenos (tchauzinho, ep. 4): entre `inicio` e `fim` o cotovelo direito da tela
+   * oscila +-`graus` com periodo `cicloSegundos` (a mao abana). Entra e sai em
+   * meio ciclo. Use com a pose `tchauzinho` (ou qualquer pose de mao erguida).
+   */
+  acenos?: { inicio: number; fim: number; cicloSegundos: number; graus: number }[];
+  /**
+   * Disfarce de cientista (ep. 5) por intervalo: jaleco por cima do moletom
+   * e/ou oculos redondos entre `de` e `ate` (segundos da cena).
+   */
+  disfarces?: { de: number; ate: number; jaleco: boolean; oculos: boolean }[];
   /**
    * Quiques: o corpo inteiro sobe e desce no ritmo de passos (corrida, trote).
    * Envelope suave de um ciclo na entrada e na saida.
@@ -179,6 +235,33 @@ export type BonecoStoryboard = {
     }[];
   };
   /**
+   * Objeto segurado numa mao SO (ex.: o martelo, ep. 4), preso no referencial
+   * do antebraco como o lapis: anda, gira e mola junto com a mao em qualquer
+   * pose, caminhada ou susto. O desenho vem da cena (prop `desenhoNaMao`), com
+   * o pivo do objeto na origem e o topo para cima (-y), em px do objeto.
+   */
+  objetoNaMao?: {
+    /** Mao da TELA. Padrao "esquerda": a livre (o lapis fica na direita). */
+    mao?: LadoMao;
+    /** Janela em que esta na mao (padrao: sempre que a cena der o desenho). */
+    em?: number;
+    ate?: number;
+    /** Escala do objeto em px do boneco (o boneco ainda aplica a escala dele). */
+    escala: number;
+    /**
+     * Giro do objeto na mao (graus). 0 = topo do objeto apontando para o
+     * cotovelo; 180 = topo seguindo o antebraco (alem da mao, ex.: a cabeca do martelo).
+     */
+    anguloGraus: number;
+    /** Pivo do objeto no referencial da mao (px do boneco; +y = do cotovelo para a mao). */
+    deslocamento: { x: number; y: number };
+    /** Intervalos em que o objeto fica atras do moletom (o punho continua por cima). */
+    atras?: { de: number; ate: number }[];
+    /** A partir de cada `em`, o giro vai para anguloGraus + `graus` em `giroSegundos` (suave). */
+    giros?: { em: number; graus: number }[];
+    giroSegundos?: number;
+  };
+  /**
    * Mao direita da tela alcancando um ponto do palco: chega em `chegaSegundos`
    * a partir de `em`, fica la e solta em `soltaEm` (volta para a pose em
    * `soltaSegundos`). Pegar coisas: o lapis no pacote, a maca na mesa.
@@ -209,6 +292,24 @@ export type BonecoStoryboard = {
     soltaSegundos: number;
     alvo: { x: number; y: number };
   }[];
+  /**
+   * Visto de costas (camera atras dele): sem rosto, calota de cabelo no alto de tras e nuca branca.
+   * Intervalos em segundos da cena (fim exclusivo).
+   */
+  deCostas?: { de: number; ate: number }[];
+  /**
+   * Visto de frente andando PARA a camera (ela vai na frente dele): rosto de
+   * frente (a marcha nao vira o rosto) e o passo em profundidade.
+   */
+  deFrente?: { de: number; ate: number }[];
+  /** De costas/de frente: avanco do pe -> subida na tela (calculado pela cena 3D). */
+  passoFundo?: number;
+  /**
+   * Engatinhando (de frente, vindo para a camera): de quatro, maos no chao, uma
+   * mao e o joelho do lado oposto sobem a cada meio ciclo. A pose das chaves e
+   * substituida (com rampa na entrada e na saida). O deslocamento vem da cena.
+   */
+  engatinhar?: { inicio: number; fim: number; cicloSegundos: number; rampaSegundos: number }[];
   /** null = sem rosto (perseguidores). */
   rosto: null | {
     /** A primeira chave (em 0) precisa trazer olhos, sobrancelhas e boca. */
@@ -217,6 +318,8 @@ export type BonecoStoryboard = {
     olhar: ConfigOlhar;
     /** false = nao pisca. Campos ausentes usam PISCAR_PADRAO. */
     piscar: Partial<Omit<ConfigPiscar, "semente">> | false;
+    /** Janelas sem piscar (ex.: o pico de um susto), segundos da cena. */
+    semPiscar?: { de: number; ate: number }[];
     /** Piscadelas (um olho so): fecha, segura e abre. */
     piscadelas?: {
       em: number;
@@ -366,36 +469,44 @@ const parteNoTempo = <E extends string, P extends Record<string, number>>(
   return atual;
 };
 
-export const Boneco: React.FC<{
-  boneco: BonecoStoryboard;
-  /** "corpo"/"bracos": desenhar em duas camadas (ex.: corpo atras da mesa, bracos na frente). */
-  camada?: CamadaBoneco;
-  /** Mao direita da tela alcancando um ponto do PALCO (ex.: a pegada do lapis). */
-  maoDireita?: { alvo: { x: number; y: number }; peso: number } | null;
-  /** Linha de separacao braco/moletom (padrao: sim). */
-  separacao?: boolean;
-  /**
-   * Objeto na mao direita da tela, desenhado pela cena (ex.: a maca). Origem na
-   * mao; recebe a rotacao do antebraco no mundo (graus) para poder ficar em pe
-   * com rotate(-rot) e desenhar em px do boneco (divida por boneco.escala).
-   */
-  objetoNaMaoD?: ((rotMundoGraus: number) => React.ReactNode) | null;
-}> = ({
-  boneco: b,
-  camada = "tudo",
-  maoDireita,
-  separacao = true,
-  objetoNaMaoD,
-}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const inicioCena = useContext(InicioCenaSegundos);
+/**
+ * Pose do boneco no frame SEM a caminhada/marcha e sem alcance: trocas de pose
+ * por mola (antecipacao, acompanhamento), engatinhar, acenos e idle. Pura.
+ */
+export const poseBaseNoFrame = (
+  b: BonecoStoryboard,
+  frame: number,
+  fps: number,
+  tAbs: number,
+) => {
   const t = frame / fps;
-  const tAbs = inicioCena + t;
-
-  // ---- pose (mola + antecipacao + acompanhamento) ----
   const inicial = POSES[b.poses[0].pose];
   const resto = b.poses.slice(1);
+  // valor de cada chave por campo; nos ombros, o giro curto desenrola o angulo
+  // (+-360) para perto da chave anterior e a volta fica para as seguintes
+  const valoresChaves = (campo: keyof PoseValores) => {
+    const gira = campo === "ombroE" || campo === "ombroD";
+    let anterior = inicial[campo];
+    let volta = 0;
+    return resto.map((c) => {
+      let v = POSES[c.pose][campo] + volta;
+      if (gira && (c.giroCurto ?? POSES_GIRO_CURTO.has(c.pose))) {
+        const k = Math.round((anterior - v) / 360);
+        v += 360 * k;
+        volta += 360 * k;
+      }
+      anterior = v;
+      return v;
+    });
+  };
+  const chavesPorCampo = {} as Record<keyof PoseValores, number[]>;
+  for (const campo of CAMPOS_POSE) chavesPorCampo[campo] = valoresChaves(campo);
+  // com volta extra, o angulo volta para perto de 0 (o desenho e o mesmo)
+  const comVolta = (campo: keyof PoseValores, v: number) =>
+    (campo === "ombroE" || campo === "ombroD") &&
+    chavesPorCampo[campo].some((x, i) => x !== POSES[resto[i].pose][campo])
+      ? v - 360 * Math.round(v / 360)
+      : v;
   // Valor de um campo da pose no frame `f` (o atraso do campo e aplicado aqui).
   // `molaForcada` troca a mola (usado pelo cabelo, que segue a cabeca mais solto).
   const campoNoFrame = (
@@ -408,23 +519,52 @@ export const Boneco: React.FC<{
       ? 0
       : b.acompanhamentoSegundos *
         (campo === "cabeca" ? (b.atrasoCabecaFator ?? 1.5) : 1);
-    return canalMola(
+    return comVolta(campo, canalMola(
       f - atraso * fps,
       fps,
       inicial[campo],
-      resto.map((c) => ({
+      resto.map((c, i) => ({
         em: c.em,
-        valor: POSES[c.pose][campo],
+        valor: chavesPorCampo[campo][i],
         mola:
           molaForcada ??
           (corpo ? (c.mola ?? "pesada") : (b.molaAcompanhamento ?? "elastica")),
         antecipacao: c.antecipacao,
         antecipacaoSegundos: c.antecipacaoSegundos,
       })),
-    );
+    ));
   };
   const pose = {} as PoseValores;
   for (const campo of CAMPOS_POSE) pose[campo] = campoNoFrame(frame, campo);
+
+  // ---- engatinhar: de quatro, mao e joelho opostos alternando ----
+  const eng = (b.engatinhar ?? []).find(
+    (e) => t >= e.inicio && t < e.fim + e.rampaSegundos,
+  );
+  let pesoEngatinhar = 0;
+  if (eng) {
+    const r = Math.max(1e-3, eng.rampaSegundos);
+    const w = Math.min(
+      suave((t - eng.inicio) / r),
+      1 - suave((t - eng.fim) / r),
+    );
+    const s = Math.sin((2 * Math.PI * (t - eng.inicio)) / eng.cicloSegundos);
+    const sobeE = Math.max(0, s);
+    const sobeD = Math.max(0, -s);
+    const de4 = engatinhando(sobeE, sobeD, s);
+    for (const campo of CAMPOS_POSE)
+      pose[campo] += (de4[campo] - pose[campo]) * w;
+    pesoEngatinhar = w;
+  }
+
+  // ---- acenos: a mao direita da tela abana (cotovelo oscila) ----
+  for (const a of b.acenos ?? []) {
+    if (t <= a.inicio || t >= a.fim || a.cicloSegundos <= 0) continue;
+    const meio = a.cicloSegundos / 2;
+    const env = Math.min(suave((t - a.inicio) / meio), suave((a.fim - t) / meio));
+    pose.cotoveloD +=
+      a.graus * env * Math.sin((2 * Math.PI * (t - a.inicio)) / a.cicloSegundos);
+  }
 
   // ---- idle ----
   const { respiracao, balanco } = b.idle;
@@ -445,6 +585,89 @@ export const Boneco: React.FC<{
     );
   pose.tronco += idleTronco(tAbs);
   pose.cabeca += idleCabeca(tAbs);
+  return { pose, campoNoFrame, idleTronco, idleCabeca, pesoEngatinhar, resp };
+};
+
+/**
+ * Pegada das duas maos NO PALCO (px), no instante t (segundos da cena), para
+ * desenhar algo segurado com as duas maos (ex.: o martelo) ou achar o ponto de
+ * impacto. Vale para o boneco parado ou trocando de pose (poses, acenos, idle,
+ * sustos, espelhar); NAO inclui caminhada/marcha, quiques nem alcance da mao.
+ * `angulo` em graus no palco (0 = para a direita, 90 = para baixo): o cabo sai
+ * das maos nessa direcao. Para desenhar preso ao corpo, prefira a prop
+ * `entreMaos` do <Boneco> (mesma pegada, ja no referencial do tronco).
+ */
+export const pegadaDasMaos = (
+  b: BonecoStoryboard,
+  t: number,
+  fps: number,
+  inicioCenaSegundos = 0,
+): PegadaMaos => {
+  const frame = t * fps;
+  const { pose, resp } = poseBaseNoFrame(
+    b,
+    frame,
+    fps,
+    inicioCenaSegundos + t,
+  );
+  const p = pegadaNoTronco(pose, resp);
+  let s = 0;
+  if (b.deformacao)
+    for (const susto of b.sustos ?? [])
+      s += pulsoElastico(
+        t - susto.em,
+        susto.intensidade * b.deformacao.limite,
+        b.deformacao.frequencia,
+        b.deformacao.amortecimento,
+      );
+  const [sx, sy] = escalaDeformacao(s);
+  const r = (pose.tronco * Math.PI) / 180;
+  const espelho = b.espelhar ? -1 : 1;
+  const noPalco = (q: Ponto) => {
+    // tronco -> boneco (gira no quadril) -> deformacao (pivo nos pes) -> palco
+    const bx = pose.quadrilX + q.x * Math.cos(r) - q.y * Math.sin(r);
+    const by =
+      -PROPORCOES.quadrilAltura +
+      pose.quadrilY +
+      q.x * Math.sin(r) +
+      q.y * Math.cos(r);
+    return {
+      x: b.x + bx * sx * b.escala * espelho,
+      y: b.y + by * sy * b.escala,
+    };
+  };
+  const maoE = noPalco(p.maoE);
+  const maoD = noPalco(p.maoD);
+  // direcao: gira com o tronco; deformacao e espelho mudam o angulo
+  const a = ((p.angulo + pose.tronco) * Math.PI) / 180;
+  const angulo =
+    (Math.atan2(Math.sin(a) * sy, Math.cos(a) * sx * espelho) * 180) / Math.PI;
+  return {
+    maoE,
+    maoD,
+    centro: { x: (maoE.x + maoD.x) / 2, y: (maoE.y + maoD.y) / 2 },
+    angulo,
+  };
+};
+
+/**
+ * O corpo do boneco no frame, sem o rosto: pose (mola, antecipacao,
+ * acompanhamento, engatinhar, acenos, idle), caminhada/marcha, quiques,
+ * esticar/achatar (sustos e pisadas) e o alcance da mao direita (com o alcance
+ * automatico). Pura: o <Boneco> desenha com isto e `pegadaDaMao` usa o mesmo.
+ */
+export const corpoNoFrame = (
+  b: BonecoStoryboard,
+  frame: number,
+  fps: number,
+  tAbs: number,
+  maoDireita?: { alvo: { x: number; y: number }; peso: number } | null,
+) => {
+  const t = frame / fps;
+  // ---- pose (mola + antecipacao + acompanhamento), engatinhar, acenos e idle ----
+  const base = poseBaseNoFrame(b, frame, fps, tAbs);
+  const { pose, campoNoFrame, idleTronco, idleCabeca, pesoEngatinhar, resp } =
+    base;
 
   // ---- caminhada: pes plantados, bracos ao contrario, corpo inclinado ----
   const anda = caminhadaNoTempo(b, t);
@@ -617,6 +840,289 @@ export const Boneco: React.FC<{
     s -= passoM.achatar * pesoMarcha * contato;
   }
 
+  // ---- alcance da mao direita (prop da cena tem prioridade) ----
+  let alcance = maoDireita ?? null;
+  if (!alcance) {
+    for (const a of b.alcances ?? []) {
+      if (t < a.em) continue;
+      const chega = suave((t - a.em) / Math.max(1e-3, a.chegaSegundos));
+      const solta =
+        1 - suave((t - a.soltaEm) / Math.max(1e-3, a.soltaSegundos));
+      const peso = Math.min(chega, solta);
+      if (peso > 0) alcance = { alvo: a.alvo, peso };
+    }
+  }
+
+  // ---- alcance automatico: o corpo acompanha a mao quando o braco nao chega ----
+  let ergue = 0;
+  if (alcance && alcance.peso > 0 && b.alcanceAutomatico) {
+    const PR = PROPORCOES;
+    const ax =
+      (alcance.alvo.x - b.x - dxBoneco) / (b.escala * (b.espelhar ? -1 : 1));
+    const ay = (alcance.alvo.y - (b.y - quiqueAgora.px * b.escala)) / b.escala;
+    const oX = PR.tronco.meiaLarguraOmbros - PR.ombro.recuoX;
+    const oY = -PR.tronco.altura + PR.ombro.recuoY;
+    const ombroEm = (tronco: number, quadrilY: number) => {
+      const r = (tronco * Math.PI) / 180;
+      return {
+        x: pose.quadrilX + oX * Math.cos(r) - oY * Math.sin(r),
+        y: -PR.quadrilAltura + quadrilY + oX * Math.sin(r) + oY * Math.cos(r),
+      };
+    };
+    const alcanceBraco = (PR.braco + PR.antebraco) * 0.96;
+    const w = alcance.peso;
+    // 1. inclina o tronco para o lado do alvo
+    const o0 = ombroEm(pose.tronco, pose.quadrilY);
+    const dx0 = ax - o0.x;
+    const falta = Math.abs(dx0) - alcanceBraco * 0.75;
+    if (falta > 0) {
+      const graus =
+        (Math.asin(Math.min(1, falta / Math.abs(oY))) * 180) / Math.PI;
+      pose.tronco += Math.sign(dx0) * Math.min(35, graus) * w;
+    }
+    // 2. agacha (alvo baixo) ou sobe na ponta dos pes (alvo alto)
+    const o1 = ombroEm(pose.tronco, pose.quadrilY);
+    const dx = ax - o1.x;
+    const dy = ay - o1.y;
+    const d = Math.hypot(dx, dy);
+    const sobra = d - alcanceBraco;
+    if (sobra > 0) {
+      const vertical = Math.max(Math.abs(dy), 0.3 * d) / d;
+      if (dy > 0) {
+        pose.quadrilY += Math.min(175, sobra / vertical) * w;
+      } else {
+        ergue = Math.min(50, sobra / vertical) * w;
+      }
+    }
+  }
+
+  return {
+    pose,
+    campoNoFrame,
+    idleTronco,
+    idleCabeca,
+    pesoEngatinhar,
+    resp,
+    dxBoneco,
+    marcha,
+    passoM,
+    pesoMarcha,
+    sxMarcha,
+    quique,
+    quiqueAgora,
+    /** Esticar/achatar acumulado (ver escalaDeformacao). */
+    s,
+    alcance,
+    ergue,
+  };
+};
+
+export type CorpoNoFrame = ReturnType<typeof corpoNoFrame>;
+
+const naJanela = (l: { de: number; ate: number }[] | undefined, t: number) =>
+  (l ?? []).some((c) => t >= c.de && t < c.ate);
+
+/** Estado visual do corpo (sem rosto e sem cabelo) no instante t da cena. */
+const estadoCorpo = (
+  b: BonecoStoryboard,
+  c: CorpoNoFrame,
+  t: number,
+): EstadoBoneco => ({
+  pose: c.pose,
+  rosto: null,
+  cabelo: null,
+  costas: naJanela(b.deCostas, t),
+  frente: naJanela(b.deFrente, t),
+  engatinha: c.pesoEngatinhar,
+  passoFundo: b.passoFundo,
+  disfarce: (b.disfarces ?? []).find((d) => t >= d.de && t < d.ate) ?? null,
+  respiracao: c.resp - ENCURTA_ENGATINHANDO * c.pesoEngatinhar,
+  deformacao: escalaDeformacao(c.s),
+});
+
+/** Onde fica a origem do boneco no palco (o <g> de fora) e a escala dele. */
+const origemNoPalco = (b: BonecoStoryboard, c: CorpoNoFrame) => ({
+  x: b.x + c.dxBoneco,
+  y: b.y - (c.quiqueAgora.px + c.ergue) * b.escala,
+  sx: b.escala * (b.espelhar ? -1 : 1),
+  sy: b.escala,
+});
+
+/** Alvo da mao direita (alcance) nas coords do boneco (origem nos pes). */
+const alvoNoBoneco = (b: BonecoStoryboard, c: CorpoNoFrame) => {
+  if (!c.alcance) return undefined;
+  const o = origemNoPalco(b, c);
+  return {
+    pt: {
+      x: (c.alcance.alvo.x - o.x) / o.sx,
+      y: (c.alcance.alvo.y - o.y) / o.sy,
+    },
+    peso: c.alcance.peso,
+  };
+};
+
+/** Mao padrao do objeto: a do storyboard ou a ESQUERDA da tela (o lapis fica na direita). */
+const ladoDoObjeto = (b: BonecoStoryboard): LadoMao =>
+  b.objetoNaMao?.mao ?? "esquerda";
+
+/** Giro do objeto na mao no instante t (anguloGraus + giros, suave). */
+const anguloDoObjeto = (
+  O: NonNullable<BonecoStoryboard["objetoNaMao"]>,
+  t: number,
+) => {
+  let giro = 0;
+  for (const g of O.giros ?? []) {
+    if (t < g.em) break;
+    giro +=
+      (g.graus - giro) * suave((t - g.em) / Math.max(1e-3, O.giroSegundos ?? 0.25));
+  }
+  return O.anguloGraus + giro;
+};
+
+/**
+ * Pegada de UMA mao no palco: centro da mao, direcao do antebraco e (se o
+ * boneco tem `objetoNaMao`) a pose do objeto preso nela.
+ */
+export type PegadaMao = {
+  /** Centro da mao no palco (px). */
+  mao: Ponto;
+  /** Direcao do antebraco no palco, do cotovelo para a mao (graus; 0 = direita, 90 = baixo). */
+  angulo: number;
+  /**
+   * Giro SVG do referencial da mao no palco (o +y local aponta para `angulo`):
+   * `translate(mao) rotate(rotacao) scale(escala)` desenha preso a mao, em px do boneco.
+   */
+  rotacao: number;
+  /** Escala do boneco no palco (inclui a deformacao media). */
+  escala: number;
+  /**
+   * Pose do objeto da mao (b.objetoNaMao) no palco, na convencao da PoseMartelo:
+   * pivo do objeto, giro (0 = objeto em pe, topo para cima) e escala final.
+   * Serve de destino para um objeto que voa ate a mao. null sem objetoNaMao.
+   */
+  objeto: { x: number; y: number; anguloGraus: number; escala: number } | null;
+};
+
+const GRAU = Math.PI / 180;
+
+const pegadaNoPalco = (
+  b: BonecoStoryboard,
+  c: CorpoNoFrame,
+  estado: EstadoBoneco,
+  lado: LadoMao,
+  t: number,
+): PegadaMao => {
+  const o = origemNoPalco(b, c);
+  const m = maoNoBoneco(estado, lado, lado === "direita" ? alvoNoBoneco(b, c) : undefined);
+  const kx = m.escalaX * o.sx;
+  const ky = m.escalaY * o.sy;
+  // direcao local (graus) -> direcao no palco (a escala nao uniforme/espelho muda o angulo)
+  const noPalco = (graus: number) =>
+    Math.atan2(Math.sin(graus * GRAU) * ky, Math.cos(graus * GRAU) * kx) / GRAU;
+  const mao = { x: o.x + m.mao.x * o.sx, y: o.y + m.mao.y * o.sy };
+  const angulo = noPalco(m.rotacao + 90);
+  const escala = Math.sqrt(Math.abs(kx * ky));
+  const O = b.objetoNaMao;
+  let objeto: PegadaMao["objeto"] = null;
+  if (O && ladoDoObjeto(b) === lado) {
+    const r = m.rotacao * GRAU;
+    const dx = O.deslocamento.x * Math.cos(r) - O.deslocamento.y * Math.sin(r);
+    const dy = O.deslocamento.x * Math.sin(r) + O.deslocamento.y * Math.cos(r);
+    // o "topo" do objeto (-y local) aponta para rotacao + giro - 90
+    const topo = noPalco(m.rotacao + anguloDoObjeto(O, t) - 90);
+    objeto = {
+      x: mao.x + dx * kx,
+      y: mao.y + dy * ky,
+      anguloGraus: topo + 90,
+      escala: O.escala * escala,
+    };
+  }
+  return { mao, angulo, rotacao: angulo - 90, escala, objeto };
+};
+
+/**
+ * Pegada de UMA mao no PALCO no instante t (segundos da cena): a mesma conta
+ * do desenho, com pose, caminhada/marcha, quiques, sustos, alcance, espelho e
+ * de costas. Use para um objeto voar ate a mao (`objeto` = pose final dele).
+ * `maoDireita`: o mesmo alcance passado ao <Boneco> pela cena, se houver.
+ */
+export const pegadaDaMao = (
+  b: BonecoStoryboard,
+  t: number,
+  fps: number,
+  inicioCenaSegundos = 0,
+  mao: LadoMao = ladoDoObjeto(b),
+  maoDireita?: { alvo: { x: number; y: number }; peso: number } | null,
+): PegadaMao => {
+  const c = corpoNoFrame(b, t * fps, fps, inicioCenaSegundos + t, maoDireita);
+  return pegadaNoPalco(b, c, estadoCorpo(b, c, t), mao, t);
+};
+
+export const Boneco: React.FC<{
+  boneco: BonecoStoryboard;
+  /** "corpo"/"bracos": desenhar em duas camadas (ex.: corpo atras da mesa, bracos na frente). */
+  camada?: CamadaBoneco;
+  /** Mao direita da tela alcancando um ponto do PALCO (ex.: a pegada do lapis). */
+  maoDireita?: { alvo: { x: number; y: number }; peso: number } | null;
+  /** Linha de separacao braco/moletom (padrao: sim). */
+  separacao?: boolean;
+  /**
+   * Objeto na mao direita da tela, desenhado pela cena (ex.: a maca). Origem na
+   * mao; recebe a rotacao do antebraco no mundo (graus) para poder ficar em pe
+   * com rotate(-rot) e desenhar em px do boneco (divida por boneco.escala).
+   */
+  objetoNaMaoD?: ((rotMundoGraus: number) => React.ReactNode) | null;
+  /**
+   * Objeto segurado com as DUAS maos (ex.: o martelo), desenhado pela cena no
+   * referencial do tronco (px do boneco), por baixo dos bracos; recebe a pegada
+   * (maos, centro e direcao dos antebracos). `atras` = tambem atras do corpo.
+   */
+  entreMaos?: {
+    desenho: (pegada: PegadaMaos) => React.ReactNode;
+    atras?: boolean;
+  } | null;
+  /**
+   * Desenho do objeto de `boneco.objetoNaMao` (ex.: <MarteloForma/>): pivo na
+   * origem, topo para cima. O boneco ja aplica a pegada (mao + antebraco),
+   * o deslocamento, o giro e a escala; recebe a pegada no palco, para consulta.
+   * null/ausente = mao vazia.
+   */
+  desenhoNaMao?: ((pegada: PegadaMao) => React.ReactNode) | null;
+  /** Forca o objeto da mao atras (true) ou na frente (false) do moletom. */
+  atrasNaMao?: boolean;
+}> = ({
+  boneco: b,
+  camada = "tudo",
+  maoDireita,
+  separacao = true,
+  objetoNaMaoD,
+  entreMaos,
+  desenhoNaMao,
+  atrasNaMao,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const inicioCena = useContext(InicioCenaSegundos);
+  const t = frame / fps;
+  const tAbs = inicioCena + t;
+
+  // ---- corpo no frame: pose, caminhada/marcha, quiques, sustos e alcance ----
+  const corpo = corpoNoFrame(b, frame, fps, tAbs, maoDireita);
+  const {
+    pose,
+    campoNoFrame,
+    idleTronco,
+    idleCabeca,
+    dxBoneco,
+    marcha,
+    passoM,
+    pesoMarcha,
+    sxMarcha,
+    quique,
+    quiqueAgora,
+    ergue,
+  } = corpo;
+
   // ---- marcha: rosto para o lado do movimento (sinal = lado no boneco) ----
   const chavesCorrida: ChaveMola[] = [];
   if (b.marcha) {
@@ -636,12 +1142,15 @@ export const Boneco: React.FC<{
   const ladoCorrida = (f: number) =>
     chavesCorrida.length ? canalMola(f, fps, 0, chavesCorrida) : 0;
 
+  const deCostas = naJanela(b.deCostas, t);
+  const deFrente = naJanela(b.deFrente, t);
+
   // ---- rosto ----
   let rosto: ParamsRosto | null = null;
   if (b.rosto) {
     const r = b.rosto;
     let olhos = parteNoTempo(t, r.expressoes, "olhos", OLHOS, r.trocaSegundos);
-    if (r.piscar !== false) {
+    if (r.piscar !== false && !(r.semPiscar ?? []).some((j) => t >= j.de && t < j.ate)) {
       const fech = fechamentoPiscar(tAbs, {
         ...PISCAR_PADRAO,
         ...r.piscar,
@@ -664,7 +1173,7 @@ export const Boneco: React.FC<{
       olharY: olhar.y,
       virar: olhar.virar,
     };
-    if (b.marcha && chavesCorrida.length) {
+    if (b.marcha && chavesCorrida.length && !deFrente) {
       const lado = ladoCorrida(frame);
       const k = Math.min(1, Math.abs(lado));
       // o olhar do storyboard soma por cima (ex.: olhar para tras correndo):
@@ -734,61 +1243,31 @@ export const Boneco: React.FC<{
     };
   }
 
-  // ---- alcance da mao direita (prop da cena tem prioridade) ----
-  let alcance = maoDireita ?? null;
-  if (!alcance) {
-    for (const a of b.alcances ?? []) {
-      if (t < a.em) continue;
-      const chega = suave((t - a.em) / Math.max(1e-3, a.chegaSegundos));
-      const solta =
-        1 - suave((t - a.soltaEm) / Math.max(1e-3, a.soltaSegundos));
-      const peso = Math.min(chega, solta);
-      if (peso > 0) alcance = { alvo: a.alvo, peso };
-    }
-  }
-
-  // ---- alcance automatico: o corpo acompanha a mao quando o braco nao chega ----
-  let ergue = 0;
-  if (alcance && alcance.peso > 0 && b.alcanceAutomatico) {
-    const PR = PROPORCOES;
-    const ax =
-      (alcance.alvo.x - b.x - dxBoneco) / (b.escala * (b.espelhar ? -1 : 1));
-    const ay = (alcance.alvo.y - (b.y - quiqueAgora.px * b.escala)) / b.escala;
-    const oX = PR.tronco.meiaLarguraOmbros - PR.ombro.recuoX;
-    const oY = -PR.tronco.altura + PR.ombro.recuoY;
-    const ombroEm = (tronco: number, quadrilY: number) => {
-      const r = (tronco * Math.PI) / 180;
-      return {
-        x: pose.quadrilX + oX * Math.cos(r) - oY * Math.sin(r),
-        y: -PR.quadrilAltura + quadrilY + oX * Math.sin(r) + oY * Math.cos(r),
-      };
-    };
-    const alcanceBraco = (PR.braco + PR.antebraco) * 0.96;
-    const w = alcance.peso;
-    // 1. inclina o tronco para o lado do alvo
-    const o0 = ombroEm(pose.tronco, pose.quadrilY);
-    const dx0 = ax - o0.x;
-    const falta = Math.abs(dx0) - alcanceBraco * 0.75;
-    if (falta > 0) {
-      const graus =
-        (Math.asin(Math.min(1, falta / Math.abs(oY))) * 180) / Math.PI;
-      pose.tronco += Math.sign(dx0) * Math.min(35, graus) * w;
-    }
-    // 2. agacha (alvo baixo) ou sobe na ponta dos pes (alvo alto)
-    const o1 = ombroEm(pose.tronco, pose.quadrilY);
-    const dx = ax - o1.x;
-    const dy = ay - o1.y;
-    const d = Math.hypot(dx, dy);
-    const sobra = d - alcanceBraco;
-    if (sobra > 0) {
-      const vertical = Math.max(Math.abs(dy), 0.3 * d) / d;
-      if (dy > 0) {
-        pose.quadrilY += Math.min(175, sobra / vertical) * w;
-      } else {
-        ergue = Math.min(50, sobra / vertical) * w;
-      }
-    }
-  }
+  // ---- objeto numa mao so (ex.: o martelo), preso como o lapis ----
+  const estado = estadoCorpo(b, corpo, t);
+  const O = b.objetoNaMao;
+  const ladoObjeto = ladoDoObjeto(b);
+  const comObjeto =
+    !!O && !!desenhoNaMao && t >= (O.em ?? -Infinity) && t < (O.ate ?? Infinity);
+  const objetoNaMaoVisual: ObjetoNaMaoVisual | undefined =
+    O && desenhoNaMao && comObjeto
+      ? (() => {
+          const pegada = pegadaNoPalco(b, corpo, estado, ladoObjeto, t);
+          const ang = anguloDoObjeto(O, t);
+          return {
+            mao: ladoObjeto,
+            atras:
+              atrasNaMao ?? (O.atras ?? []).some((j) => t >= j.de && t < j.ate),
+            desenho: () => (
+              <g
+                transform={`translate(${O.deslocamento.x} ${O.deslocamento.y}) rotate(${ang}) scale(${O.escala})`}
+              >
+                {desenhoNaMao(pegada)}
+              </g>
+            ),
+          };
+        })()
+      : undefined;
 
   // ---- lapis na mao (no referencial do antebraco) ----
   const L = b.lapisNaMao;
@@ -863,7 +1342,9 @@ export const Boneco: React.FC<{
             : undefined
         }
         joelhos={
-          b.marcha && (pesoMarcha > 0.05 || marcha?.ativo?.deslizar)
+          deFrente || deCostas
+            ? undefined
+            : b.marcha && (pesoMarcha > 0.05 || marcha?.ativo?.deslizar)
             ? sxMarcha > 0
               ? 1
               : -1
@@ -879,29 +1360,10 @@ export const Boneco: React.FC<{
               )
             : undefined
         }
-        alvoMaoD={
-          alcance
-            ? {
-                pt: {
-                  x:
-                    (alcance.alvo.x - b.x - dxBoneco) /
-                    (b.escala * (b.espelhar ? -1 : 1)),
-                  y:
-                    (alcance.alvo.y -
-                      (b.y - (quiqueAgora.px + ergue) * b.escala)) /
-                    b.escala,
-                },
-                peso: alcance.peso,
-              }
-            : undefined
-        }
-        estado={{
-          pose,
-          rosto,
-          cabelo,
-          respiracao: resp,
-          deformacao: escalaDeformacao(s),
-        }}
+        entreMaos={entreMaos ?? undefined}
+        objetoNaMao={objetoNaMaoVisual}
+        alvoMaoD={alvoNoBoneco(b, corpo)}
+        estado={{ ...estado, rosto, cabelo }}
       />
     </g>
   );

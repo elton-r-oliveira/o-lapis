@@ -60,26 +60,53 @@ export const pathSobrancelha = (comp: number, curv: number) =>
 
 // ---------- boca ----------
 // Duas cubicas entre os cantos (+-larg, cantos). `cantos` negativo = sobe (sorriso).
-export type ParamsBoca = { larg: number; cantos: number; cima: number; baixo: number };
+// `torto`: o canto direito da tela sobe (negativo) e o esquerdo desce o mesmo
+// tanto (boca de lado). `dentes` (0..1): faixa branca de dentes cerrados dentro
+// da boca (com a linha da mordida); 0 = sem dentes. Todos os estados tem todos
+// os campos (a troca e so interpolacao de numeros).
+export type ParamsBoca = {
+  larg: number;
+  cantos: number;
+  cima: number;
+  baixo: number;
+  torto: number;
+  dentes: number;
+};
 
 export const BOCAS = {
-  fechada: { larg: 16, cantos: 0, cima: 1, baixo: 2 },
-  sorriso: { larg: 24, cantos: -7, cima: 5, baixo: 10 },
-  aberta: { larg: 11, cantos: 0, cima: -15, baixo: 17 },
+  fechada: { larg: 16, cantos: 0, cima: 1, baixo: 2, torto: 0, dentes: 0 },
+  sorriso: { larg: 24, cantos: -7, cima: 5, baixo: 10, torto: 0, dentes: 0 },
+  aberta: { larg: 11, cantos: 0, cima: -15, baixo: 17, torto: 0, dentes: 0 },
   // apertada: linha fina com os cantos um pouco para baixo (duvida, concentracao)
-  tensa: { larg: 19, cantos: 5, cima: 0.5, baixo: 4 },
-  triste: { larg: 18, cantos: 7, cima: -3, baixo: -1 },
+  tensa: { larg: 19, cantos: 5, cima: 0.5, baixo: 4, torto: 0, dentes: 0 },
+  triste: { larg: 18, cantos: 7, cima: -3, baixo: -1, torto: 0, dentes: 0 },
   // mastigando: boca pequena, entreaberta (alterna com fechada/sorriso no storyboard)
-  mastiga: { larg: 13, cantos: 1, cima: -3, baixo: 8 },
+  mastiga: { larg: 13, cantos: 1, cima: -3, baixo: 8, torto: 0, dentes: 0 },
   // assobiando: biquinho pequeno e redondo
-  assobio: { larg: 6, cantos: 0, cima: -7, baixo: 8 },
+  assobio: { larg: 6, cantos: 0, cima: -7, baixo: 8, torto: 0, dentes: 0 },
   // ofegante: aberta e tensa, cantos para baixo (cansado, correndo)
-  ofegante: { larg: 18, cantos: 6, cima: -4, baixo: 14 },
+  ofegante: { larg: 18, cantos: 6, cima: -4, baixo: 14, torto: 0, dentes: 0 },
+  // sorriso amarelo (sem graca): larga e baixa, de lado, dentes cerrados a mostra
+  sorrisoAmarelo: { larg: 28, cantos: -3, cima: -11, baixo: 13, torto: 6, dentes: 1 },
+  // sorrisao: feliz de verdade, boca grande aberta em meia-lua
+  sorrisao: { larg: 34, cantos: -12, cima: -6, baixo: 34, torto: 0, dentes: 0 },
+  // sorriso de lado (ep. 5): confiante, so o canto direito da tela sobe
+  sorrisoDeLado: { larg: 20, cantos: -2, cima: 3, baixo: 7, torto: -8, dentes: 0 },
 } satisfies Record<string, ParamsBoca>;
 export type EstadoBoca = keyof typeof BOCAS;
 
-export const pathBoca = ({ larg: l, cantos: c, cima, baixo }: ParamsBoca) =>
-  `M ${-l} ${c} C ${-l * 0.45} ${cima} ${l * 0.45} ${cima} ${l} ${c} C ${l * 0.45} ${baixo} ${-l * 0.45} ${baixo} ${-l} ${c} Z`;
+export const pathBoca = ({ larg: l, cantos: c, cima, baixo, torto }: ParamsBoca) => {
+  const e = c + torto; // canto esquerdo da tela
+  const d = c - torto; // canto direito da tela
+  return `M ${-l} ${e} C ${-l * 0.45} ${cima} ${l * 0.45} ${cima} ${l} ${d} C ${l * 0.45} ${baixo} ${-l * 0.45} ${baixo} ${-l} ${e} Z`;
+};
+
+/** Faixa dos dentes (coords da boca): linha da mordida no meio da abertura. */
+export const dentesBoca = ({ cantos: c, cima, baixo, dentes }: ParamsBoca) => {
+  const meio = 0.25 * c + 0.375 * (cima + baixo);
+  const meiaAltura = 0.375 * (baixo - cima) * dentes;
+  return { meio, meiaAltura };
+};
 
 export type ParamsRosto = {
   olhos: ParamsOlho;

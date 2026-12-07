@@ -18,7 +18,7 @@ import type { BecoStoryboard } from "./Beco";
 //    estalo de esticar/achatar a partir da soleira;
 //  - a MACANETA, riscada depois com o ultimo grafite (a ponta quebra no fim),
 //    que tambem vira real (latao) e gira;
-//  - a folha abrindo para dentro (o vao mostra o rascunho) e batendo de volta.
+//  - a folha abrindo para dentro (o vao mostra as salas amarelas) e batendo de volta.
 // A porta real sai SEM macaneta (o roteiro pede).
 
 export type PortaParedeStoryboard = {
@@ -356,13 +356,18 @@ export const PortaParedeReal: React.FC<{
   const mostraFundo = parte !== "folha";
   const mostraFolha = parte !== "fundo";
   const vao = quad(g, FOLHA.s0, FOLHA.s1, 0, H * FOLHA.topo);
-  // linhas do rascunho vistas pelo vao (o outro lado: nada pronto)
+  // as salas amarelas vistas pelo vao (o outro lado): carpete, parede, teto
+  // com uma luz fluorescente e a quina de uma parede
+  const hv = H * FOLHA.topo;
+  const salasVao = [
+    { pts: quad(g, FOLHA.s0, FOLHA.s1, 0, H * 0.14), cor: PALETA.salasOlivaCarpete },
+    { pts: quad(g, FOLHA.s0, FOLHA.s1, hv * 0.86, hv), cor: PALETA.salasOlivaTeto },
+    { pts: quad(g, 0.3, 0.62, hv * 0.9, hv * 0.96), cor: PALETA.salasOlivaLuz },
+    { pts: quad(g, FOLHA.s0, 0.34, H * 0.14, hv * 0.86), cor: PALETA.salasOlivaParedeLado },
+  ];
   const linhasVao = [
-    [g.P(FOLHA.s0, H * 0.42), g.P(FOLHA.s1, H * 0.46)],
-    [g.P(FOLHA.s0, H * 0.2), g.P(0.7, H * 0.44)],
-    [g.P(0.3, H * 0.44), g.P(0.3, H * 0.78)],
-    [g.P(0.3, H * 0.78), g.P(0.55, H * 0.8)],
-    [g.P(0.55, H * 0.8), g.P(0.55, H * 0.6)],
+    [g.P(0.34, H * 0.14), g.P(0.34, hv * 0.86)],
+    [g.P(FOLHA.s0, H * 0.14), g.P(FOLHA.s1, H * 0.14)],
   ];
   const m = p.macaneta;
   let macaneta: React.ReactNode = null;
@@ -414,7 +419,10 @@ export const PortaParedeReal: React.FC<{
           />
           {ab > 0 ? (
             <>
-              <polygon points={pontos(vao)} fill={PALETA.rascunhoFundo} />
+              <polygon points={pontos(vao)} fill={PALETA.salasOlivaParede} />
+              {salasVao.map((q, i) => (
+                <polygon key={`s${i}`} points={pontos(q.pts)} fill={q.cor} />
+              ))}
               {linhasVao.map(([a, b], i) => (
                 <line
                   key={i}
@@ -422,10 +430,9 @@ export const PortaParedeReal: React.FC<{
                   y1={a.y}
                   x2={b.x}
                   y2={b.y}
-                  stroke={PALETA.grafiteClaro}
+                  stroke={PALETA.salasOlivaRejunte}
                   strokeWidth={3}
                   strokeLinecap="round"
-                  strokeDasharray={i === 1 ? "14 10" : undefined}
                 />
               ))}
             </>
@@ -557,8 +564,8 @@ export const PontaQuebrando: React.FC<{
  * quadro, na parede de tijolos; o braco dele (traco grosso de moletom, mao
  * redonda branca com contorno) entra pelo canto de baixo, segura a ponta da
  * alavanca e gira junto; a outra mao, no outro canto, segura o toco sem
- * ponta. No fim a folha comeca a abrir para dentro e aparece a fresta do
- * rascunho. Mesmas proporcoes do boneco (braco 16 / mao 15 / contorno 5).
+ * ponta. No fim a folha comeca a abrir para dentro e aparece a fresta das
+ * salas amarelas. Mesmas proporcoes do boneco (braco 16 / mao 15 / contorno 5).
  */
 export const PovMacaneta: React.FC<{
   beco: BecoStoryboard;
@@ -666,10 +673,17 @@ export const PovMacaneta: React.FC<{
       strokeWidth={raio * (5 / 15)}
     />
   );
+  // a fresta mostra as salas amarelas: carpete, parede, teto com luz
+  const tv = FOLHA.topo;
+  const salasVao = [
+    { pts: ret(FOLHA.s0, FOLHA.s1, 0, 0.14), cor: PALETA.salasOlivaCarpete },
+    { pts: ret(FOLHA.s0, FOLHA.s1, tv * 0.86, tv), cor: PALETA.salasOlivaTeto },
+    { pts: ret(0.3, 0.62, tv * 0.9, tv * 0.96), cor: PALETA.salasOlivaLuz },
+    { pts: ret(FOLHA.s0, 0.34, 0.14, tv * 0.86), cor: PALETA.salasOlivaParedeLado },
+  ];
   const linhasVao = [
-    [X(FOLHA.s0), Y(0.4), X(FOLHA.s1), Y(0.44)],
-    [X(0.3), Y(0.75), X(0.3), Y(0.2)],
-    [X(FOLHA.s0), Y(0.66), X(0.6), Y(0.6)],
+    [X(0.34), Y(0.14), X(0.34), Y(tv * 0.86)],
+    [X(FOLHA.s0), Y(0.14), X(FOLHA.s1), Y(0.14)],
   ];
   const T = v.toco;
   // o olhar dele: a porta reta, so a respiracao
@@ -682,10 +696,13 @@ export const PovMacaneta: React.FC<{
       {tijolos}
       {/* batente */}
       <polygon points={ret(0, 1, 0, 1)} fill={PALETA.realVermelhoEscuro} />
-      {/* a fresta do outro lado (rascunho) quando a folha abre */}
+      {/* a fresta do outro lado (as salas amarelas) quando a folha abre */}
       {ab > 0 ? (
         <>
-          <polygon points={ret(FOLHA.s0, FOLHA.s1, 0, FOLHA.topo)} fill={PALETA.rascunhoFundo} />
+          <polygon points={ret(FOLHA.s0, FOLHA.s1, 0, FOLHA.topo)} fill={PALETA.salasOlivaParede} />
+          {salasVao.map((q, i) => (
+            <polygon key={`s${i}`} points={q.pts} fill={q.cor} />
+          ))}
           {linhasVao.map(([a, b, cc, d], i) => (
             <line
               key={i}
@@ -693,7 +710,7 @@ export const PovMacaneta: React.FC<{
               y1={b}
               x2={cc}
               y2={d}
-              stroke={PALETA.grafiteClaro}
+              stroke={PALETA.salasOlivaRejunte}
               strokeWidth={8}
               strokeLinecap="round"
             />

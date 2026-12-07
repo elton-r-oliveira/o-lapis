@@ -136,9 +136,126 @@ export const POSES = {
     quadrilX: 0, quadrilY: 4, peEX: -40, peEY: 0, peDX: 40, peDY: 0,
     tronco: -2, cabeca: 6, ombroE: 70, cotoveloE: 132, ombroD: 14, cotoveloD: -6,
   },
+  /**
+   * Tocando a parede a frente (ep. 4): de pe, braco direito da tela esticado para
+   * a frente na altura do peito, palma na parede; o corpo um pouco para tras (receio).
+   */
+  tocaParede: {
+    quadrilX: -4, quadrilY: 2, peEX: -40, peEY: 0, peDX: 40, peDY: 0,
+    tronco: -3, cabeca: -2, ombroE: -10, cotoveloE: 10, ombroD: 84, cotoveloD: 4,
+  },
+  /**
+   * Atravessando a parede (ep. 4), de olhos fechados: os DOIS bracos esticados
+   * para a frente (direita da tela), como um sonambulo; o de tras um pouco mais
+   * baixo. Assim nenhum braco fica para tras quando o corpo ja entrou.
+   */
+  atravessaParede: {
+    quadrilX: -4, quadrilY: 2, peEX: -40, peEY: 0, peDX: 40, peDY: 0,
+    tronco: -3, cabeca: -2, ombroE: 78, cotoveloE: 6, ombroD: 86, cotoveloD: 4,
+  },
+  /**
+   * Tchauzinho (ep. 4): mao direita da tela na altura do ombro, ao lado do rosto,
+   * antebraco para cima; cabeca um pouco inclinada (sem graca). O ACENO e o campo
+   * `acenos` do boneco (oscila o cotovelo direito), nao uma segunda pose.
+   */
+  tchauzinho: {
+    quadrilX: 0, quadrilY: 2, peEX: -38, peEY: 0, peDX: 40, peDY: 0,
+    tronco: -2, cabeca: 7, ombroE: -10, cotoveloE: 8, ombroD: 49, cotoveloD: 119,
+  },
+  /**
+   * Martelo (ep. 4), virado para a direita da tela. Preparando a marretada: os dois
+   * bracos sobem juntos para tras da cabeca (maos acima e a esquerda dela), o corpo
+   * inclina para tras. O cabo segue o antebraco (ver `pegadaDasMaos`).
+   */
+  seguraMarteloAlto: {
+    quadrilX: -8, quadrilY: 6, peEX: -52, peEY: 0, peDX: 50, peDY: 0,
+    tronco: -10, cabeca: 6, ombroE: -122, cotoveloE: -79, ombroD: 221, cotoveloD: -2,
+  },
+  /** O golpe: bracos juntos esticados para a frente e para baixo, corpo inclinado para a frente, joelhos dobrados. */
+  marretada: {
+    quadrilX: 10, quadrilY: 18, peEX: -54, peEY: 0, peDX: 56, peDY: 0,
+    tronco: 18, cabeca: 6, ombroE: 13, cotoveloE: 48, ombroD: -25, cotoveloD: 70,
+  },
+  /** Segurando algo pesado: os dois bracos para baixo e a frente, maos juntas na frente do quadril, corpo para tras. */
+  seguraMarteloPesado: {
+    quadrilX: -6, quadrilY: 14, peEX: -50, peEY: 0, peDX: 50, peDY: 0,
+    tronco: -7, cabeca: -4, ombroE: 2, cotoveloE: 32, ombroD: 11, cotoveloD: -38,
+  },
+  /**
+   * Martelo numa mao so (ep. 4), na mao ESQUERDA da tela (a direita fica com o
+   * lapis), virado para a direita da tela. O objeto vai preso a mao por
+   * `objetoNaMao` (cabeca seguindo o antebraco). Segurando: braco baixo e um
+   * pouco para fora, o martelo pendurado ao lado do corpo, cabeca para baixo;
+   * o corpo pende um pouco para o outro lado (pesado, mas da). Mao livre solta.
+   */
+  seguraMarteloUmaMao: {
+    quadrilX: 4, quadrilY: 6, peEX: -44, peEY: 0, peDX: 40, peDY: 0,
+    tronco: 4, cabeca: 5, ombroE: -14, cotoveloE: 4, ombroD: 14, cotoveloD: -12,
+  },
+  /**
+   * Armando o golpe com uma mao: braco erguido acima e atras da cabeca, o
+   * antebraco caido para tras (o martelo com a cabeca la atras, as costas);
+   * corpo inclinado para tras, a mao livre vai para a frente (equilibrio).
+   */
+  ergueMarteloUmaMao: {
+    quadrilX: -8, quadrilY: 10, peEX: -54, peEY: 0, peDX: 50, peDY: 0,
+    tronco: -9, cabeca: 4, ombroE: -168, cotoveloE: 100, ombroD: 34, cotoveloD: 46,
+  },
+  /**
+   * O golpe com uma mao: o braco vem POR CIMA da cabeca (giro curto, ver
+   * POSES_GIRO_CURTO) e desce para a frente, quase reto,
+   * apontando para a direita da tela na altura do peito; a cabeca do martelo
+   * chega a frente dele (a redoma). Corpo para a frente, joelhos dobrados, a
+   * mao livre vai para tras.
+   */
+  marretadaUmaMao: {
+    quadrilX: 12, quadrilY: 18, peEX: -58, peEY: 0, peDX: 58, peDY: 0,
+    tronco: 16, cabeca: 6, ombroE: 84, cotoveloE: 10, ombroD: -24, cotoveloD: 30,
+  },
+  /** As duas maos juntas na frente do peito (algo precioso), cotovelos para fora, cabeca olhando para elas. */
+  seguraLapisNovo: {
+    quadrilX: 0, quadrilY: 0, peEX: -38, peEY: 0, peDX: 38, peDY: 0,
+    tronco: 0, cabeca: 8, ombroE: -32, cotoveloE: 138, ombroD: 32, cotoveloD: -137,
+  },
+  /**
+   * Na ponta dos pes (ep. 5, saindo de fininho): quadril um pouco mais alto,
+   * tronco curvado para a frente, as duas maos erguidas na frente do peito com
+   * os pulsos caidos (o "de fininho" de desenho animado).
+   */
+  pontaDosPes: {
+    quadrilX: 2, quadrilY: -4, peEX: -30, peEY: 0, peDX: 32, peDY: 0,
+    tronco: 7, cabeca: 2, ombroE: 52, cotoveloE: 104, ombroD: 60, cotoveloD: 98,
+  },
+  /**
+   * Erguendo o lapis para desenhar (ep. 5, o gancho): braco direito da tela
+   * para a frente e para cima, o lapis apontando para o ar a frente dele;
+   * o corpo firme, um pouco para tras, a outra mao fechada junto ao corpo.
+   */
+  ergueLapis: {
+    quadrilX: -4, quadrilY: 4, peEX: -46, peEY: 0, peDX: 46, peDY: 0,
+    tronco: -5, cabeca: -4, ombroE: -16, cotoveloE: 40, ombroD: 128, cotoveloD: 30,
+  },
+  /**
+   * Empurrando uma cadeira para a esquerda da tela (ep. 5, travando a porta):
+   * os dois bracos para a frente e para baixo, maos na altura do assento, o
+   * corpo inclinado para o lado do empurrao, pernas abertas fazendo forca.
+   */
+  empurraCadeira: {
+    quadrilX: 8, quadrilY: 12, peEX: -56, peEY: 0, peDX: 52, peDY: 0,
+    tronco: -12, cabeca: -6, ombroE: -62, cotoveloE: -14, ombroD: -40, cotoveloD: -36,
+  },
 } satisfies Record<string, PoseValores>;
 
 export type NomePose = keyof typeof POSES;
+
+/**
+ * Poses em que os ombros chegam pelo caminho MAIS CURTO (como `giroCurto` na
+ * chave): a marretada de uma mao vem de ergueMarteloUmaMao (braco para cima e
+ * para tras) por cima da cabeca, nao por baixo do corpo.
+ */
+export const POSES_GIRO_CURTO: ReadonlySet<NomePose> = new Set<NomePose>([
+  "marretadaUmaMao",
+]);
 
 export const CAMPOS_POSE = Object.keys(POSES.neutro) as (keyof PoseValores)[];
 

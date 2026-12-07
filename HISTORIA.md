@@ -18,8 +18,50 @@ cada um termina em cliffhanger.
      e, por dentro, `realPolpa`, `realPolpaSombra`, `realMiolo`, `realSemente`
      SÓ no objeto de verdade em que um desenho se transforma (ex.: a maçã). É a
      única exceção ao mundo cinza: a cor "de verdade" marca o que o lápis tornou real.
+     Outros objetos reais usam os seus tokens `real*`: a casca de banana (`realAmarelo*`, ep. 2), a porta e o
+     martelo de madeira (`realMadeira*`, eps. 3 e 4).
      O objeto real é real também por dentro (a maçã mordida mostra polpa, miolo e
      sementes, nunca papel).
+   - Outro mundo (ep. 3): as **salas amarelas** (estilo "backrooms", o outro lado da porta,
+     `SalasOliva`) usam só os tokens `salasOliva*`. É a ÚNICA exceção às regras 2 e 6: o único lugar
+     da série que NÃO parece desenhado. Ali pode degradê (escuro com a distância, sombras suaves nas
+     quinas e no pé das paredes), granulado e vinheta de VHS (filtro), desfoque só no que passa colado na
+     lente (o vulto da entidade) e o brilho (halo) do sorriso no escuro, e o cenário não tem traço de
+     lápis. Os degradês são a mesma cor do token com opacidades diferentes (nenhum hex fora da paleta).
+     O vermelho continua só no que o lápis criou (a porta); os únicos traços de lápis ali são X e
+     setas riscados nas paredes, que alguém deixou (uns recentes, outros velhos e apagados).
+     Ep. 4: o **contorno de fita azul** (`salasOlivaFitaAzul`) numa parede lisa, um retângulo sem batente
+     nem maçaneta, é o único azul do episódio; quem atravessa o contorno passa pela parede ("noclip").
+   - Do outro lado (ep. 4): as **piscinas** (`PiscinasOliva`, tokens `piscina*`): mesma exceção das salas
+     amarelas (não parece desenhado, sem traço de lápis), mas CLARO e silencioso: azulejo branco, água parada quase
+     sem cor (verde-água bem pálido, nunca azul), reflexos da luz na água. Sem VHS.
+   - Impacto de HQ (ep. 4): o **"BAM!"** (`efeitos/Bam`, tokens `hq*`) é um efeito gráfico de impacto,
+     a ÚNICA coisa fora do mundo de grafite que não foi criada pelo lápis: letras amarelas com contorno
+     grosso, explosão vermelha recortada, retícula de pontinhos, animação "nos dois" e cores desalinhadas.
+     Dura menos de 1 s e só aparece num golpe que o storyboard pedir.
+   - Câmera de vigilância (ep. 4, aprovado pelo diretor em 07/12/2026): a imagem vista pelas câmeras de
+     segurança (`efeitos/CameraVigilancia`) é exceção à regra 2. Por cima do mundo desenhado, que continua
+     no traço de lápis, pode ter vinheta em degradê, linhas de varredura, granulado, faixa rolando, chiado no
+     corte, imagem picotada (poucos quadros por segundo) e textos de câmera (nome, REC, data e hora) em fonte
+     monoespaçada. Sem vermelho: a bolinha do REC é clara.
+   - Camada de HQ (ep. 4, aprovada pelo diretor em 07/12/2026), desenhada POR CIMA da imagem (fora da câmera):
+     - a onomatopeia de impacto (`efeitos/Bam`) aceita qualquer texto: "BAM!" no golpe do martelo (ep. 5),
+       "TÓIN!" na trombada dos seguranças (ep. 4). O visual é o mesmo, descrito acima, e vale para trombadas
+       e golpes cômicos;
+     - o **balão de fala** (`balao/BalaoFala`): branco com contorno de grafite no traço de lápis, rabicho em
+       quem fala e letras de HQ em caixa alta (fonte Bangers). É para falas curtas de personagem na tela,
+       como "PEGUEM ELE!" e "AI...";
+     - os **painéis de HQ** (`efeitos/PainelHQ`): faixas diagonais com borda grossa que deslizam sobre a cena
+       sem cortá-la, mostrando ao mesmo tempo um close de cada lado (o Téo fugindo, os seguranças atrás),
+       com linhas de velocidade em grafite. Dentro deles vale o mundo normal (papel e grafite).
+     - (ep. 5, aprovados pelo diretor em 07/12/2026) a **onomatopeia pequena** (`efeitos/Onomatopeia`, sem a
+       explosão: "NHÉÉÉC", "TIP...", "VUPT!", "?!", "!"), o **balão de pensamento** (`balao/BalaoPensamentoHQ`,
+       nuvem com bolinhas, com texto ou um desenho limpo dentro), as **linhas de foco** de mangá
+       (`efeitos/LinhasFoco`, convergindo para o rosto num momento de decisão) e o **recordatório**
+       (`efeitos/Recordatorio`, caixa de HQ com "CONTINUA..." no gancho do fim do episódio).
+     Cores: só `branco`, `papel` e grafites (o vermelho fica restrito à explosão `hq*` da onomatopeia).
+   - Disfarce (ep. 5): o Téo pode vestir o **jaleco e os óculos redondos** dos cientistas (`disfarces` no Boneco);
+     o cabelo espetado continua aparecendo, para o espectador sempre saber que é ele.
 2. **Formas chapadas**: cor lisa, sem gradiente, sem textura, sem sombra realista,
    sem filtros SVG. O ar de "desenhado" vem só do traço.
    Exceção, objeto real: volume com 3 tons chapados (sombra, base, luz) e um
@@ -39,7 +81,8 @@ cada um termina em cliffhanger.
    Troca de estado é rápida (3-4 frames, sem corte seco) e acontece ANTES da fala.
    O boneco pisca em intervalos irregulares com semente fixa.
 5. **Perseguidores**: o mesmo boneco com figurino de sobretudo e chapéu, SEM rosto.
-   Um único modelo repetido.
+   Um único modelo repetido (no ep. 4 também são os seguranças do laboratório).
+   **Cientistas** (ep. 4, `Cientista`): a mesma figura, de jaleco `branco` e óculos, SEM rosto e sem chapéu.
 6. **Cenário**: poucos objetos, só o que importa para a história, em grafite.
 7. **Movimento**: rápido, com antecipação, mola e acompanhamento; sempre termina
    ANTES da palavra correspondente da narração. Esticar e achatar em impactos e sustos.

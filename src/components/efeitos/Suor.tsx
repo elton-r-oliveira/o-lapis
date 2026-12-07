@@ -27,6 +27,12 @@ export type SuorStoryboard = {
   /** Giro (graus/s, sentido sorteado por gota). */
   giroGraus: { min: number; max: number };
   espessuraPx: number;
+  /**
+   * Somado ao relogio das gotas (s). Com a mesma semente e a duracao da cena
+   * anterior, as gotas continuam as dela atraves do corte (o mesmo personagem
+   * no mesmo lugar). As chaves de `intensidade` continuam em segundos DESTA cena.
+   */
+  relogioSegundos?: number;
 };
 
 /** Lagrima com a ponta para cima (origem no centro da parte redonda). */
@@ -57,7 +63,8 @@ export const Suor: React.FC<{
 }> = ({ suor: S, raioCabeca: R, sentido, rotacaoGraus }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const t = frame / fps;
+  const rel = S.relogioSegundos ?? 0;
+  const t = frame / fps + rel;
   if (S.porSegundo <= 0) return null;
   const dt = 1 / S.porSegundo;
   const vidaMax = S.vidaSegundos.max;
@@ -76,7 +83,7 @@ export const Suor: React.FC<{
     const idade = t - nasce;
     const vida = lerp(S.vidaSegundos, r(i, "vida"));
     if (idade < 0 || idade >= vida) continue;
-    if (r(i, "sai") >= intensidadeEm(S, nasce)) continue;
+    if (r(i, "sai") >= intensidadeEm(S, nasce - rel)) continue;
     // origem: tempora, do lado de tras da cabeca (desenho girado com a cabeca)
     const ang = ((-25 - 35 * r(i, "ang")) * Math.PI) / 180;
     const ox = tras * Math.cos(ang) * R * 0.95;

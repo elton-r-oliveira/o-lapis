@@ -68,6 +68,8 @@ export type LapisStoryboard = {
   encolherAte?: number;
   /** Instante (segundos da cena) em que comeca a encolher; padrao: o inicio do risco. */
   encolherDesde?: number;
+  /** Lapis cego (ponta quebrada, ep. 3/4): desenha a madeira lascada, sem grafite. */
+  semPonta?: boolean;
 };
 
 export type DesenhoStoryboard = {
@@ -86,6 +88,11 @@ export type DesenhoStoryboard = {
     irregularidade: { amplitude: number; ondaPx: number };
     /** Segunda passada mais clara e fina, levemente desviada (null = sem). */
     segundaPassada: null | { fracaoEspessura: number; amplitude: number };
+    /**
+     * Mao tremida (lapis cego, ep. 4): uma segunda irregularidade, de onda curta,
+     * somada a `irregularidade` (que faz as curvas tortas). Parada como ela.
+     */
+    tremido?: { amplitude: number; ondaPx: number };
   };
   /** null = sem lapis na tela. */
   lapis: null | LapisStoryboard;
@@ -241,6 +248,7 @@ export const Desenho: React.FC<{
         anguloGraus={lapisEstado.anguloGraus}
         comprimento={lapisEstado.comprimento}
         escala={b.lapis.escala}
+        semPonta={b.lapis.semPonta ?? false}
       />
     ) : null;
 
@@ -259,7 +267,10 @@ export const Desenho: React.FC<{
       // a segunda passada nao soma a fervura (senao sai do contorno)
       const amp = ampPassada > 0 ? irr.amplitude + ampPassada : irr.amplitude + (vivo && vida ? vida.ferver.amplitude : 0);
       const onda = vivo && vida ? vida.ferver.ondaPx : irr.ondaPx;
-      return tremer(a, sem, amp, onda);
+      const pts = tremer(a, sem, amp, onda);
+      const trem = b.traco.tremido;
+      // tremido da mao: semente fixa (parado), por cima da irregularidade
+      return trem ? tremer({ ...a, pts }, `${b.semente}-${i}${sufixo}-tremido`, trem.amplitude, trem.ondaPx) : pts;
     });
   const pontos = pontosDe("", 0);
   const passada = b.traco.segundaPassada;

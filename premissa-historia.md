@@ -73,6 +73,10 @@
 5. Nome final da série (testes: "Grafite", "Traço", "Ponta de Grafite", "O Último Traço"). Pesquisar no YouTube, TikTok e Instagram se já existe canal com o nome.
 6. Como o protagonista escapa no episódio 4?
 
+## 8b. Final da série (ideia do Eltin, 06/12/2026, guardada)
+- Tudo era imaginação: o Téo está em casa, dormiu na mesa enquanto estudava, sonhando e babando no caderno.
+  Revelar só no último episódio.
+
 ## 9. Próximos passos
 
 1. Fechar as decisões em aberto.

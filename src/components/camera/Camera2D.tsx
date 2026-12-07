@@ -27,6 +27,8 @@ export type CameraStoryboard = {
   /**
    * Curva da passagem de `de` para `para`. "suave" (padrao): sai e chega devagar.
    * "linear": velocidade constante (para acompanhar uma caminhada).
+   * "desacelera": ja sai andando e chega devagar (continuar um movimento que
+   * vem do corte, ex.: a camera atravessando a parede).
    */
   curva?: CurvaCamera;
   fimSegundos?: number;
@@ -88,7 +90,7 @@ export type AlvoCamera = (t: number) => {
   /** Velocidade (px do palco/s), para zoom e efeitos de velocidade. */
   v?: number;
 };
-export type CurvaCamera = "suave" | "linear";
+export type CurvaCamera = "suave" | "linear" | "desacelera";
 
 export type PlanoCamera = {
   em: number;
@@ -105,7 +107,7 @@ export type PlanoCamera = {
 export const LARGURA_PALCO = 1080;
 export const ALTURA_PALCO = 1920;
 
-export const Camera2D: React.FC<{
+type PropsCamera2D = {
   camera: CameraStoryboard;
   /** Semente da deriva (use o id da cena). */
   semente: string;
@@ -113,8 +115,24 @@ export const Camera2D: React.FC<{
   duracaoSegundos?: number;
   /** Personagem acompanhado nos planos com `seguir`. */
   alvo?: AlvoCamera;
-  children: React.ReactNode;
-}> = ({ camera, semente, duracaoSegundos, alvo, children }) => {
+};
+
+export const Camera2D: React.FC<PropsCamera2D & { children: React.ReactNode }> = ({
+  children,
+  ...props
+}) => <g transform={useTransformCamera2D(props)}>{children}</g>;
+
+/**
+ * O `transform` SVG da Camera2D neste quadro (o mesmo do <g> dela). Serve para
+ * por na mesma camera algo que precisa ficar fora dela (ex.: o recorte de um
+ * filtro de tela que vai por cima, sem a deriva).
+ */
+export const useTransformCamera2D = ({
+  camera,
+  semente,
+  duracaoSegundos,
+  alvo,
+}: PropsCamera2D): string => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = frame / fps;
@@ -132,7 +150,12 @@ export const Camera2D: React.FC<{
     : (camera.fimSegundos ?? (planos[0]?.em ?? fimCena));
   const curva = (plano ? plano.curva : camera.curva) ?? "suave";
   const opcoes = {
-    easing: curva === "linear" ? Easing.linear : Easing.inOut(Easing.sin),
+    easing:
+      curva === "linear"
+        ? Easing.linear
+        : curva === "desacelera"
+          ? Easing.out(Easing.quad)
+          : Easing.inOut(Easing.sin),
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   } as const;
@@ -195,11 +218,5 @@ export const Camera2D: React.FC<{
   const zoom = zoomEm(t);
   const rot = passo(de.rotacaoGraus ?? 0, para.rotacaoGraus ?? 0) + dr;
 
-  return (
-    <g
-      transform={`translate(${LARGURA_PALCO / 2} ${ALTURA_PALCO / 2}) rotate(${rot}) scale(${zoom}) translate(${-x} ${-y})`}
-    >
-      {children}
-    </g>
-  );
+  return `translate(${LARGURA_PALCO / 2} ${ALTURA_PALCO / 2}) rotate(${rot}) scale(${zoom}) translate(${-x} ${-y})`;
 };

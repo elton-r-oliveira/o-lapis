@@ -59,6 +59,43 @@ export type PerseguidorStoryboard = {
   queda?: QuedaPerseguidor;
   /** true = na faixa da frente da calcada: a cena desenha por cima do Teo. */
   naFrente?: boolean;
+  /**
+   * 0..1 (padrao 0): ao virar a cabeca (`viradas`), o corpo tambem vira de
+   * perfil: o sobretudo e as pernas estreitam, a cabeca e o chapeu vao mais
+   * para o lado e o corpo inclina um pouco para la (procurando alguem).
+   * 0 = so a cabeca vira (como sempre).
+   */
+  perfil?: number;
+  /**
+   * Cair sentado e levantar (ep. 4, a trombada): cada chave leva a `valor`
+   * (0 em pe, 1 sentado no chao) em `segundos`. Sentado, o quadril desce ate o
+   * chao e as pernas esticam para `lado` (+1 direita da tela). `pouso`:
+   * achatamento elastico quando chega sentado (chave com valor 1).
+   */
+  sentar?: {
+    lado: 1 | -1;
+    chaves: { em: number; valor: number; segundos: number }[];
+    pouso?: { limite: number; frequencia: number; amortecimento: number };
+  };
+  /**
+   * Tonto: estrelinhas girando em volta da cabeca entre `de` e `ate` (a 12 por
+   * segundo). `escala` (padrao 1) aumenta as estrelas e a roda delas.
+   */
+  tonto?: { de: number; ate: number; escala?: number }[];
+  /**
+   * Freada (ep. 4, antes da trombada): entre `em` e `em + segundos` o corpo
+   * crava os pes: o tronco inclina `troncoGraus` para tras, o pe da frente vai
+   * `pePx` adiante (`lado` +1 = freando indo para a direita) e saem riscos de
+   * derrapada atras dos pes. O deslize vem da caminhada que desacelera junto.
+   */
+  freadas?: { em: number; segundos: number; lado: 1 | -1; troncoGraus: number; pePx: number }[];
+  /**
+   * Aceno (ep. 5, o tchauzinho de volta): o braco livre sobe pelo lado (cotovelo
+   * para fora, antebraco para cima) e a mao abana +-`graus` com periodo
+   * `cicloSegundos` entre `inicio` e `fim`; entra e sai em meio ciclo (as
+   * mesmas chaves dos acenos do Boneco).
+   */
+  acenos?: { inicio: number; fim: number; cicloSegundos: number; graus: number }[];
 };
 
 /** Objeto que sai voando em arco ate o chao: `dx` e `alturaPx` em px do palco. */
@@ -248,6 +285,19 @@ export const Perseguidor: React.FC<{
     v += (g.para - v) * suave((t - g.em) / Math.max(1e-3, g.segundos));
   }
   const av = Math.abs(v);
+  // sentado (0..1) e o instante em que chegou sentado (para o achatamento)
+  let sent = 0;
+  let chegouSentado: number | null = null;
+  // levantando: os pes voltam para baixo do corpo antes do quadril subir (agachado)
+  let levantando = false;
+  for (const c of p.sentar?.chaves ?? []) {
+    if (t < c.em) break;
+    levantando = c.valor < 0.5;
+    const u = suave((t - c.em) / Math.max(1e-3, c.segundos));
+    sent += (c.valor - sent) * u;
+    chegouSentado = c.valor >= 1 ? c.em + c.segundos : null;
+  }
+  const sentado = sent > 0.001;
   const q = p.queda;
   const caindo = !!q && q.chaves.length > 0 && t >= q.chaves[0].em;
   const voa = p.chapeuVoa;
@@ -262,7 +312,7 @@ export const Perseguidor: React.FC<{
   let sobe = 0;
   let inclina = 0;
   let balanco = 0;
-  if (c && anda.peso > 0 && !caindo) {
+  if (c && anda.peso > 0 && !caindo && !sentado) {
     const k = c.emenda
       ? 1
       : suave((t - c.inicio) / Math.max(1e-3, c.rampaSegundos));
@@ -274,6 +324,26 @@ export const Perseguidor: React.FC<{
       anda.peso * (0.5 - 0.5 * Math.cos(4 * Math.PI * anda.fase)) * c.quiquePx;
     inclina = anda.sentido * c.troncoGraus * anda.peso;
     balanco = Math.sin(2 * Math.PI * anda.fase) * c.bracosGraus * anda.peso;
+  }
+  // freada: crava os pes (o pe da frente adiante), tronco para tras
+  const fr = (p.freadas ?? []).find((f) => t >= f.em && t < f.em + f.segundos);
+  let pesoFreada = 0;
+  if (fr && !caindo && !sentado) {
+    const dt = t - fr.em;
+    pesoFreada = Math.min(suave(dt / 0.08), suave((fr.segundos - dt) / 0.1));
+    const w = pesoFreada;
+    const crava = [
+      { x: fr.lado * fr.pePx, y: 0 },
+      { x: -fr.lado * 24, y: 0 },
+    ];
+    const de = pes ?? [
+      { x: 0, y: 0 },
+      { x: 0, y: 0 },
+    ];
+    pes = de.map((pe, i) => ({ x: lerp(pe.x, crava[i].x, w), y: lerp(pe.y, crava[i].y, w) }));
+    sobe *= 1 - w;
+    balanco *= 1 - w;
+    inclina = lerp(inclina, -fr.lado * fr.troncoGraus, w);
   }
 
   const pernas = pes ? (
@@ -309,6 +379,25 @@ export const Perseguidor: React.FC<{
       />
     </>
   );
+
+  // riscos de derrapada atras dos pes, enquanto freia
+  const riscosFreada =
+    fr && pesoFreada > 0.4
+      ? [0, 1, 2].map((k) => {
+          const x0 = -fr.lado * (60 + 40 * k);
+          const L = 70 - 14 * k;
+          return (
+            <path
+              key={`derrapa-${k}`}
+              d={`M ${x0} ${-6 - 14 * k} L ${x0 - fr.lado * L} ${-6 - 14 * k}`}
+              stroke={PALETA.grafite}
+              strokeWidth={7}
+              strokeLinecap="round"
+              opacity={pesoFreada}
+            />
+          );
+        })
+      : null;
 
   // escorregao: pernas chutando para a frente (giram no quadril)
   const esc = q?.escorrega;
@@ -416,9 +505,114 @@ export const Perseguidor: React.FC<{
         })()
       : null;
 
+  // aceno: o braco livre sobe pelo lado e a mao abana
+  const ac = (p.acenos ?? []).find((a) => t >= a.inicio && t < a.fim);
+  const bracoAceno = ac
+    ? (() => {
+        const w = Math.min(
+          suave((t - ac.inicio) / Math.max(1e-3, ac.cicloSegundos / 2)),
+          suave((ac.fim - t) / Math.max(1e-3, ac.cicloSegundos / 2)),
+        );
+        const ox = 56;
+        const oy = -312;
+        const cot = { x: ox + 74 * w, y: oy + lerp(110, 24, w) };
+        const osc = Math.sin(((t - ac.inicio) / Math.max(1e-3, ac.cicloSegundos)) * 2 * Math.PI) * ac.graus * w;
+        const ang = ((lerp(180, 8, w) + osc) * Math.PI) / 180;
+        const mao = { x: cot.x + 116 * Math.sin(ang), y: cot.y - 116 * Math.cos(ang) };
+        return (
+          <g>
+            <path
+              d={`M ${ox} ${oy} L ${cot.x} ${cot.y} L ${mao.x} ${mao.y}`}
+              fill="none"
+              stroke={PALETA.grafiteEscuro}
+              strokeWidth={26}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <ellipse
+              cx={mao.x + 12 * Math.sin(ang)}
+              cy={mao.y - 12 * Math.cos(ang)}
+              rx={17}
+              ry={24}
+              transform={`rotate(${(ang * 180) / Math.PI} ${mao.x + 12 * Math.sin(ang)} ${mao.y - 12 * Math.cos(ang)})`}
+              fill={PALETA.grafite}
+            />
+          </g>
+        );
+      })()
+    : null;
+
+  // de perfil (opcional): cabeca e chapeu vao mais para o lado; o corpo estreita
+  const perfil = p.perfil ?? 0;
+  const vh = v * (1 + 0.8 * perfil);
+  const estreita = 1 - 0.4 * perfil * av;
+  // sentado: o quadril desce ate o chao e as pernas esticam para o lado
+  const DESCE_SENTADO = -QUADRIL_Y - 30;
+  const ladoSentar = p.sentar?.lado ?? 1;
+  // sentado: uma perna esticada a frente e a outra de joelho dobrado (aberta),
+  // o tronco inclina para tras
+  const INCLINA_SENTADO = 20;
+  const pernasSentado = sentado ? (
+    <>
+      {[0, 1].map((i) => {
+        const hx = i === 0 ? -PERNA_X : PERNA_X;
+        const hy = QUADRIL_Y + DESCE_SENTADO * sent;
+        const pf = levantando ? sent * sent * sent : sent;
+        const pe = { x: lerp(hx, ladoSentar * (i === 0 ? 215 : 170), pf), y: lerp(0, -6, pf) };
+        const joelho =
+          i === 0 && !levantando
+            ? { x: (hx + pe.x) / 2, y: (hy + pe.y) / 2 }
+            : {
+                x: lerp(hx, ladoSentar * (i === 0 ? 120 : 95), sent),
+                y: lerp(QUADRIL_Y / 2, hy - (i === 0 ? 60 : 75), sent),
+              };
+        return (
+          <path
+            key={i}
+            d={`M ${hx} ${hy} L ${joelho.x} ${joelho.y} L ${pe.x} ${pe.y}`}
+            fill="none"
+            stroke={PALETA.grafiteEscuro}
+            strokeWidth={24}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        );
+      })}
+    </>
+  ) : null;
+  // tonto: tres estrelinhas girando em cima da cabeca ("nos dois", 12 por segundo)
+  const janelaTonto = (p.tonto ?? []).find((j) => t >= j.de && t < j.ate);
+  const tonto = !!janelaTonto;
+  const eT = janelaTonto?.escala ?? 1;
+  const poseTonto = Math.floor(t * 12);
+  const estrelas = tonto
+    ? [0, 1, 2].map((k) => {
+        const a = poseTonto * 0.55 + (k * 2 * Math.PI) / 3;
+        const ex = Math.cos(a) * 86 * (0.6 + 0.4 * eT);
+        const ey = -505 - 10 * (eT - 1) + Math.sin(a) * 22 * eT;
+        const r = 17 * eT * (0.8 + 0.25 * Math.sin(a));
+        const pts = Array.from({ length: 10 }, (_, n) => {
+          const rr = n % 2 === 0 ? r : r * 0.45;
+          const aa = (n * Math.PI) / 5 - Math.PI / 2;
+          return `${(ex + rr * Math.cos(aa)).toFixed(1)},${(ey + rr * Math.sin(aa)).toFixed(1)}`;
+        }).join(" ");
+        return (
+          <polygon
+            key={`estrela-${k}`}
+            points={pts}
+            fill={PALETA.branco}
+            stroke={PALETA.grafiteEscuro}
+            strokeWidth={5 * Math.sqrt(eT)}
+            strokeLinejoin="round"
+          />
+        );
+      })
+    : null;
+
   const corpo = (
     <>
       {bracoLivre}
+      {bracoAceno}
       {/* sobretudo */}
       <path d={CASACO} fill={PALETA.grafiteEscuro} />
       {/* abertura do casaco: linha mais clara, desloca um pouco ao virar */}
@@ -432,7 +626,7 @@ export const Perseguidor: React.FC<{
       />
       {/* pescoco/cabeca lisa, sem rosto (fica mais estreita de perfil) */}
       <ellipse
-        cx={6 * v}
+        cx={6 * vh}
         cy={-382}
         rx={44 - 12 * av}
         ry={48}
@@ -451,19 +645,19 @@ export const Perseguidor: React.FC<{
         <>
           {/* chapeu: aba e copa deslizam para o lado da virada */}
           <ellipse
-            cx={16 * v}
+            cx={16 * vh}
             cy={-418}
             rx={76 - 10 * av}
             ry={13}
             fill={PALETA.grafiteEscuro}
           />
           <path
-            d={`M ${-42 + 32 * v} -418 L ${-36 + 32 * v} -480 Q ${0 + 32 * v} -492 ${36 + 32 * v} -480 L ${42 + 32 * v} -418 Z`}
+            d={`M ${-42 + 32 * vh} -418 L ${-36 + 32 * vh} -480 Q ${0 + 32 * vh} -492 ${36 + 32 * vh} -480 L ${42 + 32 * vh} -418 Z`}
             fill={PALETA.grafiteEscuro}
           />
           {/* fita do chapeu */}
           <rect
-            x={-41 + 32 * v}
+            x={-41 + 32 * vh}
             y={-434}
             width={82}
             height={10}
@@ -482,6 +676,12 @@ export const Perseguidor: React.FC<{
   // achatamento ao bater no chao (ultima chave)
   let sx = 1;
   let sy = 1;
+  if (sentado && chegouSentado !== null && p.sentar?.pouso && t >= chegouSentado) {
+    const po = p.sentar.pouso;
+    [sx, sy] = escalaDeformacao(
+      pulsoElastico(t - chegouSentado, -po.limite, po.frequencia, po.amortecimento),
+    );
+  }
   if (q && caindo) {
     const ult = q.chaves[q.chaves.length - 1];
     [sx, sy] = escalaDeformacao(
@@ -575,16 +775,29 @@ export const Perseguidor: React.FC<{
       <g
         transform={`translate(${xPes} ${p.y - ergue}) scale(${p.escala}) rotate(${ang}) scale(${sx} ${sy})`}
       >
-        {caindo ? pernasCaindo : pernas}
-        {sobe !== 0 || inclina !== 0 ? (
-          <g
-            transform={`translate(0 ${-sobe}) rotate(${inclina} 0 ${QUADRIL_Y})`}
-          >
-            {corpo}
-          </g>
-        ) : (
-          corpo
-        )}
+        <g
+          transform={
+            estreita !== 1
+              ? `rotate(${6 * perfil * v} 0 0) scale(${estreita} 1)`
+              : undefined
+          }
+        >
+          {riscosFreada}
+          {caindo ? pernasCaindo : sentado ? pernasSentado : pernas}
+          {sobe !== 0 || inclina !== 0 || sentado ? (
+            <g
+              transform={`translate(0 ${-sobe + DESCE_SENTADO * sent}) rotate(${inclina - ladoSentar * INCLINA_SENTADO * sent} 0 ${QUADRIL_Y})`}
+            >
+              {corpo}
+              {estrelas}
+            </g>
+          ) : (
+            <>
+              {corpo}
+              {estrelas}
+            </>
+          )}
+        </g>
       </g>
       {parte === "corpo" ? null : maletaVoando}
       {parte === "corpo" ? null : chapeuVoando}

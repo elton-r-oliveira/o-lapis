@@ -9,6 +9,7 @@ import {
   staticFile,
   useCurrentFrame,
 } from "remotion";
+import { AvancoRapido } from "./animacao/AvancoRapido";
 import { Cena } from "./cenas/Cena";
 import { InicioCenaSegundos } from "./tempoCena";
 import { carregarStoryboard, CenaStoryboard, duracaoCenaFrames, Storyboard } from "./storyboard";
@@ -76,7 +77,9 @@ export const Episodio: React.FC<Props> = ({ pasta, storyboard }) => {
           <Sequence key={cena.id} name={cena.id} from={de} durationInFrames={duracao + extra}>
             <InicioCenaSegundos.Provider value={de / fps}>
               <Entrada quadros={framesTransicao(cena, fps)}>
-                <Cena cena={cena} />
+                <AvancoRapido avanco={cena.avancoRapido} semente={cena.id}>
+                  <Cena cena={cena} />
+                </AvancoRapido>
               </Entrada>
             </InicioCenaSegundos.Provider>
           </Sequence>

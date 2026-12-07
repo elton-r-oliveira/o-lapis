@@ -1,6 +1,6 @@
 {
   "provisorio": true,
-  "nota": "PROVISORIO: tempos estimados a partir das janelas de cena do roteiro-ep3.md (sem audio ainda). Ritmo ~0,12 s + 0,055 s por letra, pausa de 0,6 s entre frases e 0,2 s na virgula. Inicios: narr-1 1,0 s (cena 1, 0-8); narr-2 8,6 s (cena 2, 8-14); narr-3 16,0 s (cena 3, durante o desenho); narr-4 25,4 s (logo apos ele entrar, fim da cena 3); narr-5 29,4 s e narr-6 36,0 s (cena 4); narr-7 43,0 s (cena 5). Substituir pelo arquivo real do audio-sync-agent quando houver narracao e rodar o storyboard de novo. AJUSTE: +2,6 s de pausa antes de \"So\" (palavra 35 em diante) para a porta abrir devagar e ele entrar em velocidade normal.",
+  "nota": "PROVISORIO: tempos estimados a partir das janelas de cena do roteiro-ep3.md (sem audio ainda). Ritmo ~0,12 s + 0,055 s por letra, pausa de 0,6 s entre frases e 0,2 s na virgula. Inicios: narr-1 1,0 s (cena 1, 0-8); narr-2 8,6 s (cena 2, 8-14); narr-3 16,0 s (cena 3, durante o desenho); narr-4 25,4 s (logo apos ele entrar, fim da cena 3); narr-5 29,4 s e narr-6 36,0 s (cena 4) (narr-7 saiu, ver o ultimo AJUSTE). Substituir pelo arquivo real do audio-sync-agent quando houver narracao e rodar o storyboard de novo. AJUSTE: +2,6 s de pausa antes de \"So\" (palavra 35 em diante) para a porta abrir devagar e ele entrar em velocidade normal. TEXTO: narr-5 termina em \"So corredores.\" e narr-6 virou \"Um lugar vazio, que parecia nao ter fim.\" (o outro lado agora sao as salas amarelas; tempos mantidos). AJUSTE: +18 s antes de \"E\" (palavra 63 em diante) para a cena \"vagando\" (ele vagando pelas salas, sem fala). AJUSTE: +16 s antes de \"E\" (palavra 63 em diante) para a cena \"entidade\" (sem fala). AJUSTE: o trecho 7 (\"E alguma coisa ja vinha apagando tudo, linha por linha.\") saiu; o episodio termina na cena \"entidade\".",
   "palavras": [
     {
       "palavra": "O",
@@ -273,7 +273,7 @@
       "fim": 36.97
     },
     {
-      "palavra": "rascunho",
+      "palavra": "corredores",
       "inicio": 37.01,
       "fim": 37.57
     },
@@ -283,89 +283,39 @@
       "fim": 38.83
     },
     {
-      "palavra": "mundo",
+      "palavra": "lugar",
       "inicio": 38.87,
       "fim": 39.27
     },
     {
-      "palavra": "que",
+      "palavra": "vazio",
       "inicio": 39.31,
       "fim": 39.6
     },
     {
-      "palavra": "ainda",
+      "palavra": "que",
       "inicio": 39.64,
       "fim": 40.04
     },
     {
-      "palavra": "não",
+      "palavra": "parecia",
       "inicio": 40.08,
       "fim": 40.37
     },
     {
-      "palavra": "tinha",
+      "palavra": "não",
       "inicio": 40.41,
       "fim": 40.81
     },
     {
-      "palavra": "sido",
+      "palavra": "ter",
       "inicio": 40.85,
       "fim": 41.19
     },
     {
-      "palavra": "terminado",
+      "palavra": "fim",
       "inicio": 41.23,
       "fim": 41.84
-    },
-    {
-      "palavra": "E",
-      "inicio": 45.6,
-      "fim": 45.77
-    },
-    {
-      "palavra": "alguma",
-      "inicio": 45.81,
-      "fim": 46.26
-    },
-    {
-      "palavra": "coisa",
-      "inicio": 46.3,
-      "fim": 46.7
-    },
-    {
-      "palavra": "já",
-      "inicio": 46.74,
-      "fim": 46.97
-    },
-    {
-      "palavra": "vinha",
-      "inicio": 47.01,
-      "fim": 47.41
-    },
-    {
-      "palavra": "apagando",
-      "inicio": 47.45,
-      "fim": 48.01
-    },
-    {
-      "palavra": "tudo",
-      "inicio": 48.05,
-      "fim": 48.39
-    },
-    {
-      "palavra": "linha",
-      "inicio": 48.63,
-      "fim": 49.03
-    },
-    {
-      "palavra": "por",
-      "inicio": 49.07,
-      "fim": 49.36
-    },
-    {
-      "palavra": "linha",
-      "inicio": 49.4,
-      "fim": 49.8
     }
   ]
 }

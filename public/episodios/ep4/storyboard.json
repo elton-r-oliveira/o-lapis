@@ -1,0 +1,8369 @@
+{
+  "fps": 30,
+  "largura": 1080,
+  "altura": 1920,
+  "cenas": [
+    {
+      "id": "buraco",
+      "cenario": "salas",
+      "duracaoSegundos": 15.6,
+      "camera": {
+        "de": {
+          "x": 540,
+          "y": 960,
+          "zoom": 1
+        },
+        "deriva": {
+          "amplitudePx": 3,
+          "grausMax": 0.12,
+          "cicloSegundos": 7
+        },
+        "semente": "camera-buraco-ep4"
+      },
+      "salas": {
+        "semente": "salas-buraco-ep4",
+        "camera": {
+          "x": 0,
+          "z": 0,
+          "olhoM": 1.6,
+          "focoPx": 1050,
+          "centro": {
+            "x": 540,
+            "y": 860
+          }
+        },
+        "tetoM": 2.7,
+        "limites": {
+          "xMin": -20,
+          "xMax": 220,
+          "zMin": -16,
+          "zMax": 34
+        },
+        "janelaM": 22,
+        "blocos": [
+          {
+            "x0": -20,
+            "x1": 220,
+            "z0": 30,
+            "z1": 31
+          },
+          {
+            "x0": 168,
+            "x1": 173.2,
+            "z0": 4.5,
+            "z1": 9
+          }
+        ],
+        "padrao": {
+          "aCadaM": 9,
+          "xDe": -3,
+          "xAte": 210,
+          "blocos": [
+            {
+              "x0": 0,
+              "x1": 5.2,
+              "z0": 4.5,
+              "z1": 9
+            },
+            {
+              "x0": 6.8,
+              "x1": 7.6,
+              "z0": 11,
+              "z1": 12
+            },
+            {
+              "x0": 1,
+              "x1": 4,
+              "z0": 13,
+              "z1": 15
+            },
+            {
+              "x0": 5.5,
+              "x1": 10.5,
+              "z0": 18,
+              "z1": 20
+            },
+            {
+              "x0": 0,
+              "x1": 1.5,
+              "z0": 23,
+              "z1": 25
+            },
+            {
+              "x0": 2,
+              "x1": 7,
+              "z0": -6,
+              "z1": -1.5
+            },
+            {
+              "x0": 8.2,
+              "x1": 8.8,
+              "z0": -4,
+              "z1": -3.4
+            },
+            {
+              "x0": 0,
+              "x1": 3.5,
+              "z0": -12,
+              "z1": -9
+            },
+            {
+              "x0": 5,
+              "x1": 9,
+              "z0": -10.5,
+              "z1": -7.5
+            }
+          ]
+        },
+        "nevoa": {
+          "distanciaM": 13,
+          "max": 0.9
+        },
+        "escuro": 0,
+        "teto": {
+          "placaM": {
+            "x": 1.2,
+            "z": 0.6
+          },
+          "rejunteOpacidade": 0.5
+        },
+        "luzes": {
+          "grade": {
+            "xDe": -12,
+            "xAte": 210,
+            "passoX": 2.4,
+            "zDe": -12.6,
+            "zAte": 27,
+            "passoZ": 3
+          },
+          "painelM": {
+            "x": 1.3,
+            "z": 0.35
+          },
+          "fracaoApagadas": 0.1,
+          "fracaoInstaveis": 0.75,
+          "zumbido": {
+            "porSegundo": 8,
+            "chance": 0.04
+          },
+          "brilho": {
+            "raioM": 1.6,
+            "opacidade": 0.22
+          },
+          "piscadas": [
+            {
+              "em": 0.3,
+              "segundos": 1.1,
+              "porSegundo": 14,
+              "chance": 0.55,
+              "escurecer": 0.4
+            },
+            {
+              "em": 2.4,
+              "segundos": 1,
+              "porSegundo": 10,
+              "chance": 0.4,
+              "escurecer": 0.3
+            },
+            {
+              "em": 4.6,
+              "segundos": 0.5,
+              "porSegundo": 8,
+              "chance": 0.3,
+              "escurecer": 0.2
+            }
+          ]
+        },
+        "sombras": {
+          "peM": 0.35,
+          "peOpacidade": 0.38
+        },
+        "papel": {
+          "faixaM": 0.09,
+          "opacidade": 0.07
+        },
+        "buracos": [
+          {
+            "bloco": 1,
+            "face": "frente",
+            "u": 1,
+            "larguraM": 1.1,
+            "alturaM": 1.6,
+            "semente": "buraco-esconderijo-ep3",
+            "olhos": {
+              "de": -5.1,
+              "semente": "olhos-teo-buraco-ep3",
+              "apareceSegundos": 0.01,
+              "piscadas": {
+                "porSegundo": 5,
+                "chance": 0.12
+              },
+              "trocaOlharSegundos": 1.1,
+              "tamanhoM": {
+                "rx": 0.05,
+                "ry": 0.065,
+                "afastamento": 0.075
+              },
+              "fechadosEntre": [
+                {
+                  "de": 6.6,
+                  "ate": 7.3
+                }
+              ],
+              "alturaM": 1.05,
+              "ate": 9.45
+            }
+          }
+        ],
+        "sorrisos": [
+          {
+            "semente": "sorriso-entidade-ep3",
+            "x": 159.66,
+            "y": 1.45,
+            "z": 27,
+            "larguraM": 1.25,
+            "de": -1,
+            "ate": 0.9,
+            "entraSegundos": 0.01,
+            "opacidade": 0.42,
+            "halo": {
+              "desfoque": 0.06,
+              "opacidade": 0.7
+            },
+            "tremula": {
+              "porSegundo": 9,
+              "chance": 0.2,
+              "baixa": 0.55
+            },
+            "dentes": {
+              "cima": 11,
+              "baixo": 9
+            }
+          }
+        ]
+      },
+      "vhs": {
+        "semente": "vhs-buraco-ep4",
+        "granulado": 0.07,
+        "linhas": 0.05,
+        "vinheta": 0.45,
+        "faixa": 0.05,
+        "faixaVelocidade": 0.07
+      },
+      "teoAlturaM": 1.75,
+      "planos": [
+        {
+          "em": 0,
+          "teo": {
+            "x": 169.55,
+            "z": 5.2
+          },
+          "acompanhar": 0,
+          "camera": {
+            "x": 169.05,
+            "z": 0,
+            "olhoM": 1.5,
+            "focoPx": 1050,
+            "centro": {
+              "x": 540,
+              "y": 860
+            }
+          },
+          "teoZ": [
+            {
+              "em": 0,
+              "z": 5.2
+            }
+          ],
+          "teoBuraco": {
+            "indice": 0,
+            "aPartirDeZ": 3.9,
+            "escuroMax": 1
+          }
+        },
+        {
+          "em": 9.3,
+          "teo": {
+            "x": 169.55,
+            "z": 5.2
+          },
+          "acompanhar": 0,
+          "camera": {
+            "x": 169.05,
+            "z": 0,
+            "olhoM": 1.5,
+            "focoPx": 1050,
+            "centro": {
+              "x": 540,
+              "y": 860
+            }
+          },
+          "teoDeFrente": true,
+          "teoZ": [
+            {
+              "em": 9.4,
+              "z": 5.2
+            },
+            {
+              "em": 9.8,
+              "z": 4.95
+            },
+            {
+              "em": 10.2,
+              "z": 4.68
+            },
+            {
+              "em": 10.6,
+              "z": 4.4
+            },
+            {
+              "em": 11,
+              "z": 4.12
+            },
+            {
+              "em": 11.4,
+              "z": 3.85
+            },
+            {
+              "em": 11.8,
+              "z": 3.6
+            }
+          ],
+          "teoBuraco": {
+            "indice": 0,
+            "aPartirDeZ": 3.9,
+            "escuroMax": 1
+          }
+        },
+        {
+          "em": 11.85,
+          "teo": {
+            "x": 169.55,
+            "z": 3.6
+          },
+          "acompanhar": 0,
+          "camera": {
+            "x": 169.05,
+            "z": 0,
+            "olhoM": 1.5,
+            "focoPx": 1050,
+            "centro": {
+              "x": 540,
+              "y": 860
+            }
+          }
+        }
+      ],
+      "teo": {
+        "semente": "teo",
+        "acompanhamentoSegundos": 0.07,
+        "cabelo": {
+          "atrasoQuadros": 3,
+          "mola": "solta",
+          "ganhoRotacao": 1.4,
+          "susto": {
+            "graus": 9,
+            "esticar": 0.22,
+            "frequencia": 3,
+            "amortecimento": 4
+          },
+          "quique": {
+            "graus": 7,
+            "esticar": 0.3
+          }
+        },
+        "idle": {
+          "respiracao": {
+            "amplitudePx": 2,
+            "cicloSegundos": 3.6
+          },
+          "balanco": {
+            "graus": 0.6,
+            "cicloSegundos": 4
+          }
+        },
+        "deformacao": {
+          "limite": 0.08,
+          "frequencia": 2.4,
+          "amortecimento": 5
+        },
+        "marcha": {
+          "andar": {
+            "velocidade": 160,
+            "passoPx": 70,
+            "levantarPx": 16,
+            "bracosGraus": 20,
+            "troncoGraus": 4,
+            "quiquePx": 5,
+            "quadrilPx": 5,
+            "dobraCotoveloGraus": 20,
+            "cabecaBalancoGraus": 1,
+            "achatar": 0,
+            "cabeloGraus": 4
+          },
+          "correr": {
+            "velocidade": 420,
+            "passoPx": 125,
+            "levantarPx": 42,
+            "bracosGraus": 42,
+            "troncoGraus": 11,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "dobraCotoveloGraus": 80,
+            "cabecaBalancoGraus": 2.5,
+            "achatar": 0.015,
+            "cabeloGraus": 12
+          },
+          "virar": 0.9,
+          "olharX": 0.9,
+          "molaRosto": "elastica",
+          "fluido": {
+            "fps": 30,
+            "quadrosPorPasso": {
+              "andar": 15,
+              "correr": 10
+            },
+            "apoio": {
+              "andar": 0.6,
+              "correr": 0.36
+            },
+            "chutePx": {
+              "andar": 4,
+              "correr": 45
+            },
+            "alcancePx": {
+              "andar": 8,
+              "correr": 40
+            },
+            "afundarPx": {
+              "andar": 2,
+              "correr": 6
+            },
+            "vooPx": 8,
+            "levantarPx": {
+              "andar": 18,
+              "correr": 60
+            },
+            "picoBalanco": {
+              "andar": 0.5,
+              "correr": 0.35
+            },
+            "cabeca": {
+              "graus": 1.5,
+              "atrasoPasso": 0.15
+            }
+          }
+        },
+        "poses": [
+          {
+            "em": 0,
+            "pose": "agachado"
+          },
+          {
+            "em": 11.5,
+            "pose": "neutro"
+          }
+        ],
+        "caminhadas": [
+          {
+            "passoPx": 130,
+            "levantarPx": 42,
+            "bracosGraus": 40,
+            "troncoGraus": 10,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "inicio": 13.4,
+            "fim": 17.3,
+            "deX": 0,
+            "paraX": 1148,
+            "rampaSegundos": 0.5
+          }
+        ],
+        "sustos": [],
+        "lapisNaMao": {
+          "em": 0,
+          "comprimento": 25,
+          "escala": 0.5,
+          "anguloGraus": 0,
+          "deslocamento": {
+            "x": 0,
+            "y": 7.5
+          },
+          "trocas": [
+            {
+              "em": 0,
+              "comprimento": 25,
+              "deslocamento": {
+                "x": 0,
+                "y": 7.5
+              },
+              "semPonta": true
+            }
+          ]
+        },
+        "suor": {
+          "semente": "suor-teo-buraco-ep4",
+          "intensidade": [
+            {
+              "em": 0,
+              "valor": 0
+            },
+            {
+              "em": 11.8,
+              "valor": 0
+            },
+            {
+              "em": 12.2,
+              "valor": 0.25
+            },
+            {
+              "em": 13.1,
+              "valor": 0
+            }
+          ],
+          "porSegundo": 10,
+          "vidaSegundos": {
+            "min": 0.35,
+            "max": 0.55
+          },
+          "raioPx": {
+            "min": 10,
+            "max": 16
+          },
+          "paraTrasPx": {
+            "min": 180,
+            "max": 380
+          },
+          "paraCimaPx": {
+            "min": 140,
+            "max": 300
+          },
+          "gravidadePx": 1600,
+          "giroGraus": {
+            "min": 60,
+            "max": 220
+          },
+          "espessuraPx": 4
+        },
+        "rosto": {
+          "trocaSegundos": 0.12,
+          "piscar": {},
+          "expressoes": [
+            {
+              "em": 0,
+              "olhos": "aberto",
+              "sobrancelhas": "preocupadas",
+              "boca": "tensa"
+            },
+            {
+              "em": 12.2,
+              "olhos": "arregalado",
+              "sobrancelhas": "preocupadas",
+              "boca": "tensa"
+            },
+            {
+              "em": 13,
+              "olhos": "aberto",
+              "sobrancelhas": "preocupadas",
+              "boca": "fechada"
+            }
+          ],
+          "olhar": {
+            "inicial": {
+              "x": 0,
+              "y": 0
+            },
+            "cabecaSegue": 0.6,
+            "atrasoCabecaSegundos": 0.12,
+            "chaves": [
+              {
+                "em": 9.4,
+                "x": 0,
+                "y": 0.9
+              },
+              {
+                "em": 11.7,
+                "x": 0,
+                "y": 0
+              },
+              {
+                "em": 12.1,
+                "x": -0.95,
+                "y": 0
+              },
+              {
+                "em": 12.8,
+                "x": 0.95,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "engatinhar": [
+          {
+            "inicio": 9.4,
+            "fim": 11.8,
+            "cicloSegundos": 0.8,
+            "rampaSegundos": 0.35
+          }
+        ]
+      },
+      "sons": [
+        {
+          "em": 0,
+          "nome": "luz-falhando",
+          "nota": "continua o fim do Ep3: as luzes falhando, o sorriso some numa falha"
+        },
+        {
+          "em": 5,
+          "nome": "zumbido-fluorescente",
+          "nota": "as luzes se acalmam; so o zumbido. O tempo passa"
+        },
+        {
+          "em": 9.4,
+          "nome": "arrastar",
+          "nota": "ele sai do buraco engatinhando (maos e joelhos no carpete)"
+        },
+        {
+          "em": 13.4,
+          "nome": "passos-carpete",
+          "nota": "passos lentos"
+        }
+      ]
+    },
+    {
+      "id": "setas",
+      "cenario": "salas",
+      "duracaoSegundos": 26.8,
+      "avancoRapido": {
+        "de": 6.8,
+        "ate": 26.8,
+        "velocidade": 2
+      },
+      "camera": {
+        "de": {
+          "x": 540,
+          "y": 960,
+          "zoom": 1
+        },
+        "deriva": {
+          "amplitudePx": 3,
+          "grausMax": 0.12,
+          "cicloSegundos": 7
+        },
+        "semente": "camera-setas-ep4"
+      },
+      "salas": {
+        "semente": "salas-setas-ep4",
+        "camera": {
+          "x": 0,
+          "z": 0,
+          "olhoM": 1.6,
+          "focoPx": 1050,
+          "centro": {
+            "x": 540,
+            "y": 860
+          }
+        },
+        "tetoM": 2.7,
+        "limites": {
+          "xMin": -20,
+          "xMax": 220,
+          "zMin": -16,
+          "zMax": 34
+        },
+        "janelaM": 22,
+        "blocos": [
+          {
+            "x0": -20,
+            "x1": 220,
+            "z0": 30,
+            "z1": 31
+          },
+          {
+            "x0": 60,
+            "x1": 65.2,
+            "z0": 4.5,
+            "z1": 9
+          },
+          {
+            "x0": 69,
+            "x1": 74.2,
+            "z0": 4.5,
+            "z1": 9
+          },
+          {
+            "x0": 78,
+            "x1": 83.2,
+            "z0": 4.5,
+            "z1": 9
+          },
+          {
+            "x0": 96,
+            "x1": 101.2,
+            "z0": 4.5,
+            "z1": 9
+          },
+          {
+            "x0": 105,
+            "x1": 110.2,
+            "z0": 4.5,
+            "z1": 9
+          },
+          {
+            "x0": 75.8,
+            "x1": 76.6,
+            "z0": 11,
+            "z1": 12
+          }
+        ],
+        "padrao": {
+          "aCadaM": 9,
+          "xDe": -3,
+          "xAte": 210,
+          "blocos": [
+            {
+              "x0": 0,
+              "x1": 5.2,
+              "z0": 4.5,
+              "z1": 9
+            },
+            {
+              "x0": 6.8,
+              "x1": 7.6,
+              "z0": 11,
+              "z1": 12
+            },
+            {
+              "x0": 1,
+              "x1": 4,
+              "z0": 13,
+              "z1": 15
+            },
+            {
+              "x0": 5.5,
+              "x1": 10.5,
+              "z0": 18,
+              "z1": 20
+            },
+            {
+              "x0": 0,
+              "x1": 1.5,
+              "z0": 23,
+              "z1": 25
+            },
+            {
+              "x0": 2,
+              "x1": 7,
+              "z0": -6,
+              "z1": -1.5
+            },
+            {
+              "x0": 8.2,
+              "x1": 8.8,
+              "z0": -4,
+              "z1": -3.4
+            },
+            {
+              "x0": 0,
+              "x1": 3.5,
+              "z0": -12,
+              "z1": -9
+            },
+            {
+              "x0": 5,
+              "x1": 9,
+              "z0": -10.5,
+              "z1": -7.5
+            }
+          ]
+        },
+        "nevoa": {
+          "distanciaM": 13,
+          "max": 0.9
+        },
+        "escuro": 0,
+        "teto": {
+          "placaM": {
+            "x": 1.2,
+            "z": 0.6
+          },
+          "rejunteOpacidade": 0.5
+        },
+        "luzes": {
+          "grade": {
+            "xDe": -12,
+            "xAte": 210,
+            "passoX": 2.4,
+            "zDe": -12.6,
+            "zAte": 27,
+            "passoZ": 3
+          },
+          "painelM": {
+            "x": 1.3,
+            "z": 0.35
+          },
+          "fracaoApagadas": 0.07,
+          "fracaoInstaveis": 0.1,
+          "zumbido": {
+            "porSegundo": 8,
+            "chance": 0.04
+          },
+          "brilho": {
+            "raioM": 1.6,
+            "opacidade": 0.22
+          },
+          "piscadas": []
+        },
+        "sombras": {
+          "peM": 0.35,
+          "peOpacidade": 0.38
+        },
+        "papel": {
+          "faixaM": 0.09,
+          "opacidade": 0.07
+        },
+        "marcas": [
+          {
+            "bloco": 1,
+            "face": "frente",
+            "u": 1.6,
+            "v": 1.45,
+            "tamanhoM": 0.7,
+            "idade": 0,
+            "semente": "seta-ep4-1",
+            "forma": "seta",
+            "sentido": 1
+          },
+          {
+            "bloco": 2,
+            "face": "frente",
+            "u": 4.4,
+            "v": 1.4,
+            "tamanhoM": 0.9,
+            "idade": 0.3,
+            "semente": "seta-ep4-2",
+            "forma": "seta",
+            "sentido": 1
+          },
+          {
+            "bloco": 3,
+            "face": "esquerda",
+            "u": 1.4,
+            "v": 1.45,
+            "tamanhoM": 0.75,
+            "idade": 0.15,
+            "semente": "seta-ep4-curva-esq",
+            "forma": "seta",
+            "sentido": 1
+          },
+          {
+            "bloco": 4,
+            "face": "frente",
+            "u": 2.6,
+            "v": 2.05,
+            "tamanhoM": 0.85,
+            "idade": 0.5,
+            "semente": "seta-ep4-4",
+            "forma": "seta",
+            "sentido": 1
+          },
+          {
+            "bloco": 5,
+            "face": "frente",
+            "u": 1,
+            "v": 1.45,
+            "tamanhoM": 0.6,
+            "idade": 0.2,
+            "semente": "seta-ep4-5",
+            "forma": "seta",
+            "sentido": 1
+          },
+          {
+            "bloco": 6,
+            "face": "frente",
+            "u": 0.4,
+            "v": 2,
+            "tamanhoM": 0.6,
+            "idade": 0.1,
+            "semente": "seta-ep4-pilar",
+            "forma": "seta",
+            "sentido": 1
+          }
+        ]
+      },
+      "vhs": {
+        "semente": "vhs-setas-ep4",
+        "granulado": 0.07,
+        "linhas": 0.05,
+        "vinheta": 0.45,
+        "faixa": 0.05,
+        "faixaVelocidade": 0.07
+      },
+      "teoAlturaM": 1.75,
+      "planos": [
+        {
+          "em": 0,
+          "teo": {
+            "x": 58.6,
+            "z": 3.2
+          },
+          "acompanhar": 0.3,
+          "camera": {
+            "x": 60.9,
+            "z": 0,
+            "olhoM": 1.6,
+            "focoPx": 1050,
+            "centro": {
+              "x": 540,
+              "y": 860
+            }
+          }
+        },
+        {
+          "em": 6.8,
+          "teo": {
+            "x": 72,
+            "z": 3.4
+          },
+          "acompanhar": 1,
+          "teoDeCostas": true,
+          "camera": {
+            "x": 68.4,
+            "z": 3.4,
+            "olhoM": 1.9,
+            "yawGraus": 90,
+            "pitchGraus": -10,
+            "focoPx": 1000,
+            "centro": {
+              "x": 540,
+              "y": 880
+            }
+          },
+          "trajeto": {
+            "pontos": [
+              {
+                "x": 72,
+                "z": 3.4
+              },
+              {
+                "x": 76.1,
+                "z": 3.4
+              },
+              {
+                "x": 76.1,
+                "z": 10
+              },
+              {
+                "x": 95,
+                "z": 10
+              }
+            ],
+            "raioM": 1.3
+          },
+          "cameraJogo": {
+            "atrasM": 2.2,
+            "ladoM": -0.3,
+            "olharFrenteM": 0.6
+          }
+        },
+        {
+          "em": 20.8,
+          "teo": {
+            "x": 96.3,
+            "z": 3.2
+          },
+          "acompanhar": 0.6,
+          "camera": {
+            "x": 97.6,
+            "z": 0,
+            "olhoM": 1.6,
+            "focoPx": 1050,
+            "centro": {
+              "x": 540,
+              "y": 860
+            }
+          }
+        }
+      ],
+      "teo": {
+        "semente": "teo",
+        "acompanhamentoSegundos": 0.07,
+        "cabelo": {
+          "atrasoQuadros": 3,
+          "mola": "solta",
+          "ganhoRotacao": 1.4,
+          "susto": {
+            "graus": 9,
+            "esticar": 0.22,
+            "frequencia": 3,
+            "amortecimento": 4
+          },
+          "quique": {
+            "graus": 7,
+            "esticar": 0.3
+          }
+        },
+        "idle": {
+          "respiracao": {
+            "amplitudePx": 2,
+            "cicloSegundos": 3.6
+          },
+          "balanco": {
+            "graus": 0.6,
+            "cicloSegundos": 4
+          }
+        },
+        "deformacao": {
+          "limite": 0.08,
+          "frequencia": 2.4,
+          "amortecimento": 5
+        },
+        "marcha": {
+          "andar": {
+            "velocidade": 160,
+            "passoPx": 70,
+            "levantarPx": 16,
+            "bracosGraus": 20,
+            "troncoGraus": 4,
+            "quiquePx": 5,
+            "quadrilPx": 5,
+            "dobraCotoveloGraus": 20,
+            "cabecaBalancoGraus": 1,
+            "achatar": 0,
+            "cabeloGraus": 4
+          },
+          "correr": {
+            "velocidade": 420,
+            "passoPx": 125,
+            "levantarPx": 42,
+            "bracosGraus": 42,
+            "troncoGraus": 11,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "dobraCotoveloGraus": 80,
+            "cabecaBalancoGraus": 2.5,
+            "achatar": 0.015,
+            "cabeloGraus": 12
+          },
+          "virar": 0.9,
+          "olharX": 0.9,
+          "molaRosto": "elastica",
+          "fluido": {
+            "fps": 30,
+            "quadrosPorPasso": {
+              "andar": 15,
+              "correr": 10
+            },
+            "apoio": {
+              "andar": 0.6,
+              "correr": 0.36
+            },
+            "chutePx": {
+              "andar": 4,
+              "correr": 45
+            },
+            "alcancePx": {
+              "andar": 8,
+              "correr": 40
+            },
+            "afundarPx": {
+              "andar": 2,
+              "correr": 6
+            },
+            "vooPx": 8,
+            "levantarPx": {
+              "andar": 18,
+              "correr": 60
+            },
+            "picoBalanco": {
+              "andar": 0.5,
+              "correr": 0.35
+            },
+            "cabeca": {
+              "graus": 1.5,
+              "atrasoPasso": 0.15
+            }
+          }
+        },
+        "poses": [
+          {
+            "em": 0,
+            "pose": "neutro"
+          }
+        ],
+        "caminhadas": [
+          {
+            "passoPx": 130,
+            "levantarPx": 42,
+            "bracosGraus": 40,
+            "troncoGraus": 10,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "inicio": 0.3,
+            "fim": 3.5,
+            "deX": 0,
+            "paraX": 754,
+            "rampaSegundos": 0.5
+          },
+          {
+            "passoPx": 130,
+            "levantarPx": 42,
+            "bracosGraus": 40,
+            "troncoGraus": 10,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "inicio": 5.8,
+            "fim": 27.8,
+            "deX": 754,
+            "paraX": 8527,
+            "rampaSegundos": 0.6
+          }
+        ],
+        "sustos": [],
+        "lapisNaMao": {
+          "em": 0,
+          "comprimento": 25,
+          "escala": 0.5,
+          "anguloGraus": 0,
+          "deslocamento": {
+            "x": 0,
+            "y": 7.5
+          },
+          "trocas": [
+            {
+              "em": 0,
+              "comprimento": 25,
+              "deslocamento": {
+                "x": 0,
+                "y": 7.5
+              },
+              "semPonta": true
+            }
+          ]
+        },
+        "suor": {
+          "semente": "suor-teo-setas-ep4",
+          "intensidade": [
+            {
+              "em": 0,
+              "valor": 0
+            }
+          ],
+          "porSegundo": 10,
+          "vidaSegundos": {
+            "min": 0.35,
+            "max": 0.55
+          },
+          "raioPx": {
+            "min": 10,
+            "max": 16
+          },
+          "paraTrasPx": {
+            "min": 180,
+            "max": 380
+          },
+          "paraCimaPx": {
+            "min": 140,
+            "max": 300
+          },
+          "gravidadePx": 1600,
+          "giroGraus": {
+            "min": 60,
+            "max": 220
+          },
+          "espessuraPx": 4
+        },
+        "rosto": {
+          "trocaSegundos": 0.12,
+          "piscar": {},
+          "expressoes": [
+            {
+              "em": 0,
+              "olhos": "aberto",
+              "sobrancelhas": "preocupadas",
+              "boca": "fechada"
+            },
+            {
+              "em": 3.4,
+              "olhos": "arregalado",
+              "sobrancelhas": "levantadas",
+              "boca": "fechada"
+            },
+            {
+              "em": 4.3,
+              "olhos": "aberto",
+              "sobrancelhas": "cetica",
+              "boca": "tensa"
+            },
+            {
+              "em": 5.5,
+              "olhos": "aberto",
+              "sobrancelhas": "levantadas",
+              "boca": "fechada"
+            },
+            {
+              "em": 20.8,
+              "olhos": "aberto",
+              "sobrancelhas": "neutras",
+              "boca": "fechada"
+            },
+            {
+              "em": 22.4,
+              "olhos": "aberto",
+              "sobrancelhas": "levantadas",
+              "boca": "fechada"
+            }
+          ],
+          "olhar": {
+            "inicial": {
+              "x": 0.9,
+              "y": 0
+            },
+            "cabecaSegue": 0.6,
+            "atrasoCabecaSegundos": 0.12,
+            "chaves": [
+              {
+                "em": 1.6,
+                "x": -0.6,
+                "y": -0.3
+              },
+              {
+                "em": 2.6,
+                "x": 0.9,
+                "y": 0
+              },
+              {
+                "em": 3.4,
+                "x": 0.5,
+                "y": -0.55
+              },
+              {
+                "em": 5.6,
+                "x": 0.95,
+                "y": 0
+              },
+              {
+                "em": 22.3,
+                "x": 0.6,
+                "y": -0.45
+              },
+              {
+                "em": 23.6,
+                "x": 0.95,
+                "y": 0
+              }
+            ]
+          }
+        }
+      },
+      "sons": [
+        {
+          "em": 0,
+          "nome": "zumbido-fluorescente",
+          "nota": "so o zumbido e os passos"
+        },
+        {
+          "em": 0.3,
+          "nome": "passos-carpete",
+          "nota": "passos lentos"
+        },
+        {
+          "em": 3.4,
+          "nome": "silencio",
+          "nota": "ele para diante da seta"
+        }
+      ]
+    },
+    {
+      "id": "contorno-azul",
+      "cenario": "salas",
+      "duracaoSegundos": 9.4,
+      "camera": {
+        "de": {
+          "x": 540,
+          "y": 960,
+          "zoom": 1
+        },
+        "deriva": {
+          "amplitudePx": 3,
+          "grausMax": 0.12,
+          "cicloSegundos": 7
+        },
+        "semente": "camera-contorno-ep4"
+      },
+      "salas": {
+        "semente": "salas-contorno-ep4",
+        "camera": {
+          "x": 0,
+          "z": 0,
+          "olhoM": 1.6,
+          "focoPx": 1050,
+          "centro": {
+            "x": 540,
+            "y": 860
+          }
+        },
+        "tetoM": 2.7,
+        "limites": {
+          "xMin": -20,
+          "xMax": 220,
+          "zMin": -16,
+          "zMax": 34
+        },
+        "janelaM": 22,
+        "blocos": [
+          {
+            "x0": -20,
+            "x1": 220,
+            "z0": 30,
+            "z1": 31
+          },
+          {
+            "x0": 132,
+            "x1": 137.2,
+            "z0": 4.5,
+            "z1": 9
+          },
+          {
+            "x0": 137.2,
+            "x1": 141,
+            "z0": 9,
+            "z1": 11
+          }
+        ],
+        "padrao": {
+          "aCadaM": 9,
+          "xDe": -3,
+          "xAte": 210,
+          "blocos": [
+            {
+              "x0": 0,
+              "x1": 5.2,
+              "z0": 4.5,
+              "z1": 9
+            },
+            {
+              "x0": 6.8,
+              "x1": 7.6,
+              "z0": 11,
+              "z1": 12
+            },
+            {
+              "x0": 1,
+              "x1": 4,
+              "z0": 13,
+              "z1": 15
+            },
+            {
+              "x0": 5.5,
+              "x1": 10.5,
+              "z0": 18,
+              "z1": 20
+            },
+            {
+              "x0": 0,
+              "x1": 1.5,
+              "z0": 23,
+              "z1": 25
+            },
+            {
+              "x0": 2,
+              "x1": 7,
+              "z0": -6,
+              "z1": -1.5
+            },
+            {
+              "x0": 8.2,
+              "x1": 8.8,
+              "z0": -4,
+              "z1": -3.4
+            },
+            {
+              "x0": 0,
+              "x1": 3.5,
+              "z0": -12,
+              "z1": -9
+            },
+            {
+              "x0": 5,
+              "x1": 9,
+              "z0": -10.5,
+              "z1": -7.5
+            }
+          ]
+        },
+        "nevoa": {
+          "distanciaM": 13,
+          "max": 0.9
+        },
+        "escuro": 0,
+        "teto": {
+          "placaM": {
+            "x": 1.2,
+            "z": 0.6
+          },
+          "rejunteOpacidade": 0.5
+        },
+        "luzes": {
+          "grade": {
+            "xDe": -12,
+            "xAte": 210,
+            "passoX": 2.4,
+            "zDe": -12.6,
+            "zAte": 27,
+            "passoZ": 3
+          },
+          "painelM": {
+            "x": 1.3,
+            "z": 0.35
+          },
+          "fracaoApagadas": 0.07,
+          "fracaoInstaveis": 0.05,
+          "zumbido": {
+            "porSegundo": 8,
+            "chance": 0.04
+          },
+          "brilho": {
+            "raioM": 1.6,
+            "opacidade": 0.22
+          },
+          "piscadas": []
+        },
+        "sombras": {
+          "peM": 0.35,
+          "peOpacidade": 0.38
+        },
+        "papel": {
+          "faixaM": 0.09,
+          "opacidade": 0.07
+        },
+        "marcas": [
+          {
+            "bloco": 1,
+            "face": "direita",
+            "u": 1.2,
+            "v": 1.5,
+            "tamanhoM": 0.75,
+            "idade": 0,
+            "semente": "seta-ep4-ultima",
+            "forma": "seta",
+            "sentido": 1
+          },
+          {
+            "bloco": 2,
+            "face": "frente",
+            "u": 1.9,
+            "v": 0,
+            "tamanhoM": 1,
+            "idade": 0,
+            "semente": "fita-azul-ep4",
+            "forma": "contorno",
+            "larguraM": 1,
+            "alturaM": 2.05,
+            "fitaM": 0.05
+          }
+        ]
+      },
+      "vhs": {
+        "semente": "vhs-contorno-ep4",
+        "granulado": 0.07,
+        "linhas": 0.05,
+        "vinheta": 0.45,
+        "faixa": 0.05,
+        "faixaVelocidade": 0.07
+      },
+      "teoAlturaM": 1.75,
+      "planos": [
+        {
+          "em": 0,
+          "teo": {
+            "x": 139.1,
+            "z": 3
+          },
+          "acompanhar": 1,
+          "teoDeCostas": true,
+          "trajeto": {
+            "pontos": [
+              {
+                "x": 139.1,
+                "z": 3
+              },
+              {
+                "x": 139.1,
+                "z": 8.55
+              }
+            ],
+            "raioM": 0.5
+          },
+          "cameraJogo": {
+            "atrasM": 2.2,
+            "ladoM": -0.3,
+            "olharFrenteM": 0.6
+          },
+          "camera": {
+            "x": 0,
+            "z": 0,
+            "olhoM": 1.9,
+            "pitchGraus": -6,
+            "focoPx": 1000,
+            "centro": {
+              "x": 540,
+              "y": 880
+            }
+          }
+        },
+        {
+          "em": 6,
+          "teo": {
+            "x": 139.1,
+            "z": 8.55
+          },
+          "acompanhar": 0,
+          "trajeto": {
+            "pontos": [
+              {
+                "x": 139.1,
+                "z": 8.55
+              },
+              {
+                "x": 139.1,
+                "z": 11.55
+              }
+            ],
+            "raioM": 0.5
+          },
+          "teoAtravessa": {
+            "eixo": "z",
+            "valor": 9,
+            "lado": 1
+          },
+          "camera": {
+            "x": 140.85,
+            "z": 8,
+            "olhoM": 1.05,
+            "yawGraus": -90,
+            "focoPx": 650,
+            "centro": {
+              "x": 540,
+              "y": 960
+            }
+          }
+        }
+      ],
+      "teo": {
+        "semente": "teo",
+        "acompanhamentoSegundos": 0.07,
+        "cabelo": {
+          "atrasoQuadros": 3,
+          "mola": "solta",
+          "ganhoRotacao": 1.4,
+          "susto": {
+            "graus": 9,
+            "esticar": 0.22,
+            "frequencia": 3,
+            "amortecimento": 4
+          },
+          "quique": {
+            "graus": 7,
+            "esticar": 0.3
+          }
+        },
+        "idle": {
+          "respiracao": {
+            "amplitudePx": 2,
+            "cicloSegundos": 3.6
+          },
+          "balanco": {
+            "graus": 0.6,
+            "cicloSegundos": 4
+          }
+        },
+        "deformacao": {
+          "limite": 0.08,
+          "frequencia": 2.4,
+          "amortecimento": 5
+        },
+        "marcha": {
+          "andar": {
+            "velocidade": 160,
+            "passoPx": 70,
+            "levantarPx": 16,
+            "bracosGraus": 20,
+            "troncoGraus": 4,
+            "quiquePx": 5,
+            "quadrilPx": 5,
+            "dobraCotoveloGraus": 20,
+            "cabecaBalancoGraus": 1,
+            "achatar": 0,
+            "cabeloGraus": 4
+          },
+          "correr": {
+            "velocidade": 420,
+            "passoPx": 125,
+            "levantarPx": 42,
+            "bracosGraus": 42,
+            "troncoGraus": 11,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "dobraCotoveloGraus": 80,
+            "cabecaBalancoGraus": 2.5,
+            "achatar": 0.015,
+            "cabeloGraus": 12
+          },
+          "virar": 0.9,
+          "olharX": 0.9,
+          "molaRosto": "elastica",
+          "fluido": {
+            "fps": 30,
+            "quadrosPorPasso": {
+              "andar": 15,
+              "correr": 10
+            },
+            "apoio": {
+              "andar": 0.6,
+              "correr": 0.36
+            },
+            "chutePx": {
+              "andar": 4,
+              "correr": 45
+            },
+            "alcancePx": {
+              "andar": 8,
+              "correr": 40
+            },
+            "afundarPx": {
+              "andar": 2,
+              "correr": 6
+            },
+            "vooPx": 8,
+            "levantarPx": {
+              "andar": 18,
+              "correr": 60
+            },
+            "picoBalanco": {
+              "andar": 0.5,
+              "correr": 0.35
+            },
+            "cabeca": {
+              "graus": 1.5,
+              "atrasoPasso": 0.15
+            }
+          }
+        },
+        "poses": [
+          {
+            "em": 0,
+            "pose": "neutro"
+          },
+          {
+            "em": 7.3,
+            "pose": "tocaParede",
+            "antecipacao": 0.1
+          },
+          {
+            "em": 8.2,
+            "pose": "neutro",
+            "mola": "rapida"
+          },
+          {
+            "em": 8.75,
+            "pose": "examinaObjeto",
+            "mola": "pesada"
+          }
+        ],
+        "caminhadas": [
+          {
+            "passoPx": 130,
+            "levantarPx": 42,
+            "bracosGraus": 40,
+            "troncoGraus": 10,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "inicio": 0,
+            "fim": 5.6,
+            "deX": 0,
+            "paraX": 2179,
+            "rampaSegundos": 0.4
+          }
+        ],
+        "sustos": [
+          {
+            "em": 8.1,
+            "intensidade": 0.45
+          }
+        ],
+        "lapisNaMao": {
+          "em": 0,
+          "comprimento": 25,
+          "escala": 0.5,
+          "anguloGraus": 0,
+          "deslocamento": {
+            "x": 0,
+            "y": 7.5
+          },
+          "trocas": [
+            {
+              "em": 0,
+              "comprimento": 25,
+              "deslocamento": {
+                "x": 0,
+                "y": 7.5
+              },
+              "semPonta": true
+            }
+          ]
+        },
+        "suor": {
+          "semente": "suor-teo-contorno-ep4",
+          "intensidade": [
+            {
+              "em": 0,
+              "valor": 0
+            },
+            {
+              "em": 8,
+              "valor": 0
+            },
+            {
+              "em": 8.2,
+              "valor": 0.5
+            }
+          ],
+          "porSegundo": 10,
+          "vidaSegundos": {
+            "min": 0.35,
+            "max": 0.55
+          },
+          "raioPx": {
+            "min": 10,
+            "max": 16
+          },
+          "paraTrasPx": {
+            "min": 180,
+            "max": 380
+          },
+          "paraCimaPx": {
+            "min": 140,
+            "max": 300
+          },
+          "gravidadePx": 1600,
+          "giroGraus": {
+            "min": 60,
+            "max": 220
+          },
+          "espessuraPx": 4
+        },
+        "rosto": {
+          "trocaSegundos": 0.12,
+          "piscar": {},
+          "expressoes": [
+            {
+              "em": 0,
+              "olhos": "aberto",
+              "sobrancelhas": "preocupadas",
+              "boca": "fechada"
+            },
+            {
+              "em": 6,
+              "olhos": "aberto",
+              "sobrancelhas": "levantadas",
+              "boca": "fechada"
+            },
+            {
+              "em": 6.9,
+              "olhos": "aberto",
+              "sobrancelhas": "cetica",
+              "boca": "tensa"
+            },
+            {
+              "em": 8.1,
+              "olhos": "arregalado",
+              "sobrancelhas": "levantadas",
+              "boca": "aberta"
+            },
+            {
+              "em": 8.8,
+              "olhos": "arregalado",
+              "sobrancelhas": "preocupadas",
+              "boca": "tensa"
+            }
+          ],
+          "olhar": {
+            "inicial": {
+              "x": 0.9,
+              "y": 0
+            },
+            "cabecaSegue": 0.6,
+            "atrasoCabecaSegundos": 0.12,
+            "chaves": [
+              {
+                "em": 6.1,
+                "x": 0.8,
+                "y": -0.45
+              },
+              {
+                "em": 7,
+                "x": 0.9,
+                "y": -0.1
+              },
+              {
+                "em": 8.2,
+                "x": 0.95,
+                "y": 0.1
+              },
+              {
+                "em": 8.8,
+                "x": 0.6,
+                "y": -0.2
+              }
+            ]
+          }
+        }
+      },
+      "sons": [
+        {
+          "em": 0,
+          "nome": "passos-carpete",
+          "nota": "passos lentos ate ele parar"
+        },
+        {
+          "em": 5.8,
+          "nome": "zumbido-fluorescente",
+          "nota": "so o zumbido"
+        },
+        {
+          "em": 8,
+          "nome": "zumbido-baixo",
+          "nota": "a mao entra na parede: um zumbido grave e abafado"
+        }
+      ]
+    },
+    {
+      "id": "portal",
+      "cenario": "portal",
+      "duracaoSegundos": 8.3,
+      "camera": {
+        "de": {
+          "x": 540,
+          "y": 960,
+          "zoom": 1
+        },
+        "deriva": {
+          "amplitudePx": 3,
+          "grausMax": 0.12,
+          "cicloSegundos": 7
+        },
+        "semente": "camera-contorno-ep4"
+      },
+      "salas": {
+        "semente": "salas-contorno-ep4",
+        "camera": {
+          "x": 0,
+          "z": 0,
+          "olhoM": 1.6,
+          "focoPx": 1050,
+          "centro": {
+            "x": 540,
+            "y": 860
+          }
+        },
+        "tetoM": 2.7,
+        "limites": {
+          "xMin": -20,
+          "xMax": 220,
+          "zMin": -16,
+          "zMax": 34
+        },
+        "janelaM": 22,
+        "blocos": [
+          {
+            "x0": -20,
+            "x1": 220,
+            "z0": 30,
+            "z1": 31
+          },
+          {
+            "x0": 132,
+            "x1": 137.2,
+            "z0": 4.5,
+            "z1": 9
+          },
+          {
+            "x0": 137.2,
+            "x1": 141,
+            "z0": 9,
+            "z1": 11
+          }
+        ],
+        "padrao": {
+          "aCadaM": 9,
+          "xDe": -3,
+          "xAte": 210,
+          "blocos": [
+            {
+              "x0": 0,
+              "x1": 5.2,
+              "z0": 4.5,
+              "z1": 9
+            },
+            {
+              "x0": 6.8,
+              "x1": 7.6,
+              "z0": 11,
+              "z1": 12
+            },
+            {
+              "x0": 1,
+              "x1": 4,
+              "z0": 13,
+              "z1": 15
+            },
+            {
+              "x0": 5.5,
+              "x1": 10.5,
+              "z0": 18,
+              "z1": 20
+            },
+            {
+              "x0": 0,
+              "x1": 1.5,
+              "z0": 23,
+              "z1": 25
+            },
+            {
+              "x0": 2,
+              "x1": 7,
+              "z0": -6,
+              "z1": -1.5
+            },
+            {
+              "x0": 8.2,
+              "x1": 8.8,
+              "z0": -4,
+              "z1": -3.4
+            },
+            {
+              "x0": 0,
+              "x1": 3.5,
+              "z0": -12,
+              "z1": -9
+            },
+            {
+              "x0": 5,
+              "x1": 9,
+              "z0": -10.5,
+              "z1": -7.5
+            }
+          ]
+        },
+        "nevoa": {
+          "distanciaM": 13,
+          "max": 0.9,
+          "exata": true
+        },
+        "escuro": 0,
+        "teto": {
+          "placaM": {
+            "x": 1.2,
+            "z": 0.6
+          },
+          "rejunteOpacidade": 0.5
+        },
+        "luzes": {
+          "grade": {
+            "xDe": -12,
+            "xAte": 210,
+            "passoX": 2.4,
+            "zDe": -12.6,
+            "zAte": 27,
+            "passoZ": 3
+          },
+          "painelM": {
+            "x": 1.3,
+            "z": 0.35
+          },
+          "fracaoApagadas": 0.07,
+          "fracaoInstaveis": 0.05,
+          "zumbido": {
+            "porSegundo": 8,
+            "chance": 0.04,
+            "relogioSegundos": 9.4
+          },
+          "brilho": {
+            "raioM": 1.6,
+            "opacidade": 0.22
+          },
+          "piscadas": []
+        },
+        "sombras": {
+          "peM": 0.35,
+          "peOpacidade": 0.38
+        },
+        "papel": {
+          "faixaM": 0.09,
+          "opacidade": 0.07
+        },
+        "marcas": [
+          {
+            "bloco": 1,
+            "face": "direita",
+            "u": 1.2,
+            "v": 1.5,
+            "tamanhoM": 0.75,
+            "idade": 0,
+            "semente": "seta-ep4-ultima",
+            "forma": "seta",
+            "sentido": 1
+          },
+          {
+            "bloco": 2,
+            "face": "frente",
+            "u": 1.9,
+            "v": 0,
+            "tamanhoM": 1,
+            "idade": 0,
+            "semente": "fita-azul-ep4",
+            "forma": "contorno",
+            "larguraM": 1,
+            "alturaM": 2.05,
+            "fitaM": 0.05
+          }
+        ]
+      },
+      "piscinas": {
+        "semente": "piscinas-ep4",
+        "sala": {
+          "x0": 125.1,
+          "x1": 146.3,
+          "z0": -2.6,
+          "z1": 21.4
+        },
+        "tetoM": 3,
+        "azulejoM": 0.3,
+        "rejunteAteM": 10,
+        "piscina": {
+          "x0": 129.1,
+          "x1": 137.8,
+          "z0": 10.8,
+          "z1": 18.9,
+          "profundidadeM": 1.2,
+          "aguaAbaixoM": 0.22
+        },
+        "pilares": [
+          {
+            "x": 135.1,
+            "z": 19.9,
+            "ladoM": 0.7
+          }
+        ],
+        "luzes": {
+          "aCadaM": 3,
+          "placaM": {
+            "x": 1.2,
+            "z": 0.6
+          }
+        },
+        "reflexo": {
+          "opacidade": 0.55,
+          "ondaM": 0.06,
+          "porSegundo": 0.35
+        }
+      },
+      "vhs": {
+        "semente": "vhs-contorno-ep4",
+        "granulado": 0.07,
+        "linhas": 0.05,
+        "vinheta": 0.45,
+        "faixa": 0.05,
+        "faixaVelocidade": 0.07,
+        "relogioSegundos": 9.4
+      },
+      "teo": {
+        "semente": "teo",
+        "acompanhamentoSegundos": 0.07,
+        "cabelo": {
+          "atrasoQuadros": 3,
+          "mola": "solta",
+          "ganhoRotacao": 1.4,
+          "susto": {
+            "graus": 9,
+            "esticar": 0.22,
+            "frequencia": 3,
+            "amortecimento": 4
+          },
+          "quique": {
+            "graus": 7,
+            "esticar": 0.3
+          }
+        },
+        "idle": {
+          "respiracao": {
+            "amplitudePx": 2,
+            "cicloSegundos": 3.6
+          },
+          "balanco": {
+            "graus": 0.6,
+            "cicloSegundos": 4
+          }
+        },
+        "deformacao": {
+          "limite": 0.08,
+          "frequencia": 2.4,
+          "amortecimento": 5
+        },
+        "marcha": {
+          "andar": {
+            "velocidade": 160,
+            "passoPx": 70,
+            "levantarPx": 16,
+            "bracosGraus": 20,
+            "troncoGraus": 4,
+            "quiquePx": 5,
+            "quadrilPx": 5,
+            "dobraCotoveloGraus": 20,
+            "cabecaBalancoGraus": 1,
+            "achatar": 0,
+            "cabeloGraus": 4
+          },
+          "correr": {
+            "velocidade": 420,
+            "passoPx": 125,
+            "levantarPx": 42,
+            "bracosGraus": 42,
+            "troncoGraus": 11,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "dobraCotoveloGraus": 80,
+            "cabecaBalancoGraus": 2.5,
+            "achatar": 0.015,
+            "cabeloGraus": 12
+          },
+          "virar": 0.9,
+          "olharX": 0.9,
+          "molaRosto": "elastica",
+          "fluido": {
+            "fps": 30,
+            "quadrosPorPasso": {
+              "andar": 15,
+              "correr": 10
+            },
+            "apoio": {
+              "andar": 0.6,
+              "correr": 0.36
+            },
+            "chutePx": {
+              "andar": 4,
+              "correr": 45
+            },
+            "alcancePx": {
+              "andar": 8,
+              "correr": 40
+            },
+            "afundarPx": {
+              "andar": 2,
+              "correr": 6
+            },
+            "vooPx": 8,
+            "levantarPx": {
+              "andar": 18,
+              "correr": 60
+            },
+            "picoBalanco": {
+              "andar": 0.5,
+              "correr": 0.35
+            },
+            "cabeca": {
+              "graus": 1.5,
+              "atrasoPasso": 0.15
+            }
+          }
+        },
+        "poses": [
+          {
+            "em": -9.4,
+            "pose": "neutro"
+          },
+          {
+            "em": -2.1,
+            "pose": "tocaParede",
+            "antecipacao": 0.1
+          },
+          {
+            "em": -1.2,
+            "pose": "neutro",
+            "mola": "rapida"
+          },
+          {
+            "em": -0.65,
+            "pose": "examinaObjeto",
+            "mola": "pesada"
+          },
+          {
+            "em": 0.65,
+            "pose": "tocaParede",
+            "mola": "pesada"
+          },
+          {
+            "em": 3.6,
+            "pose": "atravessaParede",
+            "mola": "pesada"
+          },
+          {
+            "em": 10.05,
+            "pose": "neutro",
+            "mola": "pesada"
+          }
+        ],
+        "caminhadas": [
+          {
+            "passoPx": 130,
+            "levantarPx": 42,
+            "bracosGraus": 40,
+            "troncoGraus": 10,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "inicio": -9.4,
+            "fim": -3.8,
+            "deX": 0,
+            "paraX": 2179,
+            "rampaSegundos": 0.4
+          },
+          {
+            "passoPx": 70,
+            "levantarPx": 22,
+            "bracosGraus": 10,
+            "troncoGraus": 10,
+            "quiquePx": 5,
+            "quadrilPx": 6,
+            "inicio": 2.55,
+            "fim": 9.2,
+            "deX": 2179,
+            "paraX": 2525.4286,
+            "rampaSegundos": 0.8
+          }
+        ],
+        "sustos": [
+          {
+            "em": -1.3,
+            "intensidade": 0.45
+          },
+          {
+            "em": 11.65,
+            "intensidade": 0.5
+          }
+        ],
+        "lapisNaMao": {
+          "em": 0,
+          "comprimento": 25,
+          "escala": 0.5,
+          "anguloGraus": 0,
+          "deslocamento": {
+            "x": 0,
+            "y": 7.5
+          },
+          "trocas": [
+            {
+              "em": 0,
+              "comprimento": 25,
+              "deslocamento": {
+                "x": 0,
+                "y": 7.5
+              },
+              "semPonta": true
+            }
+          ]
+        },
+        "suor": {
+          "semente": "suor-teo-contorno-ep4",
+          "intensidade": [
+            {
+              "em": -9.4,
+              "valor": 0
+            },
+            {
+              "em": -1.4,
+              "valor": 0
+            },
+            {
+              "em": -1.2,
+              "valor": 0.5
+            },
+            {
+              "em": 0,
+              "valor": 0.5
+            },
+            {
+              "em": 1.35,
+              "valor": 0.2
+            },
+            {
+              "em": 2.45,
+              "valor": 0
+            },
+            {
+              "em": 11.6,
+              "valor": 0
+            },
+            {
+              "em": 11.75,
+              "valor": 0.5
+            }
+          ],
+          "porSegundo": 10,
+          "vidaSegundos": {
+            "min": 0.35,
+            "max": 0.55
+          },
+          "raioPx": {
+            "min": 10,
+            "max": 16
+          },
+          "paraTrasPx": {
+            "min": 180,
+            "max": 380
+          },
+          "paraCimaPx": {
+            "min": 140,
+            "max": 300
+          },
+          "gravidadePx": 1600,
+          "giroGraus": {
+            "min": 60,
+            "max": 220
+          },
+          "espessuraPx": 4,
+          "relogioSegundos": 9.4
+        },
+        "rosto": {
+          "trocaSegundos": 0.12,
+          "piscar": {},
+          "expressoes": [
+            {
+              "em": -9.4,
+              "olhos": "aberto",
+              "sobrancelhas": "preocupadas",
+              "boca": "fechada"
+            },
+            {
+              "em": -3.4,
+              "olhos": "aberto",
+              "sobrancelhas": "levantadas",
+              "boca": "fechada"
+            },
+            {
+              "em": -2.5,
+              "olhos": "aberto",
+              "sobrancelhas": "cetica",
+              "boca": "tensa"
+            },
+            {
+              "em": -1.3,
+              "olhos": "arregalado",
+              "sobrancelhas": "levantadas",
+              "boca": "aberta"
+            },
+            {
+              "em": -0.6,
+              "olhos": "arregalado",
+              "sobrancelhas": "preocupadas",
+              "boca": "tensa"
+            },
+            {
+              "em": 0.55,
+              "olhos": "aberto",
+              "sobrancelhas": "preocupadas",
+              "boca": "tensa"
+            },
+            {
+              "em": 1.55,
+              "olhos": "fechado",
+              "sobrancelhas": "preocupadas",
+              "boca": "tensa"
+            },
+            {
+              "em": 10.3,
+              "olhos": "aberto",
+              "sobrancelhas": "neutras",
+              "boca": "fechada"
+            },
+            {
+              "em": 11.6,
+              "olhos": "arregalado",
+              "sobrancelhas": "levantadas",
+              "boca": "aberta"
+            },
+            {
+              "em": 12.2,
+              "olhos": "arregalado",
+              "sobrancelhas": "preocupadas",
+              "boca": "tensa"
+            }
+          ],
+          "olhar": {
+            "inicial": {
+              "x": 0.9,
+              "y": 0
+            },
+            "cabecaSegue": 0.6,
+            "atrasoCabecaSegundos": 0.12,
+            "chaves": [
+              {
+                "em": -3.3,
+                "x": 0.8,
+                "y": -0.45
+              },
+              {
+                "em": -2.4,
+                "x": 0.9,
+                "y": -0.1
+              },
+              {
+                "em": -1.2,
+                "x": 0.95,
+                "y": 0.1
+              },
+              {
+                "em": -0.6,
+                "x": 0.6,
+                "y": -0.2
+              },
+              {
+                "em": 0.55,
+                "x": 0.95,
+                "y": 0
+              },
+              {
+                "em": 10.4,
+                "x": 0.9,
+                "y": 0
+              },
+              {
+                "em": 10.7,
+                "x": -0.6,
+                "y": 0
+              },
+              {
+                "em": 11.15,
+                "x": 0.9,
+                "y": -0.1
+              },
+              {
+                "em": 11.55,
+                "x": 0.35,
+                "y": -0.45
+              }
+            ]
+          }
+        },
+        "molaAcompanhamento": "pesada"
+      },
+      "teoAlturaM": 1.75,
+      "trajeto": {
+        "pontos": [
+          {
+            "x": 139.1,
+            "z": 3
+          },
+          {
+            "x": 139.1,
+            "z": 12
+          }
+        ],
+        "raioM": 0.4
+      },
+      "teoDeCostas": [
+        {
+          "de": -9.4,
+          "ate": -3.4
+        }
+      ],
+      "faixa": {
+        "eixo": "z",
+        "x": 139.1,
+        "z": 9,
+        "espessuraM": 0,
+        "desenhar": false,
+        "fita": {
+          "alturaM": 2.05,
+          "larguraM": 0.012,
+          "opacidade": 0.55
+        },
+        "escuro": 0.45,
+        "desfoque": 0.12
+      },
+      "revelaB": [
+        {
+          "em": 0,
+          "valor": 0
+        }
+      ],
+      "cameraChaves": [
+        {
+          "em": 0,
+          "x": 140.85,
+          "z": 8,
+          "olhoM": 1.05,
+          "yawGraus": -90,
+          "pitchGraus": 0,
+          "focoPx": 650
+        },
+        {
+          "em": 2.55,
+          "x": 140.85,
+          "z": 8.02,
+          "olhoM": 1.05,
+          "yawGraus": -90,
+          "pitchGraus": 0,
+          "focoPx": 650
+        },
+        {
+          "em": 8.3,
+          "x": 140.85,
+          "z": 9.55,
+          "olhoM": 1.05,
+          "yawGraus": -90,
+          "pitchGraus": 0,
+          "focoPx": 650
+        }
+      ],
+      "centro": {
+        "x": 540,
+        "y": 960
+      },
+      "sons": [
+        {
+          "em": 2.55,
+          "nome": "passos-carpete",
+          "nota": "ele entra"
+        },
+        {
+          "em": 7.4,
+          "nome": "silencio",
+          "nota": "ele ja passou: as salas (e o zumbido) somem e fica so o laboratorio (cobreTudo 7,4-7,9); sem corte para o lab-saida"
+        }
+      ],
+      "ladoB": {
+        "cena": "lab-saida",
+        "aparece": {
+          "em": 2.55,
+          "segundos": 0.6
+        },
+        "cobreTudo": {
+          "em": 7.4,
+          "segundos": 0.5
+        }
+      }
+    },
+    {
+      "id": "lab-saida",
+      "cenario": "laboratorio",
+      "duracaoSegundos": 4.4,
+      "camera": {
+        "de": {
+          "x": 655.9143,
+          "y": 1197.8,
+          "zoom": 0.9461
+        },
+        "para": {
+          "x": 718.5892,
+          "y": 1197.8,
+          "zoom": 0.9461
+        },
+        "inicioSegundos": 0,
+        "fimSegundos": 1.2,
+        "curva": "desacelera",
+        "deriva": {
+          "amplitudePx": 3.1708,
+          "grausMax": 0.12,
+          "cicloSegundos": 7
+        },
+        "semente": "camera-contorno-ep4"
+      },
+      "camara": {
+        "semente": "camara-ep4",
+        "chaoY": 1480,
+        "topoY": -300,
+        "chaoProfundidadePx": 900,
+        "esquerda": -400,
+        "direita": 2300,
+        "paredeTeste": {
+          "faceX": 440,
+          "largura": 900,
+          "alvo": {
+            "largura": 220,
+            "altura": 760,
+            "fundoPx": 150
+          },
+          "reguaPx": 840,
+          "sensores": [
+            {
+              "dx": 150,
+              "alturaPx": 900
+            },
+            {
+              "dx": 360,
+              "alturaPx": 1010
+            },
+            {
+              "dx": 420,
+              "alturaPx": 420
+            }
+          ],
+          "cabosAtePx": 2400,
+          "cabosFundoPx": [
+            70,
+            130,
+            190
+          ]
+        },
+        "janela": {
+          "x": 660,
+          "y": 620,
+          "largura": 520,
+          "altura": 430,
+          "consolePx": 80,
+          "monitores": [
+            840,
+            1000
+          ]
+        },
+        "tripe": {
+          "x": 1440,
+          "fundoPx": 60,
+          "altura": 470
+        },
+        "holofote": {
+          "x": 1300,
+          "fundoPx": 60,
+          "altura": 430,
+          "inclinacaoGraus": 8,
+          "facho": {
+            "comprimento": 860,
+            "abertura": 260,
+            "opacidade": 0.3
+          }
+        },
+        "fitaX": {
+          "x": 600,
+          "fundoPx": 150,
+          "tamanho": 70
+        },
+        "porta": {
+          "semente": "camara-ep4-porta",
+          "x": 1780,
+          "baseY": 1480,
+          "largura": 300,
+          "altura": 760,
+          "traco": {
+            "pressao": {
+              "espessura": 6,
+              "pontas": 0.4,
+              "variacao": 0.15
+            },
+            "irregularidade": {
+              "amplitude": 1.2,
+              "ondaPx": 70
+            }
+          }
+        },
+        "traco": {
+          "pressao": {
+            "espessura": 6,
+            "pontas": 0.4,
+            "variacao": 0.15
+          },
+          "irregularidade": {
+            "amplitude": 1.2,
+            "ondaPx": 70
+          }
+        },
+        "tracoLeve": {
+          "pressao": {
+            "espessura": 4,
+            "pontas": 0.4,
+            "variacao": 0.15
+          },
+          "irregularidade": {
+            "amplitude": 1,
+            "ondaPx": 60
+          }
+        }
+      },
+      "teoSaiDaColuna": true,
+      "cientistas": [
+        {
+          "semente": "cientista-a",
+          "x": 760,
+          "y": 1150,
+          "escala": 0.8,
+          "idle": {
+            "respiracao": {
+              "amplitudePx": 2,
+              "cicloSegundos": 3.4
+            },
+            "balanco": {
+              "graus": 1,
+              "cicloSegundos": 4
+            }
+          },
+          "atrasDoVidro": true,
+          "congela": {
+            "em": 3.2
+          },
+          "segura": {
+            "objeto": "frasco"
+          },
+          "frascoDespejando": {
+            "em": 0.3,
+            "inclinarSegundos": 0.6,
+            "graus": 118,
+            "fioAteY": 0,
+            "fioQuedaSegundos": 0.2,
+            "transbordaEm": 3.95,
+            "poca": {
+              "x": 262,
+              "larguraPx": 240,
+              "crescerSegundos": 6
+            }
+          },
+          "viradas": [
+            {
+              "em": -20,
+              "para": 0.5,
+              "segundos": 0.01
+            },
+            {
+              "em": 3,
+              "para": 0,
+              "segundos": 0.15
+            }
+          ]
+        },
+        {
+          "semente": "cientista-b",
+          "x": 920,
+          "y": 1150,
+          "escala": 0.8,
+          "idle": {
+            "respiracao": {
+              "amplitudePx": 2,
+              "cicloSegundos": 3.4
+            },
+            "balanco": {
+              "graus": 1,
+              "cicloSegundos": 4
+            }
+          },
+          "atrasDoVidro": true,
+          "congela": {
+            "em": 3.2
+          },
+          "segura": {
+            "objeto": "prancheta",
+            "bracoAlto": false,
+            "ergue": [
+              {
+                "em": 2.8,
+                "alto": true,
+                "segundos": 0.3
+              }
+            ]
+          },
+          "susto": {
+            "em": 2.75,
+            "alturaPx": 30,
+            "segundos": 0.3,
+            "bracosGraus": 12,
+            "deformacao": {
+              "limite": 0.1,
+              "frequencia": 3,
+              "amortecimento": 6
+            }
+          },
+          "viradas": [
+            {
+              "em": -20,
+              "para": -0.4,
+              "segundos": 0.01
+            },
+            {
+              "em": 2.85,
+              "para": 0,
+              "segundos": 0.15
+            }
+          ]
+        },
+        {
+          "semente": "cientista-c",
+          "x": 1080,
+          "y": 1150,
+          "escala": 0.8,
+          "idle": {
+            "respiracao": {
+              "amplitudePx": 2,
+              "cicloSegundos": 3.4
+            },
+            "balanco": {
+              "graus": 1,
+              "cicloSegundos": 4
+            }
+          },
+          "atrasDoVidro": true,
+          "congela": {
+            "em": 3.2
+          },
+          "viradas": [
+            {
+              "em": -20,
+              "para": 0.8,
+              "segundos": 0.01
+            },
+            {
+              "em": 3.05,
+              "para": 0,
+              "segundos": 0.15
+            }
+          ],
+          "susto": {
+            "em": 2.95,
+            "alturaPx": 30,
+            "segundos": 0.3,
+            "bracosGraus": 12,
+            "deformacao": {
+              "limite": 0.1,
+              "frequencia": 3,
+              "amortecimento": 6
+            }
+          }
+        }
+      ],
+      "teo": {
+        "semente": "teo",
+        "acompanhamentoSegundos": 0.07,
+        "cabelo": {
+          "atrasoQuadros": 3,
+          "mola": "solta",
+          "ganhoRotacao": 1.4,
+          "susto": {
+            "graus": 9,
+            "esticar": 0.22,
+            "frequencia": 3,
+            "amortecimento": 4
+          },
+          "quique": {
+            "graus": 7,
+            "esticar": 0.3
+          }
+        },
+        "idle": {
+          "respiracao": {
+            "amplitudePx": 2,
+            "cicloSegundos": 3.6
+          },
+          "balanco": {
+            "graus": 0.6,
+            "cicloSegundos": 4
+          }
+        },
+        "deformacao": {
+          "limite": 0.08,
+          "frequencia": 2.4,
+          "amortecimento": 5
+        },
+        "marcha": {
+          "andar": {
+            "velocidade": 160,
+            "passoPx": 70,
+            "levantarPx": 16,
+            "bracosGraus": 20,
+            "troncoGraus": 4,
+            "quiquePx": 5,
+            "quadrilPx": 5,
+            "dobraCotoveloGraus": 20,
+            "cabecaBalancoGraus": 1,
+            "achatar": 0,
+            "cabeloGraus": 4
+          },
+          "correr": {
+            "velocidade": 420,
+            "passoPx": 125,
+            "levantarPx": 42,
+            "bracosGraus": 42,
+            "troncoGraus": 11,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "dobraCotoveloGraus": 80,
+            "cabecaBalancoGraus": 2.5,
+            "achatar": 0.015,
+            "cabeloGraus": 12
+          },
+          "virar": 0.9,
+          "olharX": 0.9,
+          "molaRosto": "elastica",
+          "fluido": {
+            "fps": 30,
+            "quadrosPorPasso": {
+              "andar": 15,
+              "correr": 10
+            },
+            "apoio": {
+              "andar": 0.6,
+              "correr": 0.36
+            },
+            "chutePx": {
+              "andar": 4,
+              "correr": 45
+            },
+            "alcancePx": {
+              "andar": 8,
+              "correr": 40
+            },
+            "afundarPx": {
+              "andar": 2,
+              "correr": 6
+            },
+            "vooPx": 8,
+            "levantarPx": {
+              "andar": 18,
+              "correr": 60
+            },
+            "picoBalanco": {
+              "andar": 0.5,
+              "correr": 0.35
+            },
+            "cabeca": {
+              "graus": 1.5,
+              "atrasoPasso": 0.15
+            }
+          }
+        },
+        "poses": [
+          {
+            "em": -17.7,
+            "pose": "neutro"
+          },
+          {
+            "em": -10.4,
+            "pose": "tocaParede",
+            "antecipacao": 0.1
+          },
+          {
+            "em": -9.5,
+            "pose": "neutro",
+            "mola": "rapida"
+          },
+          {
+            "em": -8.95,
+            "pose": "examinaObjeto",
+            "mola": "pesada"
+          },
+          {
+            "em": -7.65,
+            "pose": "tocaParede",
+            "mola": "pesada"
+          },
+          {
+            "em": -4.7,
+            "pose": "atravessaParede",
+            "mola": "pesada"
+          },
+          {
+            "em": 1.75,
+            "pose": "neutro",
+            "mola": "pesada"
+          }
+        ],
+        "caminhadas": [
+          {
+            "passoPx": 130,
+            "levantarPx": 42,
+            "bracosGraus": 40,
+            "troncoGraus": 10,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "inicio": -17.7,
+            "fim": -12.1,
+            "deX": 0,
+            "paraX": 2179,
+            "rampaSegundos": 0.4
+          },
+          {
+            "passoPx": 70,
+            "levantarPx": 22,
+            "bracosGraus": 10,
+            "troncoGraus": 10,
+            "quiquePx": 5,
+            "quadrilPx": 6,
+            "inicio": -5.75,
+            "fim": 0.9,
+            "deX": 2179,
+            "paraX": 2525.4286,
+            "rampaSegundos": 0.8
+          }
+        ],
+        "sustos": [
+          {
+            "em": -9.6,
+            "intensidade": 0.45
+          },
+          {
+            "em": 3.35,
+            "intensidade": 0.5
+          }
+        ],
+        "lapisNaMao": {
+          "em": -8.3,
+          "comprimento": 25,
+          "escala": 0.5,
+          "anguloGraus": 0,
+          "deslocamento": {
+            "x": 0,
+            "y": 7.5
+          },
+          "trocas": [
+            {
+              "em": -8.3,
+              "comprimento": 25,
+              "deslocamento": {
+                "x": 0,
+                "y": 7.5
+              },
+              "semPonta": true
+            }
+          ]
+        },
+        "suor": {
+          "semente": "suor-teo-contorno-ep4",
+          "intensidade": [
+            {
+              "em": -17.7,
+              "valor": 0
+            },
+            {
+              "em": -9.7,
+              "valor": 0
+            },
+            {
+              "em": -9.5,
+              "valor": 0.5
+            },
+            {
+              "em": -8.3,
+              "valor": 0.5
+            },
+            {
+              "em": -6.95,
+              "valor": 0.2
+            },
+            {
+              "em": -5.85,
+              "valor": 0
+            },
+            {
+              "em": 3.3,
+              "valor": 0
+            },
+            {
+              "em": 3.45,
+              "valor": 0.5
+            }
+          ],
+          "porSegundo": 10,
+          "vidaSegundos": {
+            "min": 0.35,
+            "max": 0.55
+          },
+          "raioPx": {
+            "min": 10,
+            "max": 16
+          },
+          "paraTrasPx": {
+            "min": 180,
+            "max": 380
+          },
+          "paraCimaPx": {
+            "min": 140,
+            "max": 300
+          },
+          "gravidadePx": 1600,
+          "giroGraus": {
+            "min": 60,
+            "max": 220
+          },
+          "espessuraPx": 4,
+          "relogioSegundos": 17.7
+        },
+        "rosto": {
+          "trocaSegundos": 0.12,
+          "piscar": {},
+          "expressoes": [
+            {
+              "em": -17.7,
+              "olhos": "aberto",
+              "sobrancelhas": "preocupadas",
+              "boca": "fechada"
+            },
+            {
+              "em": -11.7,
+              "olhos": "aberto",
+              "sobrancelhas": "levantadas",
+              "boca": "fechada"
+            },
+            {
+              "em": -10.8,
+              "olhos": "aberto",
+              "sobrancelhas": "cetica",
+              "boca": "tensa"
+            },
+            {
+              "em": -9.6,
+              "olhos": "arregalado",
+              "sobrancelhas": "levantadas",
+              "boca": "aberta"
+            },
+            {
+              "em": -8.9,
+              "olhos": "arregalado",
+              "sobrancelhas": "preocupadas",
+              "boca": "tensa"
+            },
+            {
+              "em": -7.75,
+              "olhos": "aberto",
+              "sobrancelhas": "preocupadas",
+              "boca": "tensa"
+            },
+            {
+              "em": -6.75,
+              "olhos": "fechado",
+              "sobrancelhas": "preocupadas",
+              "boca": "tensa"
+            },
+            {
+              "em": 2,
+              "olhos": "aberto",
+              "sobrancelhas": "neutras",
+              "boca": "fechada"
+            },
+            {
+              "em": 3.3,
+              "olhos": "arregalado",
+              "sobrancelhas": "levantadas",
+              "boca": "aberta"
+            },
+            {
+              "em": 3.9,
+              "olhos": "arregalado",
+              "sobrancelhas": "preocupadas",
+              "boca": "tensa"
+            }
+          ],
+          "olhar": {
+            "inicial": {
+              "x": 0.9,
+              "y": 0
+            },
+            "cabecaSegue": 0.6,
+            "atrasoCabecaSegundos": 0.12,
+            "chaves": [
+              {
+                "em": -11.6,
+                "x": 0.8,
+                "y": -0.45
+              },
+              {
+                "em": -10.7,
+                "x": 0.9,
+                "y": -0.1
+              },
+              {
+                "em": -9.5,
+                "x": 0.95,
+                "y": 0.1
+              },
+              {
+                "em": -8.9,
+                "x": 0.6,
+                "y": -0.2
+              },
+              {
+                "em": -7.75,
+                "x": 0.95,
+                "y": 0
+              },
+              {
+                "em": 2.1,
+                "x": 0.9,
+                "y": 0
+              },
+              {
+                "em": 2.4,
+                "x": -0.6,
+                "y": 0
+              },
+              {
+                "em": 2.85,
+                "x": 0.9,
+                "y": -0.1
+              },
+              {
+                "em": 3.25,
+                "x": 0.35,
+                "y": -0.45
+              }
+            ]
+          }
+        },
+        "molaAcompanhamento": "pesada",
+        "deCostas": [
+          {
+            "de": -17.7,
+            "ate": -11.7
+          }
+        ],
+        "x": -1915.4286,
+        "y": 1610,
+        "escala": 1
+      },
+      "sons": [
+        {
+          "em": -5.75,
+          "nome": "zumbido-baixo",
+          "nota": "a parede vira o laboratorio (no portal, 2,55 s): o zumbido grave da travessia"
+        },
+        {
+          "em": 2.75,
+          "nome": "vidro-tilintando",
+          "nota": "atras do vidro, todos param"
+        }
+      ]
+    },
+    {
+      "id": "lab-controle",
+      "cenario": "laboratorio",
+      "duracaoSegundos": 3.2,
+      "camera": {
+        "de": {
+          "x": 540,
+          "y": 1000,
+          "zoom": 1
+        },
+        "para": {
+          "x": 600,
+          "y": 960,
+          "zoom": 1.1
+        },
+        "inicioSegundos": 0,
+        "fimSegundos": 3.2,
+        "curva": "suave",
+        "deriva": {
+          "amplitudePx": 4,
+          "grausMax": 0.2,
+          "cicloSegundos": 6
+        }
+      },
+      "controle": {
+        "semente": "controle-ep4",
+        "chaoY": 1720,
+        "topoY": -300,
+        "chaoProfundidadePx": 600,
+        "esquerda": -400,
+        "direita": 1500,
+        "janela": {
+          "x": 50,
+          "y": 340,
+          "largura": 980,
+          "altura": 880
+        },
+        "alem": {
+          "chaoY": 930,
+          "escala": 0.45,
+          "paredeFaceX": 790,
+          "parede": {
+            "alvo": {
+              "largura": 220,
+              "altura": 760,
+              "fundoPx": 150
+            },
+            "sensores": [
+              {
+                "dx": 150,
+                "alturaPx": 900
+              },
+              {
+                "dx": 360,
+                "alturaPx": 1010
+              }
+            ],
+            "cabosAtePx": 1100
+          },
+          "tripe": {
+            "x": 330,
+            "fundoPx": 200,
+            "altura": 470
+          },
+          "holofote": {
+            "x": 150,
+            "fundoPx": 40,
+            "altura": 640,
+            "inclinacaoGraus": 14,
+            "facho": {
+              "comprimento": 700,
+              "abertura": 260,
+              "opacidade": 0.3
+            }
+          },
+          "fitaX": {
+            "x": 690,
+            "fundoPx": 150,
+            "tamanho": 70
+          }
+        },
+        "mesa": {
+          "x": 10,
+          "largura": 1060,
+          "alturaPx": 330,
+          "monitores": [
+            {
+              "x": 150,
+              "largura": 200,
+              "altura": 130,
+              "tela": "barras"
+            },
+            {
+              "x": 390,
+              "largura": 240,
+              "altura": 150,
+              "tela": "onda"
+            },
+            {
+              "x": 650,
+              "largura": 250,
+              "altura": 165,
+              "tela": "contorno"
+            },
+            {
+              "x": 880,
+              "largura": 180,
+              "altura": 130,
+              "tela": "grafico"
+            }
+          ],
+          "teclados": [
+            390,
+            650
+          ],
+          "caneca": {
+            "x": 200
+          },
+          "luminaria": {
+            "x": 1040,
+            "direcao": -1
+          }
+        },
+        "traco": {
+          "pressao": {
+            "espessura": 6,
+            "pontas": 0.4,
+            "variacao": 0.15
+          },
+          "irregularidade": {
+            "amplitude": 1.2,
+            "ondaPx": 70
+          }
+        },
+        "tracoLeve": {
+          "pressao": {
+            "espessura": 4,
+            "pontas": 0.4,
+            "variacao": 0.15
+          },
+          "irregularidade": {
+            "amplitude": 1,
+            "ondaPx": 60
+          }
+        }
+      },
+      "teoAtrasDoVidro": true,
+      "cientistas": [
+        {
+          "semente": "cientista-c",
+          "x": 180,
+          "y": 1830,
+          "escala": 1.45,
+          "idle": {
+            "respiracao": {
+              "amplitudePx": 2,
+              "cicloSegundos": 3.4
+            },
+            "balanco": {
+              "graus": 1,
+              "cicloSegundos": 4
+            }
+          },
+          "deCostas": [
+            {
+              "de": -1,
+              "ate": 100
+            }
+          ],
+          "congela": {
+            "em": 0
+          },
+          "naFrente": true
+        },
+        {
+          "semente": "cientista-b",
+          "x": 500,
+          "y": 1855,
+          "escala": 1.45,
+          "idle": {
+            "respiracao": {
+              "amplitudePx": 2,
+              "cicloSegundos": 3.4
+            },
+            "balanco": {
+              "graus": 1,
+              "cicloSegundos": 4
+            }
+          },
+          "deCostas": [
+            {
+              "de": -1,
+              "ate": 100
+            }
+          ],
+          "congela": {
+            "em": 0
+          },
+          "naFrente": true,
+          "segura": {
+            "objeto": "prancheta"
+          }
+        },
+        {
+          "semente": "cientista-a",
+          "x": 800,
+          "y": 1825,
+          "escala": 1.45,
+          "idle": {
+            "respiracao": {
+              "amplitudePx": 2,
+              "cicloSegundos": 3.4
+            },
+            "balanco": {
+              "graus": 1,
+              "cicloSegundos": 4
+            }
+          },
+          "deCostas": [
+            {
+              "de": -1,
+              "ate": 100
+            }
+          ],
+          "congela": {
+            "em": 0
+          },
+          "naFrente": true,
+          "segura": {
+            "objeto": "frasco"
+          },
+          "frascoDespejando": {
+            "em": -3,
+            "inclinarSegundos": 0.6,
+            "graus": 118,
+            "fioAteY": -300,
+            "fioQuedaSegundos": 0.2,
+            "transbordaEm": 0.4,
+            "poca": {
+              "x": 262,
+              "y": -300,
+              "larguraPx": 200,
+              "crescerSegundos": 4
+            }
+          }
+        }
+      ],
+      "teo": {
+        "semente": "teo",
+        "escala": 0.45,
+        "acompanhamentoSegundos": 0.07,
+        "cabelo": {
+          "atrasoQuadros": 3,
+          "mola": "solta",
+          "ganhoRotacao": 1.4,
+          "susto": {
+            "graus": 9,
+            "esticar": 0.22,
+            "frequencia": 3,
+            "amortecimento": 4
+          },
+          "quique": {
+            "graus": 7,
+            "esticar": 0.3
+          }
+        },
+        "idle": {
+          "respiracao": {
+            "amplitudePx": 2,
+            "cicloSegundos": 3.6
+          },
+          "balanco": {
+            "graus": 0.6,
+            "cicloSegundos": 4
+          }
+        },
+        "deformacao": {
+          "limite": 0.08,
+          "frequencia": 2.4,
+          "amortecimento": 5
+        },
+        "marcha": {
+          "andar": {
+            "velocidade": 160,
+            "passoPx": 70,
+            "levantarPx": 16,
+            "bracosGraus": 20,
+            "troncoGraus": 4,
+            "quiquePx": 5,
+            "quadrilPx": 5,
+            "dobraCotoveloGraus": 20,
+            "cabecaBalancoGraus": 1,
+            "achatar": 0,
+            "cabeloGraus": 4
+          },
+          "correr": {
+            "velocidade": 420,
+            "passoPx": 125,
+            "levantarPx": 42,
+            "bracosGraus": 42,
+            "troncoGraus": 11,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "dobraCotoveloGraus": 80,
+            "cabecaBalancoGraus": 2.5,
+            "achatar": 0.015,
+            "cabeloGraus": 12
+          },
+          "virar": 0.9,
+          "olharX": 0.9,
+          "molaRosto": "elastica",
+          "fluido": {
+            "fps": 30,
+            "quadrosPorPasso": {
+              "andar": 15,
+              "correr": 10
+            },
+            "apoio": {
+              "andar": 0.6,
+              "correr": 0.36
+            },
+            "chutePx": {
+              "andar": 4,
+              "correr": 45
+            },
+            "alcancePx": {
+              "andar": 8,
+              "correr": 40
+            },
+            "afundarPx": {
+              "andar": 2,
+              "correr": 6
+            },
+            "vooPx": 8,
+            "levantarPx": {
+              "andar": 18,
+              "correr": 60
+            },
+            "picoBalanco": {
+              "andar": 0.5,
+              "correr": 0.35
+            },
+            "cabeca": {
+              "graus": 1.5,
+              "atrasoPasso": 0.15
+            }
+          }
+        },
+        "molaAcompanhamento": "pesada",
+        "alcanceAutomatico": true,
+        "x": 0,
+        "y": 988.5,
+        "lapisNaMao": {
+          "em": 0,
+          "comprimento": 25,
+          "escala": 0.5,
+          "anguloGraus": 0,
+          "deslocamento": {
+            "x": 0,
+            "y": 7.5
+          },
+          "trocas": [
+            {
+              "em": 0,
+              "comprimento": 25,
+              "deslocamento": {
+                "x": 0,
+                "y": 7.5
+              },
+              "semPonta": true
+            }
+          ]
+        },
+        "suor": {
+          "semente": "suor-teo-lab-b",
+          "intensidade": [
+            {
+              "em": 0,
+              "valor": 0.5
+            }
+          ],
+          "porSegundo": 10,
+          "vidaSegundos": {
+            "min": 0.35,
+            "max": 0.55
+          },
+          "raioPx": {
+            "min": 10,
+            "max": 16
+          },
+          "paraTrasPx": {
+            "min": 180,
+            "max": 380
+          },
+          "paraCimaPx": {
+            "min": 140,
+            "max": 300
+          },
+          "gravidadePx": 1600,
+          "giroGraus": {
+            "min": 60,
+            "max": 220
+          },
+          "espessuraPx": 4
+        },
+        "caminhadas": [
+          {
+            "inicio": -10,
+            "fim": -9,
+            "deX": 640,
+            "paraX": 640,
+            "rampaSegundos": 0.1
+          }
+        ],
+        "poses": [
+          {
+            "em": 0,
+            "pose": "neutro"
+          }
+        ],
+        "rosto": {
+          "trocaSegundos": 0.12,
+          "piscar": {},
+          "expressoes": [
+            {
+              "em": 0,
+              "olhos": "arregalado",
+              "sobrancelhas": "preocupadas",
+              "boca": "tensa"
+            }
+          ],
+          "olhar": {
+            "cabecaSegue": 0.6,
+            "atrasoCabecaSegundos": 0.12,
+            "inicial": {
+              "x": -0.15,
+              "y": 0
+            },
+            "chaves": []
+          }
+        }
+      },
+      "sons": [
+        {
+          "em": 0,
+          "nome": "silencio",
+          "nota": "so o pinga-pinga do frasco transbordando na mesa (narr-5)"
+        }
+      ]
+    },
+    {
+      "id": "lab-encarada",
+      "cenario": "laboratorio",
+      "duracaoSegundos": 2.4,
+      "camera": {
+        "de": {
+          "x": 800,
+          "y": 1030,
+          "zoom": 1.45
+        },
+        "para": {
+          "x": 790,
+          "y": 1010,
+          "zoom": 1.55
+        },
+        "inicioSegundos": 0,
+        "fimSegundos": 2.4,
+        "curva": "suave",
+        "deriva": {
+          "amplitudePx": 4,
+          "grausMax": 0.2,
+          "cicloSegundos": 6
+        }
+      },
+      "camara": {
+        "semente": "camara-ep4",
+        "chaoY": 1480,
+        "topoY": -300,
+        "chaoProfundidadePx": 900,
+        "esquerda": -400,
+        "direita": 2300,
+        "paredeTeste": {
+          "faceX": 440,
+          "largura": 900,
+          "alvo": {
+            "largura": 220,
+            "altura": 760,
+            "fundoPx": 150
+          },
+          "reguaPx": 840,
+          "sensores": [
+            {
+              "dx": 150,
+              "alturaPx": 900
+            },
+            {
+              "dx": 360,
+              "alturaPx": 1010
+            },
+            {
+              "dx": 420,
+              "alturaPx": 420
+            }
+          ],
+          "cabosAtePx": 2400,
+          "cabosFundoPx": [
+            70,
+            130,
+            190
+          ]
+        },
+        "janela": {
+          "x": 660,
+          "y": 620,
+          "largura": 520,
+          "altura": 430,
+          "consolePx": 80,
+          "monitores": [
+            840,
+            1000
+          ]
+        },
+        "tripe": {
+          "x": 1440,
+          "fundoPx": 60,
+          "altura": 470
+        },
+        "holofote": {
+          "x": 1300,
+          "fundoPx": 60,
+          "altura": 430,
+          "inclinacaoGraus": 8,
+          "facho": {
+            "comprimento": 860,
+            "abertura": 260,
+            "opacidade": 0.3
+          }
+        },
+        "fitaX": {
+          "x": 600,
+          "fundoPx": 150,
+          "tamanho": 70
+        },
+        "porta": {
+          "semente": "camara-ep4-porta",
+          "x": 1780,
+          "baseY": 1480,
+          "largura": 300,
+          "altura": 760,
+          "traco": {
+            "pressao": {
+              "espessura": 6,
+              "pontas": 0.4,
+              "variacao": 0.15
+            },
+            "irregularidade": {
+              "amplitude": 1.2,
+              "ondaPx": 70
+            }
+          }
+        },
+        "traco": {
+          "pressao": {
+            "espessura": 6,
+            "pontas": 0.4,
+            "variacao": 0.15
+          },
+          "irregularidade": {
+            "amplitude": 1.2,
+            "ondaPx": 70
+          }
+        },
+        "tracoLeve": {
+          "pressao": {
+            "espessura": 4,
+            "pontas": 0.4,
+            "variacao": 0.15
+          },
+          "irregularidade": {
+            "amplitude": 1,
+            "ondaPx": 60
+          }
+        }
+      },
+      "cientistas": [
+        {
+          "semente": "cientista-a",
+          "x": 760,
+          "y": 1150,
+          "escala": 0.8,
+          "idle": {
+            "respiracao": {
+              "amplitudePx": 2,
+              "cicloSegundos": 3.4
+            },
+            "balanco": {
+              "graus": 1,
+              "cicloSegundos": 4
+            }
+          },
+          "atrasDoVidro": true,
+          "congela": {
+            "em": 0
+          },
+          "segura": {
+            "objeto": "frasco"
+          },
+          "frascoDespejando": {
+            "em": -3,
+            "inclinarSegundos": 0.6,
+            "graus": 118,
+            "fioAteY": 0,
+            "fioQuedaSegundos": 0.2,
+            "transbordaEm": -0.5,
+            "poca": {
+              "x": 262,
+              "larguraPx": 240,
+              "crescerSegundos": 6
+            }
+          },
+          "viradas": [
+            {
+              "em": 0,
+              "para": 0,
+              "segundos": 0.01
+            }
+          ]
+        },
+        {
+          "semente": "cientista-b",
+          "x": 920,
+          "y": 1150,
+          "escala": 0.8,
+          "idle": {
+            "respiracao": {
+              "amplitudePx": 2,
+              "cicloSegundos": 3.4
+            },
+            "balanco": {
+              "graus": 1,
+              "cicloSegundos": 4
+            }
+          },
+          "atrasDoVidro": true,
+          "congela": {
+            "em": 0
+          },
+          "segura": {
+            "objeto": "prancheta",
+            "bracoAlto": true
+          },
+          "viradas": [
+            {
+              "em": 0,
+              "para": 0,
+              "segundos": 0.01
+            }
+          ]
+        },
+        {
+          "semente": "cientista-c",
+          "x": 1080,
+          "y": 1150,
+          "escala": 0.8,
+          "idle": {
+            "respiracao": {
+              "amplitudePx": 2,
+              "cicloSegundos": 3.4
+            },
+            "balanco": {
+              "graus": 1,
+              "cicloSegundos": 4
+            }
+          },
+          "atrasDoVidro": true,
+          "congela": {
+            "em": 0
+          },
+          "viradas": [
+            {
+              "em": 0,
+              "para": 0,
+              "segundos": 0.01
+            }
+          ]
+        }
+      ],
+      "teo": {
+        "semente": "teo",
+        "escala": 1,
+        "acompanhamentoSegundos": 0.07,
+        "cabelo": {
+          "atrasoQuadros": 3,
+          "mola": "solta",
+          "ganhoRotacao": 1.4,
+          "susto": {
+            "graus": 9,
+            "esticar": 0.22,
+            "frequencia": 3,
+            "amortecimento": 4
+          },
+          "quique": {
+            "graus": 7,
+            "esticar": 0.3
+          }
+        },
+        "idle": {
+          "respiracao": {
+            "amplitudePx": 2,
+            "cicloSegundos": 3.6
+          },
+          "balanco": {
+            "graus": 0.6,
+            "cicloSegundos": 4
+          }
+        },
+        "deformacao": {
+          "limite": 0.08,
+          "frequencia": 2.4,
+          "amortecimento": 5
+        },
+        "marcha": {
+          "andar": {
+            "velocidade": 160,
+            "passoPx": 70,
+            "levantarPx": 16,
+            "bracosGraus": 20,
+            "troncoGraus": 4,
+            "quiquePx": 5,
+            "quadrilPx": 5,
+            "dobraCotoveloGraus": 20,
+            "cabecaBalancoGraus": 1,
+            "achatar": 0,
+            "cabeloGraus": 4
+          },
+          "correr": {
+            "velocidade": 420,
+            "passoPx": 125,
+            "levantarPx": 42,
+            "bracosGraus": 42,
+            "troncoGraus": 11,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "dobraCotoveloGraus": 80,
+            "cabecaBalancoGraus": 2.5,
+            "achatar": 0.015,
+            "cabeloGraus": 12
+          },
+          "virar": 0.9,
+          "olharX": 0.9,
+          "molaRosto": "elastica",
+          "fluido": {
+            "fps": 30,
+            "quadrosPorPasso": {
+              "andar": 15,
+              "correr": 10
+            },
+            "apoio": {
+              "andar": 0.6,
+              "correr": 0.36
+            },
+            "chutePx": {
+              "andar": 4,
+              "correr": 45
+            },
+            "alcancePx": {
+              "andar": 8,
+              "correr": 40
+            },
+            "afundarPx": {
+              "andar": 2,
+              "correr": 6
+            },
+            "vooPx": 8,
+            "levantarPx": {
+              "andar": 18,
+              "correr": 60
+            },
+            "picoBalanco": {
+              "andar": 0.5,
+              "correr": 0.35
+            },
+            "cabeca": {
+              "graus": 1.5,
+              "atrasoPasso": 0.15
+            }
+          }
+        },
+        "molaAcompanhamento": "pesada",
+        "alcanceAutomatico": true,
+        "x": 0,
+        "y": 1610,
+        "lapisNaMao": {
+          "em": 0,
+          "comprimento": 25,
+          "escala": 0.5,
+          "anguloGraus": 0,
+          "deslocamento": {
+            "x": 0,
+            "y": 7.5
+          },
+          "trocas": [
+            {
+              "em": 0,
+              "comprimento": 25,
+              "deslocamento": {
+                "x": 0,
+                "y": 7.5
+              },
+              "semPonta": true
+            }
+          ]
+        },
+        "suor": {
+          "semente": "suor-teo-lab-c",
+          "intensidade": [
+            {
+              "em": 0,
+              "valor": 0
+            }
+          ],
+          "porSegundo": 10,
+          "vidaSegundos": {
+            "min": 0.35,
+            "max": 0.55
+          },
+          "raioPx": {
+            "min": 10,
+            "max": 16
+          },
+          "paraTrasPx": {
+            "min": 180,
+            "max": 380
+          },
+          "paraCimaPx": {
+            "min": 140,
+            "max": 300
+          },
+          "gravidadePx": 1600,
+          "giroGraus": {
+            "min": 60,
+            "max": 220
+          },
+          "espessuraPx": 4
+        },
+        "deCostas": [
+          {
+            "de": -1,
+            "ate": 100
+          }
+        ],
+        "poses": [
+          {
+            "em": 0,
+            "pose": "neutro"
+          }
+        ],
+        "caminhadas": [
+          {
+            "inicio": -10,
+            "fim": -9,
+            "deX": 610,
+            "paraX": 610,
+            "rampaSegundos": 0.1
+          }
+        ],
+        "rosto": {
+          "trocaSegundos": 0.12,
+          "piscar": {},
+          "expressoes": [
+            {
+              "em": 0,
+              "olhos": "arregalado",
+              "sobrancelhas": "preocupadas",
+              "boca": "tensa"
+            }
+          ],
+          "olhar": {
+            "cabecaSegue": 0.6,
+            "atrasoCabecaSegundos": 0.12,
+            "inicial": {
+              "x": 0.3,
+              "y": -0.3
+            },
+            "chaves": []
+          }
+        }
+      }
+    },
+    {
+      "id": "lab-oi",
+      "cenario": "laboratorio",
+      "duracaoSegundos": 3.4,
+      "camera": {
+        "de": {
+          "x": 620,
+          "y": 840,
+          "zoom": 2
+        },
+        "para": {
+          "x": 600,
+          "y": 840,
+          "zoom": 2.1
+        },
+        "inicioSegundos": 0,
+        "fimSegundos": 2.4,
+        "curva": "suave",
+        "deriva": {
+          "amplitudePx": 4,
+          "grausMax": 0.2,
+          "cicloSegundos": 6
+        }
+      },
+      "controle": {
+        "semente": "controle-ep4",
+        "chaoY": 1720,
+        "topoY": -300,
+        "chaoProfundidadePx": 600,
+        "esquerda": -400,
+        "direita": 1500,
+        "janela": {
+          "x": 50,
+          "y": 340,
+          "largura": 980,
+          "altura": 880
+        },
+        "alem": {
+          "chaoY": 930,
+          "escala": 0.45,
+          "paredeFaceX": 790,
+          "parede": {
+            "alvo": {
+              "largura": 220,
+              "altura": 760,
+              "fundoPx": 150
+            },
+            "sensores": [
+              {
+                "dx": 150,
+                "alturaPx": 900
+              },
+              {
+                "dx": 360,
+                "alturaPx": 1010
+              }
+            ],
+            "cabosAtePx": 1100
+          },
+          "tripe": {
+            "x": 330,
+            "fundoPx": 200,
+            "altura": 470
+          },
+          "holofote": {
+            "x": 150,
+            "fundoPx": 40,
+            "altura": 640,
+            "inclinacaoGraus": 14,
+            "facho": {
+              "comprimento": 700,
+              "abertura": 260,
+              "opacidade": 0.3
+            }
+          },
+          "fitaX": {
+            "x": 690,
+            "fundoPx": 150,
+            "tamanho": 70
+          }
+        },
+        "mesa": {
+          "x": 10,
+          "largura": 1060,
+          "alturaPx": 330,
+          "monitores": [
+            {
+              "x": 150,
+              "largura": 200,
+              "altura": 130,
+              "tela": "barras"
+            },
+            {
+              "x": 390,
+              "largura": 240,
+              "altura": 150,
+              "tela": "onda"
+            },
+            {
+              "x": 650,
+              "largura": 250,
+              "altura": 165,
+              "tela": "contorno"
+            },
+            {
+              "x": 880,
+              "largura": 180,
+              "altura": 130,
+              "tela": "grafico"
+            }
+          ],
+          "teclados": [
+            390,
+            650
+          ],
+          "caneca": {
+            "x": 200
+          },
+          "luminaria": {
+            "x": 1040,
+            "direcao": -1
+          }
+        },
+        "traco": {
+          "pressao": {
+            "espessura": 6,
+            "pontas": 0.4,
+            "variacao": 0.15
+          },
+          "irregularidade": {
+            "amplitude": 1.2,
+            "ondaPx": 70
+          }
+        },
+        "tracoLeve": {
+          "pressao": {
+            "espessura": 4,
+            "pontas": 0.4,
+            "variacao": 0.15
+          },
+          "irregularidade": {
+            "amplitude": 1,
+            "ondaPx": 60
+          }
+        }
+      },
+      "teoAtrasDoVidro": true,
+      "cientistas": [
+        {
+          "semente": "cientista-c",
+          "x": 180,
+          "y": 1830,
+          "escala": 1.45,
+          "idle": {
+            "respiracao": {
+              "amplitudePx": 2,
+              "cicloSegundos": 3.4
+            },
+            "balanco": {
+              "graus": 1,
+              "cicloSegundos": 4
+            }
+          },
+          "deCostas": [
+            {
+              "de": -1,
+              "ate": 100
+            }
+          ],
+          "congela": {
+            "em": 0
+          },
+          "naFrente": true
+        },
+        {
+          "semente": "cientista-b",
+          "x": 500,
+          "y": 1855,
+          "escala": 1.45,
+          "idle": {
+            "respiracao": {
+              "amplitudePx": 2,
+              "cicloSegundos": 3.4
+            },
+            "balanco": {
+              "graus": 1,
+              "cicloSegundos": 4
+            }
+          },
+          "deCostas": [
+            {
+              "de": -1,
+              "ate": 100
+            }
+          ],
+          "congela": {
+            "em": 0
+          },
+          "naFrente": true,
+          "segura": {
+            "objeto": "prancheta"
+          }
+        },
+        {
+          "semente": "cientista-a",
+          "x": 800,
+          "y": 1825,
+          "escala": 1.45,
+          "idle": {
+            "respiracao": {
+              "amplitudePx": 2,
+              "cicloSegundos": 3.4
+            },
+            "balanco": {
+              "graus": 1,
+              "cicloSegundos": 4
+            }
+          },
+          "deCostas": [
+            {
+              "de": -1,
+              "ate": 100
+            }
+          ],
+          "congela": {
+            "em": 0
+          },
+          "naFrente": true,
+          "segura": {
+            "objeto": "frasco"
+          },
+          "frascoDespejando": {
+            "em": -3,
+            "inclinarSegundos": 0.6,
+            "graus": 118,
+            "fioAteY": -300,
+            "fioQuedaSegundos": 0.2,
+            "transbordaEm": 0.4,
+            "poca": {
+              "x": 262,
+              "y": -300,
+              "larguraPx": 200,
+              "crescerSegundos": 4
+            }
+          }
+        }
+      ],
+      "teo": {
+        "semente": "teo",
+        "escala": 0.45,
+        "acompanhamentoSegundos": 0.07,
+        "cabelo": {
+          "atrasoQuadros": 3,
+          "mola": "solta",
+          "ganhoRotacao": 1.4,
+          "susto": {
+            "graus": 9,
+            "esticar": 0.22,
+            "frequencia": 3,
+            "amortecimento": 4
+          },
+          "quique": {
+            "graus": 7,
+            "esticar": 0.3
+          }
+        },
+        "idle": {
+          "respiracao": {
+            "amplitudePx": 2,
+            "cicloSegundos": 3.6
+          },
+          "balanco": {
+            "graus": 0.6,
+            "cicloSegundos": 4
+          }
+        },
+        "deformacao": {
+          "limite": 0.08,
+          "frequencia": 2.4,
+          "amortecimento": 5
+        },
+        "marcha": {
+          "andar": {
+            "velocidade": 160,
+            "passoPx": 70,
+            "levantarPx": 16,
+            "bracosGraus": 20,
+            "troncoGraus": 4,
+            "quiquePx": 5,
+            "quadrilPx": 5,
+            "dobraCotoveloGraus": 20,
+            "cabecaBalancoGraus": 1,
+            "achatar": 0,
+            "cabeloGraus": 4
+          },
+          "correr": {
+            "velocidade": 420,
+            "passoPx": 125,
+            "levantarPx": 42,
+            "bracosGraus": 42,
+            "troncoGraus": 11,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "dobraCotoveloGraus": 80,
+            "cabecaBalancoGraus": 2.5,
+            "achatar": 0.015,
+            "cabeloGraus": 12
+          },
+          "virar": 0.9,
+          "olharX": 0.9,
+          "molaRosto": "elastica",
+          "fluido": {
+            "fps": 30,
+            "quadrosPorPasso": {
+              "andar": 15,
+              "correr": 10
+            },
+            "apoio": {
+              "andar": 0.6,
+              "correr": 0.36
+            },
+            "chutePx": {
+              "andar": 4,
+              "correr": 45
+            },
+            "alcancePx": {
+              "andar": 8,
+              "correr": 40
+            },
+            "afundarPx": {
+              "andar": 2,
+              "correr": 6
+            },
+            "vooPx": 8,
+            "levantarPx": {
+              "andar": 18,
+              "correr": 60
+            },
+            "picoBalanco": {
+              "andar": 0.5,
+              "correr": 0.35
+            },
+            "cabeca": {
+              "graus": 1.5,
+              "atrasoPasso": 0.15
+            }
+          }
+        },
+        "molaAcompanhamento": "pesada",
+        "alcanceAutomatico": true,
+        "x": 0,
+        "y": 988.5,
+        "lapisNaMao": {
+          "em": 0,
+          "comprimento": 25,
+          "escala": 0.5,
+          "anguloGraus": 0,
+          "deslocamento": {
+            "x": 0,
+            "y": 7.5
+          },
+          "trocas": [
+            {
+              "em": 0,
+              "comprimento": 25,
+              "deslocamento": {
+                "x": 0,
+                "y": 7.5
+              },
+              "semPonta": true
+            }
+          ]
+        },
+        "suor": {
+          "semente": "suor-teo-lab-d",
+          "intensidade": [
+            {
+              "em": 0,
+              "valor": 0.5
+            },
+            {
+              "em": 0.6,
+              "valor": 0.2
+            },
+            {
+              "em": 2.2,
+              "valor": 0.6
+            }
+          ],
+          "porSegundo": 10,
+          "vidaSegundos": {
+            "min": 0.35,
+            "max": 0.55
+          },
+          "raioPx": {
+            "min": 10,
+            "max": 16
+          },
+          "paraTrasPx": {
+            "min": 180,
+            "max": 380
+          },
+          "paraCimaPx": {
+            "min": 140,
+            "max": 300
+          },
+          "gravidadePx": 1600,
+          "giroGraus": {
+            "min": 60,
+            "max": 220
+          },
+          "espessuraPx": 4
+        },
+        "caminhadas": [
+          {
+            "inicio": -10,
+            "fim": -9,
+            "deX": 640,
+            "paraX": 640,
+            "rampaSegundos": 0.1
+          },
+          {
+            "inicio": 2.45,
+            "fim": 3.6,
+            "deX": 640,
+            "paraX": -60,
+            "rampaSegundos": 0.3
+          }
+        ],
+        "poses": [
+          {
+            "em": 0,
+            "pose": "neutro"
+          },
+          {
+            "em": 0.75,
+            "pose": "tchauzinho",
+            "antecipacao": 0.1,
+            "antecipacaoSegundos": 0.12
+          },
+          {
+            "em": 2,
+            "pose": "neutro",
+            "mola": "rapida"
+          }
+        ],
+        "acenos": [
+          {
+            "inicio": 1,
+            "fim": 1.9,
+            "cicloSegundos": 0.4,
+            "graus": 14
+          }
+        ],
+        "rosto": {
+          "trocaSegundos": 0.12,
+          "piscar": {},
+          "expressoes": [
+            {
+              "em": 0,
+              "olhos": "arregalado",
+              "sobrancelhas": "preocupadas",
+              "boca": "tensa"
+            },
+            {
+              "em": 0.35,
+              "olhos": "aberto",
+              "sobrancelhas": "preocupadas",
+              "boca": "sorrisoAmarelo"
+            },
+            {
+              "em": 2.25,
+              "olhos": "arregalado",
+              "sobrancelhas": "preocupadas",
+              "boca": "aberta"
+            }
+          ],
+          "olhar": {
+            "cabecaSegue": 0.6,
+            "atrasoCabecaSegundos": 0.12,
+            "inicial": {
+              "x": -0.1,
+              "y": 0
+            },
+            "chaves": [
+              {
+                "em": 0.3,
+                "x": 0.1,
+                "y": 0.05
+              },
+              {
+                "em": 2.2,
+                "x": -0.95,
+                "y": 0
+              }
+            ]
+          }
+        }
+      },
+      "sons": [
+        {
+          "em": 2.45,
+          "nome": "passos-correndo",
+          "nota": "o Teo dispara"
+        }
+      ]
+    },
+    {
+      "id": "lab-fuga",
+      "cenario": "laboratorio",
+      "duracaoSegundos": 3,
+      "camera": {
+        "de": {
+          "x": 800,
+          "y": 1100,
+          "zoom": 0.92
+        },
+        "para": {
+          "x": 1480,
+          "y": 1100,
+          "zoom": 0.92
+        },
+        "inicioSegundos": 0,
+        "fimSegundos": 1.6,
+        "curva": "suave",
+        "deriva": {
+          "amplitudePx": 4,
+          "grausMax": 0.2,
+          "cicloSegundos": 6
+        }
+      },
+      "camara": {
+        "semente": "camara-ep4",
+        "chaoY": 1480,
+        "topoY": -300,
+        "chaoProfundidadePx": 900,
+        "esquerda": -400,
+        "direita": 2300,
+        "paredeTeste": {
+          "faceX": 440,
+          "largura": 900,
+          "alvo": {
+            "largura": 220,
+            "altura": 760,
+            "fundoPx": 150
+          },
+          "reguaPx": 840,
+          "sensores": [
+            {
+              "dx": 150,
+              "alturaPx": 900
+            },
+            {
+              "dx": 360,
+              "alturaPx": 1010
+            },
+            {
+              "dx": 420,
+              "alturaPx": 420
+            }
+          ],
+          "cabosAtePx": 2400,
+          "cabosFundoPx": [
+            70,
+            130,
+            190
+          ]
+        },
+        "janela": {
+          "x": 660,
+          "y": 620,
+          "largura": 520,
+          "altura": 430,
+          "consolePx": 80,
+          "monitores": [
+            840,
+            1000
+          ]
+        },
+        "tripe": {
+          "x": 1440,
+          "fundoPx": 60,
+          "altura": 470
+        },
+        "holofote": {
+          "x": 1300,
+          "fundoPx": 60,
+          "altura": 430,
+          "inclinacaoGraus": 8,
+          "facho": {
+            "comprimento": 860,
+            "abertura": 260,
+            "opacidade": 0.3
+          }
+        },
+        "fitaX": {
+          "x": 600,
+          "fundoPx": 150,
+          "tamanho": 70
+        },
+        "porta": {
+          "semente": "camara-ep4-porta",
+          "x": 1780,
+          "baseY": 1480,
+          "largura": 300,
+          "altura": 760,
+          "traco": {
+            "pressao": {
+              "espessura": 6,
+              "pontas": 0.4,
+              "variacao": 0.15
+            },
+            "irregularidade": {
+              "amplitude": 1.2,
+              "ondaPx": 70
+            }
+          },
+          "abrir": {
+            "em": 1,
+            "segundos": 0.25
+          }
+        },
+        "traco": {
+          "pressao": {
+            "espessura": 6,
+            "pontas": 0.4,
+            "variacao": 0.15
+          },
+          "irregularidade": {
+            "amplitude": 1.2,
+            "ondaPx": 70
+          }
+        },
+        "tracoLeve": {
+          "pressao": {
+            "espessura": 4,
+            "pontas": 0.4,
+            "variacao": 0.15
+          },
+          "irregularidade": {
+            "amplitude": 1,
+            "ondaPx": 60
+          }
+        }
+      },
+      "cientistas": [
+        {
+          "semente": "cientista-a",
+          "x": 760,
+          "y": 1150,
+          "escala": 0.8,
+          "idle": {
+            "respiracao": {
+              "amplitudePx": 2,
+              "cicloSegundos": 3.4
+            },
+            "balanco": {
+              "graus": 1,
+              "cicloSegundos": 4
+            }
+          },
+          "atrasDoVidro": true,
+          "congela": {
+            "em": 0
+          },
+          "segura": {
+            "objeto": "frasco"
+          },
+          "frascoDespejando": {
+            "em": -3,
+            "inclinarSegundos": 0.6,
+            "graus": 118,
+            "fioAteY": 0,
+            "fioQuedaSegundos": 0.2,
+            "transbordaEm": -0.5,
+            "poca": {
+              "x": 262,
+              "larguraPx": 240,
+              "crescerSegundos": 6
+            }
+          },
+          "viradas": [
+            {
+              "em": 0,
+              "para": 0,
+              "segundos": 0.01
+            }
+          ]
+        },
+        {
+          "semente": "cientista-b",
+          "x": 920,
+          "y": 1150,
+          "escala": 0.8,
+          "idle": {
+            "respiracao": {
+              "amplitudePx": 2,
+              "cicloSegundos": 3.4
+            },
+            "balanco": {
+              "graus": 1,
+              "cicloSegundos": 4
+            }
+          },
+          "atrasDoVidro": true,
+          "congela": {
+            "em": 0
+          },
+          "segura": {
+            "objeto": "prancheta",
+            "bracoAlto": true
+          },
+          "viradas": [
+            {
+              "em": 0,
+              "para": 0,
+              "segundos": 0.01
+            }
+          ]
+        },
+        {
+          "semente": "cientista-c",
+          "x": 1080,
+          "y": 1150,
+          "escala": 0.8,
+          "idle": {
+            "respiracao": {
+              "amplitudePx": 2,
+              "cicloSegundos": 3.4
+            },
+            "balanco": {
+              "graus": 1,
+              "cicloSegundos": 4
+            }
+          },
+          "atrasDoVidro": true,
+          "congela": {
+            "em": 0
+          },
+          "viradas": [
+            {
+              "em": 0,
+              "para": 0,
+              "segundos": 0.01
+            }
+          ]
+        }
+      ],
+      "teoSaiPelaPorta": {
+        "em": 1.55,
+        "segundos": 0.3
+      },
+      "perseguidores": [
+        {
+          "semente": "seguranca-1",
+          "x": 0,
+          "y": 1060,
+          "escala": 0.62,
+          "atrasDoVidro": true,
+          "viradas": [
+            {
+              "em": 0,
+              "para": 1,
+              "segundos": 0.01
+            }
+          ],
+          "caminhadas": [
+            {
+              "inicio": 0.1,
+              "fim": 2.2,
+              "deX": 600,
+              "paraX": 1430,
+              "rampaSegundos": 0.3,
+              "passoPx": 90,
+              "levantarPx": 30,
+              "bracosGraus": 30,
+              "troncoGraus": 10,
+              "quiquePx": 10,
+              "quadrilPx": 0
+            }
+          ]
+        },
+        {
+          "semente": "seguranca-2",
+          "x": 0,
+          "y": 1050,
+          "escala": 0.6,
+          "atrasDoVidro": true,
+          "viradas": [
+            {
+              "em": 0,
+              "para": 1,
+              "segundos": 0.01
+            }
+          ],
+          "caminhadas": [
+            {
+              "inicio": 0.45,
+              "fim": 2.6,
+              "deX": 580,
+              "paraX": 1430,
+              "rampaSegundos": 0.3,
+              "passoPx": 90,
+              "levantarPx": 30,
+              "bracosGraus": 30,
+              "troncoGraus": 10,
+              "quiquePx": 10,
+              "quadrilPx": 0
+            }
+          ]
+        }
+      ],
+      "teo": {
+        "semente": "teo",
+        "escala": 1,
+        "acompanhamentoSegundos": 0.07,
+        "cabelo": {
+          "atrasoQuadros": 3,
+          "mola": "solta",
+          "ganhoRotacao": 1.4,
+          "susto": {
+            "graus": 9,
+            "esticar": 0.22,
+            "frequencia": 3,
+            "amortecimento": 4
+          },
+          "quique": {
+            "graus": 7,
+            "esticar": 0.3
+          }
+        },
+        "idle": {
+          "respiracao": {
+            "amplitudePx": 2,
+            "cicloSegundos": 3.6
+          },
+          "balanco": {
+            "graus": 0.6,
+            "cicloSegundos": 4
+          }
+        },
+        "deformacao": {
+          "limite": 0.08,
+          "frequencia": 2.4,
+          "amortecimento": 5
+        },
+        "marcha": {
+          "andar": {
+            "velocidade": 160,
+            "passoPx": 70,
+            "levantarPx": 16,
+            "bracosGraus": 20,
+            "troncoGraus": 4,
+            "quiquePx": 5,
+            "quadrilPx": 5,
+            "dobraCotoveloGraus": 20,
+            "cabecaBalancoGraus": 1,
+            "achatar": 0,
+            "cabeloGraus": 4
+          },
+          "correr": {
+            "velocidade": 420,
+            "passoPx": 125,
+            "levantarPx": 42,
+            "bracosGraus": 42,
+            "troncoGraus": 11,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "dobraCotoveloGraus": 80,
+            "cabecaBalancoGraus": 2.5,
+            "achatar": 0.015,
+            "cabeloGraus": 12
+          },
+          "virar": 0.9,
+          "olharX": 0.9,
+          "molaRosto": "elastica",
+          "fluido": {
+            "fps": 30,
+            "quadrosPorPasso": {
+              "andar": 15,
+              "correr": 10
+            },
+            "apoio": {
+              "andar": 0.6,
+              "correr": 0.36
+            },
+            "chutePx": {
+              "andar": 4,
+              "correr": 45
+            },
+            "alcancePx": {
+              "andar": 8,
+              "correr": 40
+            },
+            "afundarPx": {
+              "andar": 2,
+              "correr": 6
+            },
+            "vooPx": 8,
+            "levantarPx": {
+              "andar": 18,
+              "correr": 60
+            },
+            "picoBalanco": {
+              "andar": 0.5,
+              "correr": 0.35
+            },
+            "cabeca": {
+              "graus": 1.5,
+              "atrasoPasso": 0.15
+            }
+          }
+        },
+        "molaAcompanhamento": "pesada",
+        "alcanceAutomatico": true,
+        "x": 0,
+        "y": 1610,
+        "lapisNaMao": {
+          "em": 0,
+          "comprimento": 25,
+          "escala": 0.5,
+          "anguloGraus": 0,
+          "deslocamento": {
+            "x": 0,
+            "y": 7.5
+          },
+          "trocas": [
+            {
+              "em": 0,
+              "comprimento": 25,
+              "deslocamento": {
+                "x": 0,
+                "y": 7.5
+              },
+              "semPonta": true
+            }
+          ]
+        },
+        "suor": {
+          "semente": "suor-teo-lab-e",
+          "intensidade": [
+            {
+              "em": 0,
+              "valor": 0.6
+            }
+          ],
+          "porSegundo": 10,
+          "vidaSegundos": {
+            "min": 0.35,
+            "max": 0.55
+          },
+          "raioPx": {
+            "min": 10,
+            "max": 16
+          },
+          "paraTrasPx": {
+            "min": 180,
+            "max": 380
+          },
+          "paraCimaPx": {
+            "min": 140,
+            "max": 300
+          },
+          "gravidadePx": 1600,
+          "giroGraus": {
+            "min": 60,
+            "max": 220
+          },
+          "espessuraPx": 4
+        },
+        "poses": [
+          {
+            "em": 0,
+            "pose": "neutro"
+          }
+        ],
+        "caminhadas": [
+          {
+            "inicio": -10,
+            "fim": -9,
+            "deX": 610,
+            "paraX": 610,
+            "rampaSegundos": 0.1
+          },
+          {
+            "inicio": -0.2,
+            "fim": 2.6,
+            "deX": 610,
+            "paraX": 2250,
+            "rampaSegundos": 0.2
+          }
+        ],
+        "rosto": {
+          "trocaSegundos": 0.12,
+          "piscar": {},
+          "expressoes": [
+            {
+              "em": 0,
+              "olhos": "arregalado",
+              "sobrancelhas": "preocupadas",
+              "boca": "aberta"
+            }
+          ],
+          "olhar": {
+            "cabecaSegue": 0.6,
+            "atrasoCabecaSegundos": 0.12,
+            "inicial": {
+              "x": 0.95,
+              "y": 0
+            },
+            "chaves": []
+          }
+        }
+      },
+      "sons": [
+        {
+          "em": 0.6,
+          "nome": "passos-pesados",
+          "nota": "os segurancas entram na sala de controle e correm"
+        }
+      ]
+    },
+    {
+      "id": "cam-corredor-1",
+      "cenario": "vigilancia",
+      "duracaoSegundos": 3.0,
+      "camera": {
+        "de": {
+          "x": 540,
+          "y": 960,
+          "zoom": 1
+        },
+        "deriva": {
+          "amplitudePx": 1.5,
+          "grausMax": 0.03,
+          "cicloSegundos": 8
+        }
+      },
+      "vigilancia": {
+        "semente": "cam04",
+        "nome": "CAM 04",
+        "local": "CORREDOR B - LAB 3",
+        "data": "14-11-2026",
+        "relogio": "03:14:07",
+        "quadrosPorSegundo": 10,
+        "chiadoQuadros": 2,
+        "escurecer": 0.1,
+        "linhas": {
+          "espacoPx": 6,
+          "alturaPx": 2,
+          "opacidade": 0.16
+        },
+        "granulado": {
+          "pontos": 260,
+          "opacidade": 0.35
+        },
+        "vinheta": 0.75,
+        "faixa": {
+          "alturaPx": 240,
+          "opacidade": 0.05,
+          "cicloSegundos": 2.4
+        },
+        "cantosPx": 70,
+        "textoPx": 66
+      },
+      "corredor": {
+        "semente": "corredor-cam04",
+        "camera": {
+          "x": 6.5,
+          "z": 0.2,
+          "olhoM": 2.75,
+          "yawGraus": -60,
+          "pitchGraus": -38,
+          "focoPx": 720,
+          "centro": {
+            "x": 560,
+            "y": 960
+          }
+        },
+        "xMin": -14,
+        "xMax": 20,
+        "larguraM": 2.6,
+        "alturaM": 2.9,
+        "ladrilhoM": 0.6,
+        "rodapeM": 0.12,
+        "luminarias": [
+          {
+            "x": -12,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": -9,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": -6,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": -3,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 0,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 3,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 6,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 9,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 12,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 15,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 18,
+            "comprimentoM": 1.2
+          }
+        ],
+        "traco": {
+          "pressao": {
+            "espessura": 5,
+            "pontas": 0.4,
+            "variacao": 0.15
+          },
+          "irregularidade": {
+            "amplitude": 1.2,
+            "ondaPx": 70
+          }
+        },
+        "tracoLeve": {
+          "pressao": {
+            "espessura": 3,
+            "pontas": 0.4,
+            "variacao": 0.15
+          },
+          "irregularidade": {
+            "amplitude": 1,
+            "ondaPx": 60
+          }
+        },
+        "portas": [
+          {
+            "x": 1.5,
+            "larguraM": 1.0,
+            "alturaM": 2.1,
+            "dobradica": "esquerda",
+            "placa": "LAB 3",
+            "movimentos": [
+              {
+                "em": 0.08,
+                "graus": 100,
+                "segundos": 0.14,
+                "tranco": 0.12
+              }
+            ]
+          },
+          {
+            "x": -3.5,
+            "larguraM": 1.0,
+            "alturaM": 2.1,
+            "dobradica": "direita",
+            "placa": "LAB 2"
+          }
+        ],
+        "extintores": [
+          {
+            "x": 4.0
+          }
+        ],
+        "placas": [
+          {
+            "x": -1.4,
+            "alturaM": 2.35,
+            "larguraM": 0.9,
+            "alturaPlacaM": 0.26,
+            "texto": "SAÍDA",
+            "seta": -1
+          }
+        ],
+        "lixeiras": [
+          {
+            "x": -0.6
+          }
+        ]
+      },
+      "teoAlturaM": 1.75,
+      "escalaPerseguidor": 1.25,
+      "sombraNoChao": {
+        "raioM": 0.35
+      },
+      "teo": {
+        "semente": "teo",
+        "acompanhamentoSegundos": 0.07,
+        "cabelo": {
+          "atrasoQuadros": 3,
+          "mola": "solta",
+          "ganhoRotacao": 1.4,
+          "susto": {
+            "graus": 9,
+            "esticar": 0.22,
+            "frequencia": 3,
+            "amortecimento": 4
+          },
+          "quique": {
+            "graus": 7,
+            "esticar": 0.3
+          }
+        },
+        "idle": {
+          "respiracao": {
+            "amplitudePx": 2,
+            "cicloSegundos": 3.6
+          },
+          "balanco": {
+            "graus": 0.6,
+            "cicloSegundos": 4
+          }
+        },
+        "deformacao": {
+          "limite": 0.08,
+          "frequencia": 2.4,
+          "amortecimento": 5
+        },
+        "marcha": {
+          "andar": {
+            "velocidade": 160,
+            "passoPx": 70,
+            "levantarPx": 16,
+            "bracosGraus": 20,
+            "troncoGraus": 4,
+            "quiquePx": 5,
+            "quadrilPx": 5,
+            "dobraCotoveloGraus": 20,
+            "cabecaBalancoGraus": 1,
+            "achatar": 0,
+            "cabeloGraus": 4
+          },
+          "correr": {
+            "velocidade": 420,
+            "passoPx": 125,
+            "levantarPx": 42,
+            "bracosGraus": 42,
+            "troncoGraus": 11,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "dobraCotoveloGraus": 80,
+            "cabecaBalancoGraus": 2.5,
+            "achatar": 0.015,
+            "cabeloGraus": 12
+          },
+          "virar": 0.9,
+          "olharX": 0.9,
+          "molaRosto": "elastica",
+          "fluido": {
+            "fps": 30,
+            "quadrosPorPasso": {
+              "andar": 15,
+              "correr": 10
+            },
+            "apoio": {
+              "andar": 0.6,
+              "correr": 0.36
+            },
+            "chutePx": {
+              "andar": 4,
+              "correr": 45
+            },
+            "alcancePx": {
+              "andar": 8,
+              "correr": 40
+            },
+            "afundarPx": {
+              "andar": 2,
+              "correr": 6
+            },
+            "vooPx": 8,
+            "levantarPx": {
+              "andar": 18,
+              "correr": 60
+            },
+            "picoBalanco": {
+              "andar": 0.5,
+              "correr": 0.35
+            },
+            "cabeca": {
+              "graus": 1.5,
+              "atrasoPasso": 0.15
+            }
+          }
+        },
+        "molaAcompanhamento": "pesada",
+        "lapisNaMao": {
+          "em": 0,
+          "comprimento": 25,
+          "escala": 0.5,
+          "anguloGraus": 0,
+          "deslocamento": {
+            "x": 0,
+            "y": 7.5
+          },
+          "trocas": [
+            {
+              "em": 0,
+              "comprimento": 25,
+              "deslocamento": {
+                "x": 0,
+                "y": 7.5
+              },
+              "semPonta": true
+            }
+          ]
+        },
+        "trajeto": {
+          "pontos": [
+            {
+              "x": 2.0,
+              "z": 2.95
+            },
+            {
+              "x": 2.1,
+              "z": 1.7
+            },
+            {
+              "x": 14,
+              "z": 1.2
+            }
+          ],
+          "raioM": 0.7
+        },
+        "poses": [
+          {
+            "em": 0,
+            "pose": "neutro"
+          }
+        ],
+        "caminhadas": [
+          {
+            "inicio": 0.1,
+            "fim": 3.1,
+            "deX": 0,
+            "paraX": 9.0,
+            "rampaSegundos": 0.15
+          }
+        ],
+        "suor": {
+          "semente": "suor-teo-cam04",
+          "intensidade": [
+            {
+              "em": 0,
+              "valor": 0.6
+            }
+          ],
+          "porSegundo": 10,
+          "vidaSegundos": {
+            "min": 0.35,
+            "max": 0.55
+          },
+          "raioPx": {
+            "min": 10,
+            "max": 16
+          },
+          "paraTrasPx": {
+            "min": 180,
+            "max": 380
+          },
+          "paraCimaPx": {
+            "min": 140,
+            "max": 300
+          },
+          "gravidadePx": 1600,
+          "giroGraus": {
+            "min": 60,
+            "max": 220
+          },
+          "espessuraPx": 4
+        },
+        "rosto": {
+          "trocaSegundos": 0.12,
+          "piscar": {},
+          "expressoes": [
+            {
+              "em": 0,
+              "olhos": "arregalado",
+              "sobrancelhas": "preocupadas",
+              "boca": "aberta"
+            }
+          ],
+          "olhar": {
+            "cabecaSegue": 0.6,
+            "atrasoCabecaSegundos": 0.12,
+            "inicial": {
+              "x": 0.95,
+              "y": 0
+            },
+            "chaves": []
+          }
+        }
+      },
+      "perseguidores": [
+        {
+          "semente": "seguranca-1",
+          "trajeto": {
+            "pontos": [
+              {
+                "x": 1.95,
+                "z": 3.0
+              },
+              {
+                "x": 2.05,
+                "z": 2.3
+              },
+              {
+                "x": 14,
+                "z": 2.2
+              }
+            ],
+            "raioM": 0.7
+          },
+          "caminhadas": [
+            {
+              "inicio": 0.75,
+              "fim": 3.3,
+              "deX": 0,
+              "paraX": 8.4,
+              "rampaSegundos": 0.2,
+              "passoPx": 90,
+              "levantarPx": 30,
+              "bracosGraus": 30,
+              "troncoGraus": 10,
+              "quiquePx": 10,
+              "quadrilPx": 0
+            }
+          ],
+          "viradas": [
+            {
+              "em": 0,
+              "para": 1,
+              "segundos": 0.01
+            }
+          ],
+          "tremores": [
+            {
+              "de": 1.1,
+              "ate": 1.95,
+              "px": 5
+            }
+          ]
+        },
+        {
+          "semente": "seguranca-2",
+          "trajeto": {
+            "pontos": [
+              {
+                "x": 2.05,
+                "z": 3.0
+              },
+              {
+                "x": 2.1,
+                "z": 1.4
+              },
+              {
+                "x": 14,
+                "z": 0.95
+              }
+            ],
+            "raioM": 0.7
+          },
+          "caminhadas": [
+            {
+              "inicio": 1.1,
+              "fim": 3.5,
+              "deX": 0,
+              "paraX": 7.8,
+              "rampaSegundos": 0.2,
+              "passoPx": 90,
+              "levantarPx": 30,
+              "bracosGraus": 30,
+              "troncoGraus": 10,
+              "quiquePx": 10,
+              "quadrilPx": 0
+            }
+          ],
+          "viradas": [
+            {
+              "em": 0,
+              "para": 1,
+              "segundos": 0.01
+            }
+          ]
+        }
+      ],
+      "baloes": [
+        {
+          "semente": "balao-peguem",
+          "em": 1.1,
+          "ate": 2.2,
+          "texto": "PEGUEM ELE!",
+          "x": 390,
+          "y": 420,
+          "largura": 520,
+          "altura": 240,
+          "fontePx": 108,
+          "anguloGraus": -6,
+          "traco": {
+            "pressao": {
+              "espessura": 7,
+              "pontas": 0.3,
+              "variacao": 0.15
+            },
+            "irregularidade": {
+              "amplitude": 2,
+              "ondaPx": 60
+            }
+          },
+          "quem": 0,
+          "alcanceRabicho": 0.75
+        }
+      ],
+      "sons": [
+        {
+          "em": 0,
+          "nome": "chiado-camera",
+          "nota": "troca de sinal da camera de vigilancia (2 quadros)"
+        },
+        {
+          "em": 0.08,
+          "nome": "porta-batendo",
+          "nota": "a porta do LAB 3 abre de supetao e bate na parede"
+        },
+        {
+          "em": 0.1,
+          "nome": "passos-correndo",
+          "nota": "o Teo correndo no corredor"
+        },
+        {
+          "em": 0.75,
+          "nome": "passos-pesados",
+          "nota": "os dois segurancas saem da mesma porta correndo"
+        },
+        {
+          "em": 1.1,
+          "nome": "grito-peguem-ele",
+          "nota": "o da frente grita PEGUEM ELE! (balao de HQ)"
+        }
+      ]
+    },
+    {
+      "id": "cam-corredor-2",
+      "cenario": "vigilancia",
+      "duracaoSegundos": 4.7,
+      "camera": {
+        "de": {
+          "x": 540,
+          "y": 960,
+          "zoom": 1
+        },
+        "deriva": {
+          "amplitudePx": 1.5,
+          "grausMax": 0.03,
+          "cicloSegundos": 8
+        }
+      },
+      "vigilancia": {
+        "semente": "cam07",
+        "nome": "CAM 07",
+        "local": "CORREDOR C - CRUZAMENTO",
+        "data": "14-11-2026",
+        "relogio": "03:14:10",
+        "quadrosPorSegundo": 10,
+        "chiadoQuadros": 2,
+        "escurecer": 0.1,
+        "linhas": {
+          "espacoPx": 6,
+          "alturaPx": 2,
+          "opacidade": 0.16
+        },
+        "granulado": {
+          "pontos": 260,
+          "opacidade": 0.35
+        },
+        "vinheta": 0.75,
+        "faixa": {
+          "alturaPx": 240,
+          "opacidade": 0.05,
+          "cicloSegundos": 2.4
+        },
+        "cantosPx": 70,
+        "textoPx": 66
+      },
+      "corredor": {
+        "semente": "corredor-cam07",
+        "camera": {
+          "x": 4.4,
+          "z": 0.1,
+          "olhoM": 2.8,
+          "yawGraus": 15,
+          "pitchGraus": -26,
+          "focoPx": 600,
+          "centro": {
+            "x": 540,
+            "y": 820
+          }
+        },
+        "xMin": -14,
+        "xMax": 20,
+        "larguraM": 3.0,
+        "alturaM": 2.9,
+        "ladrilhoM": 0.6,
+        "rodapeM": 0.12,
+        "luminarias": [
+          {
+            "x": -12,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": -9,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": -6,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": -3,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 0,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 3,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 6,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 9,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 12,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 15,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 18,
+            "comprimentoM": 1.2
+          }
+        ],
+        "traco": {
+          "pressao": {
+            "espessura": 5,
+            "pontas": 0.4,
+            "variacao": 0.15
+          },
+          "irregularidade": {
+            "amplitude": 1.2,
+            "ondaPx": 70
+          }
+        },
+        "tracoLeve": {
+          "pressao": {
+            "espessura": 3,
+            "pontas": 0.4,
+            "variacao": 0.15
+          },
+          "irregularidade": {
+            "amplitude": 1,
+            "ondaPx": 60
+          }
+        },
+        "aberturas": [
+          {
+            "x0": 4.3,
+            "x1": 6.1,
+            "fundoM": 8
+          }
+        ],
+        "portas": [
+          {
+            "x": 1.0,
+            "larguraM": 1.0,
+            "alturaM": 2.1,
+            "dobradica": "direita",
+            "placa": "DEP."
+          }
+        ],
+        "placas": [
+          {
+            "x": 7.2,
+            "alturaM": 2.3,
+            "larguraM": 1.3,
+            "alturaPlacaM": 0.26,
+            "texto": "VESTIÁRIO",
+            "seta": 1
+          }
+        ],
+        "extintores": [
+          {
+            "x": 3.2
+          }
+        ]
+      },
+      "teoAlturaM": 1.75,
+      "escalaPerseguidor": 1.25,
+      "sombraNoChao": {
+        "raioM": 0.35
+      },
+      "teo": {
+        "semente": "teo",
+        "acompanhamentoSegundos": 0.07,
+        "cabelo": {
+          "atrasoQuadros": 3,
+          "mola": "solta",
+          "ganhoRotacao": 1.4,
+          "susto": {
+            "graus": 9,
+            "esticar": 0.22,
+            "frequencia": 3,
+            "amortecimento": 4
+          },
+          "quique": {
+            "graus": 7,
+            "esticar": 0.3
+          }
+        },
+        "idle": {
+          "respiracao": {
+            "amplitudePx": 2,
+            "cicloSegundos": 3.6
+          },
+          "balanco": {
+            "graus": 0.6,
+            "cicloSegundos": 4
+          }
+        },
+        "deformacao": {
+          "limite": 0.08,
+          "frequencia": 2.4,
+          "amortecimento": 5
+        },
+        "marcha": {
+          "andar": {
+            "velocidade": 160,
+            "passoPx": 70,
+            "levantarPx": 16,
+            "bracosGraus": 20,
+            "troncoGraus": 4,
+            "quiquePx": 5,
+            "quadrilPx": 5,
+            "dobraCotoveloGraus": 20,
+            "cabecaBalancoGraus": 1,
+            "achatar": 0,
+            "cabeloGraus": 4
+          },
+          "correr": {
+            "velocidade": 420,
+            "passoPx": 125,
+            "levantarPx": 42,
+            "bracosGraus": 42,
+            "troncoGraus": 11,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "dobraCotoveloGraus": 80,
+            "cabecaBalancoGraus": 2.5,
+            "achatar": 0.015,
+            "cabeloGraus": 12
+          },
+          "virar": 0.9,
+          "olharX": 0.9,
+          "molaRosto": "elastica",
+          "fluido": {
+            "fps": 30,
+            "quadrosPorPasso": {
+              "andar": 15,
+              "correr": 10
+            },
+            "apoio": {
+              "andar": 0.6,
+              "correr": 0.36
+            },
+            "chutePx": {
+              "andar": 4,
+              "correr": 45
+            },
+            "alcancePx": {
+              "andar": 8,
+              "correr": 40
+            },
+            "afundarPx": {
+              "andar": 2,
+              "correr": 6
+            },
+            "vooPx": 8,
+            "levantarPx": {
+              "andar": 18,
+              "correr": 60
+            },
+            "picoBalanco": {
+              "andar": 0.5,
+              "correr": 0.35
+            },
+            "cabeca": {
+              "graus": 1.5,
+              "atrasoPasso": 0.15
+            }
+          }
+        },
+        "molaAcompanhamento": "pesada",
+        "lapisNaMao": {
+          "em": 0,
+          "comprimento": 25,
+          "escala": 0.5,
+          "anguloGraus": 0,
+          "deslocamento": {
+            "x": 0,
+            "y": 7.5
+          },
+          "trocas": [
+            {
+              "em": 0,
+              "comprimento": 25,
+              "deslocamento": {
+                "x": 0,
+                "y": 7.5
+              },
+              "semPonta": true
+            }
+          ]
+        },
+        "trajeto": {
+          "pontos": [
+            {
+              "x": -4.0,
+              "z": 1.95
+            },
+            {
+              "x": 16,
+              "z": 2.0
+            }
+          ],
+          "raioM": 0.5
+        },
+        "poses": [
+          {
+            "em": 0,
+            "pose": "neutro"
+          }
+        ],
+        "caminhadas": [
+          {
+            "inicio": -1,
+            "fim": 6.0,
+            "deX": 0,
+            "paraX": 19.0,
+            "rampaSegundos": 0.15
+          }
+        ],
+        "suor": {
+          "semente": "suor-teo-cam07",
+          "intensidade": [
+            {
+              "em": 0,
+              "valor": 0.9
+            }
+          ],
+          "porSegundo": 10,
+          "vidaSegundos": {
+            "min": 0.35,
+            "max": 0.55
+          },
+          "raioPx": {
+            "min": 10,
+            "max": 16
+          },
+          "paraTrasPx": {
+            "min": 180,
+            "max": 380
+          },
+          "paraCimaPx": {
+            "min": 140,
+            "max": 300
+          },
+          "gravidadePx": 1600,
+          "giroGraus": {
+            "min": 60,
+            "max": 220
+          },
+          "espessuraPx": 4
+        },
+        "rosto": {
+          "trocaSegundos": 0.12,
+          "piscar": {},
+          "expressoes": [
+            {
+              "em": 0,
+              "olhos": "arregalado",
+              "sobrancelhas": "preocupadas",
+              "boca": "aberta"
+            }
+          ],
+          "olhar": {
+            "cabecaSegue": 0.6,
+            "atrasoCabecaSegundos": 0.12,
+            "inicial": {
+              "x": 0.95,
+              "y": 0
+            },
+            "chaves": [
+              {
+                "em": 2.95,
+                "x": -1,
+                "y": 0
+              },
+              {
+                "em": 3.4,
+                "x": 0.95,
+                "y": 0
+              }
+            ]
+          }
+        }
+      },
+      "perseguidores": [
+        {
+          "semente": "seguranca-1",
+          "trajeto": {
+            "pontos": [
+              {
+                "x": -6.2,
+                "z": 0.9
+              },
+              {
+                "x": 3.4,
+                "z": 0.9
+              },
+              {
+                "x": 4.55,
+                "z": 1.25
+              }
+            ],
+            "raioM": 0.4
+          },
+          "caminhadas": [
+            {
+              "inicio": -1,
+              "fim": 3.17,
+              "deX": 0,
+              "paraX": 10.8,
+              "rampaSegundos": 0.03,
+              "passoPx": 90,
+              "levantarPx": 30,
+              "bracosGraus": 30,
+              "troncoGraus": 10,
+              "quiquePx": 10,
+              "quadrilPx": 0
+            },
+            {
+              "inicio": 3.25,
+              "fim": 3.45,
+              "deX": 10.8,
+              "paraX": 10.6,
+              "rampaSegundos": 0.05,
+              "passoPx": 90,
+              "levantarPx": 30,
+              "bracosGraus": 30,
+              "troncoGraus": 10,
+              "quiquePx": 10,
+              "quadrilPx": 0
+            }
+          ],
+          "viradas": [
+            {
+              "em": 0,
+              "para": 1,
+              "segundos": 0.01
+            },
+            {
+              "em": 3.45,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 3.57,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 3.69,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 3.81,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 3.93,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.05,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.17,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.29,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.41,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.53,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.65,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.77,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.89,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.01,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.13,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.25,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.37,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.49,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.61,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.73,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.85,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.97,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.09,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.21,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.33,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.45,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.57,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.69,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.81,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.93,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.05,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.17,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.29,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.41,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.53,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.65,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.77,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.89,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.01,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.13,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.25,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.37,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.49,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.61,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.73,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.85,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.97,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 9.09,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 9.21,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 9.33,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 9.45,
+              "para": 0,
+              "segundos": 0.1
+            }
+          ],
+          "freadas": [
+            {
+              "em": 3.12,
+              "segundos": 0.18,
+              "lado": -1,
+              "troncoGraus": 10,
+              "pePx": 50
+            }
+          ],
+          "chapeuVoa": {
+            "em": 3.12,
+            "dx": 420,
+            "alturaPx": 420,
+            "segundos": 0.9,
+            "voltas": 1.5,
+            "chaoDy": 24
+          },
+          "sentar": {
+            "lado": 1,
+            "chaves": [
+              {
+                "em": 3.28,
+                "valor": 1,
+                "segundos": 0.13
+              }
+            ],
+            "pouso": {
+              "limite": 0.18,
+              "frequencia": 3,
+              "amortecimento": 6
+            }
+          },
+          "tonto": [
+            {
+              "de": 3.45,
+              "ate": 10,
+              "escala": 1.8
+            }
+          ]
+        },
+        {
+          "semente": "seguranca-2",
+          "trajeto": {
+            "pontos": [
+              {
+                "x": -6.6,
+                "z": 2.25
+              },
+              {
+                "x": 3.4,
+                "z": 2.25
+              },
+              {
+                "x": 4.35,
+                "z": 2.05
+              }
+            ],
+            "raioM": 0.4
+          },
+          "caminhadas": [
+            {
+              "inicio": -1,
+              "fim": 3.17,
+              "deX": 0,
+              "paraX": 10.97,
+              "rampaSegundos": 0.03,
+              "passoPx": 90,
+              "levantarPx": 30,
+              "bracosGraus": 30,
+              "troncoGraus": 10,
+              "quiquePx": 10,
+              "quadrilPx": 0
+            },
+            {
+              "inicio": 3.25,
+              "fim": 3.45,
+              "deX": 10.97,
+              "paraX": 9.65,
+              "rampaSegundos": 0.05,
+              "passoPx": 90,
+              "levantarPx": 30,
+              "bracosGraus": 30,
+              "troncoGraus": 10,
+              "quiquePx": 10,
+              "quadrilPx": 0
+            }
+          ],
+          "viradas": [
+            {
+              "em": 0,
+              "para": 1,
+              "segundos": 0.01
+            },
+            {
+              "em": 3.5,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 3.62,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 3.74,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 3.86,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 3.98,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.1,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.22,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.34,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.46,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.58,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.7,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.82,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.94,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.06,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.18,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.3,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.42,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.54,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.66,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.78,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.9,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.02,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.14,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.26,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.38,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.5,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.62,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.74,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.86,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.98,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.1,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.22,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.34,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.46,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.58,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.7,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.82,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.94,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.06,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.18,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.3,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.42,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.54,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.66,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.78,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.9,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 9.02,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 9.14,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 9.26,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 9.38,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 9.5,
+              "para": 0,
+              "segundos": 0.1
+            }
+          ],
+          "freadas": [
+            {
+              "em": 3.12,
+              "segundos": 0.18,
+              "lado": 1,
+              "troncoGraus": 16,
+              "pePx": 50
+            }
+          ],
+          "sentar": {
+            "lado": -1,
+            "chaves": [
+              {
+                "em": 3.28,
+                "valor": 1,
+                "segundos": 0.13
+              }
+            ],
+            "pouso": {
+              "limite": 0.18,
+              "frequencia": 3,
+              "amortecimento": 6
+            }
+          },
+          "tonto": [
+            {
+              "de": 3.5,
+              "ate": 10,
+              "escala": 1.8
+            }
+          ]
+        },
+        {
+          "semente": "seguranca-3",
+          "trajeto": {
+            "pontos": [
+              {
+                "x": 5.2,
+                "z": 10.5
+              },
+              {
+                "x": 5.15,
+                "z": 1.7
+              }
+            ],
+            "raioM": 0.3
+          },
+          "caminhadas": [
+            {
+              "inicio": 0.4,
+              "fim": 3.17,
+              "deX": 0,
+              "paraX": 8.8,
+              "rampaSegundos": 0.03,
+              "passoPx": 40,
+              "levantarPx": 45,
+              "bracosGraus": 25,
+              "troncoGraus": 0,
+              "quiquePx": 14,
+              "quadrilPx": 0
+            },
+            {
+              "inicio": 3.25,
+              "fim": 3.45,
+              "deX": 8.8,
+              "paraX": 7.9,
+              "rampaSegundos": 0.05,
+              "passoPx": 90,
+              "levantarPx": 30,
+              "bracosGraus": 30,
+              "troncoGraus": 10,
+              "quiquePx": 10,
+              "quadrilPx": 0
+            }
+          ],
+          "viradas": [
+            {
+              "em": 0,
+              "para": 0,
+              "segundos": 0.01
+            },
+            {
+              "em": 3.45,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 3.57,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 3.69,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 3.81,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 3.93,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.05,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.17,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.29,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.41,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.53,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.65,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.77,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 4.89,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.01,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.13,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.25,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.37,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.49,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.61,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.73,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.85,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 5.97,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.09,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.21,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.33,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.45,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.57,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.69,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.81,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 6.93,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.05,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.17,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.29,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.41,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.53,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.65,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.77,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 7.89,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.01,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.13,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.25,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.37,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.49,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.61,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.73,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.85,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 8.97,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 9.09,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 9.21,
+              "para": 0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 9.33,
+              "para": -0.7,
+              "segundos": 0.08
+            },
+            {
+              "em": 9.45,
+              "para": 0,
+              "segundos": 0.1
+            }
+          ],
+          "freadas": [
+            {
+              "em": 3.12,
+              "segundos": 0.18,
+              "lado": -1,
+              "troncoGraus": 16,
+              "pePx": 40
+            }
+          ],
+          "sentar": {
+            "lado": 1,
+            "chaves": [
+              {
+                "em": 3.28,
+                "valor": 1,
+                "segundos": 0.13
+              }
+            ],
+            "pouso": {
+              "limite": 0.18,
+              "frequencia": 3,
+              "amortecimento": 6
+            }
+          },
+          "tonto": [
+            {
+              "de": 3.45,
+              "ate": 10,
+              "escala": 1.8
+            }
+          ]
+        }
+      ],
+      "impacto": {
+        "em": 3.25,
+        "congelaSegundos": 0.2,
+        "tremida": {
+          "segundos": 0.45,
+          "amplitudePx": 26,
+          "grausMax": 1.2,
+          "passoSegundos": 0.06666666666666667,
+          "soco": 0.05
+        },
+        "semente": "impacto-cam07"
+      },
+      "bam": {
+        "em": 3.25,
+        "duracao": 0.75,
+        "x": 290,
+        "y": 470,
+        "escala": 0.4,
+        "semente": "toin-cam07",
+        "texto": "TÓIN!",
+        "anguloGraus": -7
+      },
+      "baloes": [
+        {
+          "semente": "balao-ai",
+          "em": 3.75,
+          "ate": 4.3,
+          "texto": "AI...",
+          "x": 780,
+          "y": 600,
+          "largura": 420,
+          "altura": 250,
+          "fontePx": 145,
+          "anguloGraus": 4,
+          "traco": {
+            "pressao": {
+              "espessura": 7,
+              "pontas": 0.3,
+              "variacao": 0.15
+            },
+            "irregularidade": {
+              "amplitude": 2,
+              "ondaPx": 60
+            }
+          },
+          "quem": 2,
+          "alcanceRabicho": 0.7
+        }
+      ],
+      "paineis": [
+        {
+          "semente": "painel-teo",
+          "em": 0.1,
+          "ate": 1.4,
+          "entradaSegundos": 0.3,
+          "saidaSegundos": 0.3,
+          "lado": -1,
+          "anguloGraus": -8,
+          "centro": {
+            "x": 540,
+            "y": 560
+          },
+          "larguraPx": 1600,
+          "alturaPx": 480,
+          "bordaPx": 18,
+          "linhas": {
+            "quantas": 34,
+            "velocidadePx": 2600,
+            "espessuraPx": [
+              3,
+              10
+            ],
+            "comprimentoPx": [
+              120,
+              520
+            ]
+          },
+          "corridaPxPorSegundo": 750,
+          "sentido": 1,
+          "atores": [
+            {
+              "tipo": "teo",
+              "x": -40,
+              "y": 650,
+              "escala": 1.25,
+              "suor": 1,
+              "rosto": {
+                "olhos": "arregalado",
+                "sobrancelhas": "preocupadas",
+                "boca": "ofegante",
+                "olharX": 0.9
+              }
+            }
+          ]
+        },
+        {
+          "semente": "painel-segurancas",
+          "em": 0.3,
+          "ate": 1.6,
+          "entradaSegundos": 0.3,
+          "saidaSegundos": 0.3,
+          "lado": 1,
+          "anguloGraus": 7,
+          "centro": {
+            "x": 540,
+            "y": 1560
+          },
+          "larguraPx": 1600,
+          "alturaPx": 480,
+          "bordaPx": 18,
+          "linhas": {
+            "quantas": 34,
+            "velocidadePx": 2600,
+            "espessuraPx": [
+              3,
+              10
+            ],
+            "comprimentoPx": [
+              120,
+              520
+            ]
+          },
+          "corridaPxPorSegundo": 750,
+          "sentido": 1,
+          "atores": [
+            {
+              "tipo": "perseguidor",
+              "indice": 1,
+              "x": -230,
+              "y": 215,
+              "escala": 0.82
+            },
+            {
+              "tipo": "perseguidor",
+              "indice": 0,
+              "x": 110,
+              "y": 230,
+              "escala": 0.85
+            }
+          ]
+        }
+      ],
+      "sons": [
+        {
+          "em": 0,
+          "nome": "chiado-camera",
+          "nota": "troca de sinal (CAM 07)"
+        },
+        {
+          "em": 0.1,
+          "nome": "whoosh-painel",
+          "nota": "o painel do Teo entra deslizando (e o dos segurancas logo atras, 0,3 s)"
+        },
+        {
+          "em": 1.6,
+          "nome": "passos-correndo",
+          "nota": "o Teo vem correndo, os dois segurancas atras; um terceiro desce o corredor do fundo"
+        },
+        {
+          "em": 2.6,
+          "nome": "respiracao-ofegante",
+          "nota": "o Teo passa o cruzamento um instante antes"
+        },
+        {
+          "em": 3.25,
+          "nome": "toin",
+          "nota": "os tres se trombam no meio do cruzamento: TOIN! (a imagem congela e treme)"
+        },
+        {
+          "em": 3.28,
+          "nome": "queda-sentado",
+          "nota": "os tres caem sentados; o chapeu voa e cai"
+        },
+        {
+          "em": 3.75,
+          "nome": "gemido",
+          "nota": "AI... (tontos, estrelinhas)"
+        },
+        {
+          "em": 4.3,
+          "nome": "gemido-tonto",
+          "nota": "continuam sentados e tontos; o chapeu no chao; corte para a CAM 12"
+        }
+      ]
+    },
+    {
+      "id": "cam-armarios",
+      "cenario": "vigilancia",
+      "duracaoSegundos": 6.35,
+      "camera": {
+        "de": {
+          "x": 540,
+          "y": 960,
+          "zoom": 1
+        },
+        "deriva": {
+          "amplitudePx": 1.5,
+          "grausMax": 0.03,
+          "cicloSegundos": 8
+        }
+      },
+      "vigilancia": {
+        "semente": "cam12",
+        "nome": "CAM 12",
+        "local": "VESTIÁRIO",
+        "data": "14-11-2026",
+        "relogio": "03:14:16",
+        "quadrosPorSegundo": 10,
+        "chiadoQuadros": 2,
+        "escurecer": 0.1,
+        "linhas": {
+          "espacoPx": 6,
+          "alturaPx": 2,
+          "opacidade": 0.16
+        },
+        "granulado": {
+          "pontos": 260,
+          "opacidade": 0.35
+        },
+        "vinheta": 0.75,
+        "faixa": {
+          "alturaPx": 240,
+          "opacidade": 0.05,
+          "cicloSegundos": 2.4
+        },
+        "cantosPx": 70,
+        "textoPx": 66
+      },
+      "corredor": {
+        "semente": "corredor-cam12",
+        "camera": {
+          "x": 4.2,
+          "z": 0.2,
+          "olhoM": 2.75,
+          "yawGraus": -32,
+          "pitchGraus": -30,
+          "focoPx": 720,
+          "centro": {
+            "x": 540,
+            "y": 900
+          }
+        },
+        "xMin": -14,
+        "xMax": 20,
+        "larguraM": 2.4,
+        "alturaM": 2.9,
+        "ladrilhoM": 0.6,
+        "rodapeM": 0.12,
+        "luminarias": [
+          {
+            "x": -12,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": -9,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": -6,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": -3,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 0,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 3,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 6,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 9,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 12,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 15,
+            "comprimentoM": 1.2
+          },
+          {
+            "x": 18,
+            "comprimentoM": 1.2
+          }
+        ],
+        "traco": {
+          "pressao": {
+            "espessura": 5,
+            "pontas": 0.4,
+            "variacao": 0.15
+          },
+          "irregularidade": {
+            "amplitude": 1.2,
+            "ondaPx": 70
+          }
+        },
+        "tracoLeve": {
+          "pressao": {
+            "espessura": 3,
+            "pontas": 0.4,
+            "variacao": 0.15
+          },
+          "irregularidade": {
+            "amplitude": 1,
+            "ondaPx": 60
+          }
+        },
+        "armarios": {
+          "x": -1.6,
+          "quantos": 9,
+          "larguraM": 0.62,
+          "alturaM": 1.9,
+          "rodapeM": 0.1,
+          "numeroInicial": 21,
+          "cadeados": [
+            0,
+            2,
+            3,
+            7
+          ],
+          "abre": {
+            "indice": 6,
+            "dobradica": "esquerda",
+            "movimentos": [
+              {
+                "em": 1.75,
+                "graus": 85,
+                "segundos": 0.3
+              },
+              {
+                "em": 2.65,
+                "graus": 0,
+                "segundos": 0.3
+              }
+            ]
+          }
+        },
+        "placas": [
+          {
+            "x": 0.6,
+            "alturaM": 2.45,
+            "larguraM": 1.1,
+            "alturaPlacaM": 0.24,
+            "texto": "VESTIÁRIO"
+          }
+        ]
+      },
+      "teoAlturaM": 1.75,
+      "escalaPerseguidor": 1.25,
+      "sombraNoChao": {
+        "raioM": 0.35
+      },
+      "teo": {
+        "semente": "teo",
+        "acompanhamentoSegundos": 0.07,
+        "cabelo": {
+          "atrasoQuadros": 3,
+          "mola": "solta",
+          "ganhoRotacao": 1.4,
+          "susto": {
+            "graus": 9,
+            "esticar": 0.22,
+            "frequencia": 3,
+            "amortecimento": 4
+          },
+          "quique": {
+            "graus": 7,
+            "esticar": 0.3
+          }
+        },
+        "idle": {
+          "respiracao": {
+            "amplitudePx": 2,
+            "cicloSegundos": 3.6
+          },
+          "balanco": {
+            "graus": 0.6,
+            "cicloSegundos": 4
+          }
+        },
+        "deformacao": {
+          "limite": 0.08,
+          "frequencia": 2.4,
+          "amortecimento": 5
+        },
+        "marcha": {
+          "andar": {
+            "velocidade": 160,
+            "passoPx": 70,
+            "levantarPx": 16,
+            "bracosGraus": 20,
+            "troncoGraus": 4,
+            "quiquePx": 5,
+            "quadrilPx": 5,
+            "dobraCotoveloGraus": 20,
+            "cabecaBalancoGraus": 1,
+            "achatar": 0,
+            "cabeloGraus": 4
+          },
+          "correr": {
+            "velocidade": 420,
+            "passoPx": 125,
+            "levantarPx": 42,
+            "bracosGraus": 42,
+            "troncoGraus": 11,
+            "quiquePx": 12,
+            "quadrilPx": 6,
+            "dobraCotoveloGraus": 80,
+            "cabecaBalancoGraus": 2.5,
+            "achatar": 0.015,
+            "cabeloGraus": 12
+          },
+          "virar": 0.9,
+          "olharX": 0.9,
+          "molaRosto": "elastica",
+          "fluido": {
+            "fps": 30,
+            "quadrosPorPasso": {
+              "andar": 15,
+              "correr": 10
+            },
+            "apoio": {
+              "andar": 0.6,
+              "correr": 0.36
+            },
+            "chutePx": {
+              "andar": 4,
+              "correr": 45
+            },
+            "alcancePx": {
+              "andar": 8,
+              "correr": 40
+            },
+            "afundarPx": {
+              "andar": 2,
+              "correr": 6
+            },
+            "vooPx": 8,
+            "levantarPx": {
+              "andar": 18,
+              "correr": 60
+            },
+            "picoBalanco": {
+              "andar": 0.5,
+              "correr": 0.35
+            },
+            "cabeca": {
+              "graus": 1.5,
+              "atrasoPasso": 0.15
+            }
+          }
+        },
+        "molaAcompanhamento": "pesada",
+        "lapisNaMao": {
+          "em": 0,
+          "comprimento": 25,
+          "escala": 0.5,
+          "anguloGraus": 0,
+          "deslocamento": {
+            "x": 0,
+            "y": 7.5
+          },
+          "trocas": [
+            {
+              "em": 0,
+              "comprimento": 25,
+              "deslocamento": {
+                "x": 0,
+                "y": 7.5
+              },
+              "semPonta": true
+            }
+          ]
+        },
+        "trajeto": {
+          "pontos": [
+            {
+              "x": -1.6,
+              "z": 1.65
+            },
+            {
+              "x": 2.51,
+              "z": 2.0
+            },
+            {
+              "x": 2.4099999999999997,
+              "z": 2.95
+            }
+          ],
+          "raioM": 0.25
+        },
+        "poses": [
+          {
+            "em": 0,
+            "pose": "neutro"
+          },
+          {
+            "em": 1.6,
+            "pose": "tocaParede"
+          },
+          {
+            "em": 2.05,
+            "pose": "neutro"
+          }
+        ],
+        "caminhadas": [
+          {
+            "inicio": -0.3,
+            "fim": 1.4,
+            "deX": 0,
+            "paraX": 3.9,
+            "rampaSegundos": 0.3
+          },
+          {
+            "inicio": 2.1,
+            "fim": 2.65,
+            "deX": 3.9,
+            "paraX": 5.05,
+            "rampaSegundos": 0.15
+          }
+        ],
+        "deCostas": [
+          {
+            "de": 2.05,
+            "ate": 10
+          }
+        ],
+        "suor": {
+          "semente": "suor-teo-cam12",
+          "intensidade": [
+            {
+              "em": 0,
+              "valor": 0.7
+            }
+          ],
+          "porSegundo": 10,
+          "vidaSegundos": {
+            "min": 0.35,
+            "max": 0.55
+          },
+          "raioPx": {
+            "min": 10,
+            "max": 16
+          },
+          "paraTrasPx": {
+            "min": 180,
+            "max": 380
+          },
+          "paraCimaPx": {
+            "min": 140,
+            "max": 300
+          },
+          "gravidadePx": 1600,
+          "giroGraus": {
+            "min": 60,
+            "max": 220
+          },
+          "espessuraPx": 4
+        },
+        "rosto": {
+          "trocaSegundos": 0.12,
+          "piscar": {},
+          "expressoes": [
+            {
+              "em": 0,
+              "olhos": "arregalado",
+              "sobrancelhas": "preocupadas",
+              "boca": "aberta"
+            }
+          ],
+          "olhar": {
+            "cabecaSegue": 0.6,
+            "atrasoCabecaSegundos": 0.12,
+            "inicial": {
+              "x": 0.95,
+              "y": 0
+            },
+            "chaves": [
+              {
+                "em": 1.4,
+                "x": -1,
+                "y": 0
+              },
+              {
+                "em": 1.7,
+                "x": 0.6,
+                "y": -0.3
+              }
+            ]
+          }
+        }
+      },
+      "perseguidores": [
+        {
+          "semente": "seguranca-1",
+          "trajeto": {
+            "pontos": [
+              {
+                "x": -1.6,
+                "z": 1.15
+              },
+              {
+                "x": 14,
+                "z": 1.15
+              }
+            ],
+            "raioM": 0.5
+          },
+          "caminhadas": [
+            {
+              "inicio": 3.0,
+              "fim": 4.3,
+              "deX": 0,
+              "paraX": 5.6,
+              "rampaSegundos": 0.2,
+              "passoPx": 120,
+              "levantarPx": 30,
+              "bracosGraus": 30,
+              "troncoGraus": 10,
+              "quiquePx": 10,
+              "quadrilPx": 0
+            },
+            {
+              "inicio": 5.3,
+              "fim": 6.4,
+              "deX": 5.6,
+              "paraX": 9.6,
+              "rampaSegundos": 0.2,
+              "passoPx": 120,
+              "levantarPx": 30,
+              "bracosGraus": 30,
+              "troncoGraus": 10,
+              "quiquePx": 10,
+              "quadrilPx": 0
+            }
+          ],
+          "viradas": [
+            {
+              "em": 0,
+              "para": 1,
+              "segundos": 0.01
+            },
+            {
+              "em": 4.3,
+              "para": 1,
+              "segundos": 0.12
+            },
+            {
+              "em": 4.8,
+              "para": -1,
+              "segundos": 0.14
+            },
+            {
+              "em": 5.25,
+              "para": 1,
+              "segundos": 0.12
+            }
+          ],
+          "perfil": 1,
+          "chapeu": false
+        },
+        {
+          "semente": "seguranca-2",
+          "trajeto": {
+            "pontos": [
+              {
+                "x": -2.0,
+                "z": 0.7
+              },
+              {
+                "x": 14,
+                "z": 0.7
+              }
+            ],
+            "raioM": 0.5
+          },
+          "caminhadas": [
+            {
+              "inicio": 3.15,
+              "fim": 4.4,
+              "deX": 0,
+              "paraX": 5.2,
+              "rampaSegundos": 0.2,
+              "passoPx": 120,
+              "levantarPx": 30,
+              "bracosGraus": 30,
+              "troncoGraus": 10,
+              "quiquePx": 10,
+              "quadrilPx": 0
+            },
+            {
+              "inicio": 4.5,
+              "fim": 4.95,
+              "deX": 5.2,
+              "paraX": 4.45,
+              "rampaSegundos": 0.15,
+              "passoPx": 70,
+              "levantarPx": 14,
+              "bracosGraus": 12,
+              "troncoGraus": 3,
+              "quiquePx": 4,
+              "quadrilPx": 0
+            },
+            {
+              "inicio": 5.4,
+              "fim": 6.4,
+              "deX": 4.45,
+              "paraX": 8.8,
+              "rampaSegundos": 0.2,
+              "passoPx": 120,
+              "levantarPx": 30,
+              "bracosGraus": 30,
+              "troncoGraus": 10,
+              "quiquePx": 10,
+              "quadrilPx": 0
+            }
+          ],
+          "viradas": [
+            {
+              "em": 0,
+              "para": 1,
+              "segundos": 0.01
+            },
+            {
+              "em": 4.4,
+              "para": -1,
+              "segundos": 0.14
+            },
+            {
+              "em": 5.0,
+              "para": 1,
+              "segundos": 0.14
+            }
+          ],
+          "perfil": 1
+        },
+        {
+          "semente": "seguranca-3",
+          "trajeto": {
+            "pontos": [
+              {
+                "x": -2.4,
+                "z": 1.75
+              },
+              {
+                "x": 14,
+                "z": 1.75
+              }
+            ],
+            "raioM": 0.5
+          },
+          "caminhadas": [
+            {
+              "inicio": 3.3,
+              "fim": 4.45,
+              "deX": 0,
+              "paraX": 4.3,
+              "rampaSegundos": 0.2,
+              "passoPx": 120,
+              "levantarPx": 30,
+              "bracosGraus": 30,
+              "troncoGraus": 10,
+              "quiquePx": 10,
+              "quadrilPx": 0
+            },
+            {
+              "inicio": 5.45,
+              "fim": 6.4,
+              "deX": 4.3,
+              "paraX": 10.5,
+              "rampaSegundos": 0.2,
+              "passoPx": 120,
+              "levantarPx": 30,
+              "bracosGraus": 30,
+              "troncoGraus": 10,
+              "quiquePx": 10,
+              "quadrilPx": 0
+            }
+          ],
+          "viradas": [
+            {
+              "em": 0,
+              "para": 1,
+              "segundos": 0.01
+            },
+            {
+              "em": 4.5,
+              "para": 0,
+              "segundos": 0.2
+            },
+            {
+              "em": 4.75,
+              "para": -1,
+              "segundos": 0.16
+            },
+            {
+              "em": 5.4,
+              "para": 1,
+              "segundos": 0.12
+            }
+          ],
+          "perfil": 0.6
+        }
+      ],
+      "sons": [
+        {
+          "em": 0,
+          "nome": "chiado-camera",
+          "nota": "troca de sinal (CAM 12)"
+        },
+        {
+          "em": 0.1,
+          "nome": "passos-correndo",
+          "nota": "o Teo entra no vestiario"
+        },
+        {
+          "em": 1.75,
+          "nome": "armario-abre",
+          "nota": "porta de metal do armario rangendo"
+        },
+        {
+          "em": 2.9,
+          "nome": "armario-fecha",
+          "nota": "a porta fecha (clique baixinho)"
+        },
+        {
+          "em": 3.0,
+          "nome": "passos-pesados",
+          "nota": "os tres segurancas entram correndo"
+        },
+        {
+          "em": 4.3,
+          "nome": "silencio",
+          "nota": "eles param e procuram, cada um olhando para um lado; um volta dois passos"
+        },
+        {
+          "em": 5.3,
+          "nome": "passos-pesados",
+          "nota": "saem correndo pelo outro lado"
+        }
+      ]
+    },
+    {
+      "id": "armario",
+      "cenario": "armario",
+      "duracaoSegundos": 3.5,
+      "camera": {
+        "de": {
+          "x": 540,
+          "y": 900,
+          "zoom": 1
+        },
+        "para": {
+          "x": 540,
+          "y": 900,
+          "zoom": 1.07
+        },
+        "curva": "linear",
+        "deriva": {
+          "amplitudePx": 3,
+          "grausMax": 0.1,
+          "cicloSegundos": 6
+        }
+      },
+      "armario": {
+        "semente": "armario-teo",
+        "cabeca": {
+          "x": 540,
+          "y": 900,
+          "escala": 2.6
+        },
+        "expressoes": [
+          {
+            "em": 0,
+            "olhos": "arregalado",
+            "sobrancelhas": "preocupadas",
+            "boca": "ofegante"
+          },
+          {
+            "em": 0.55,
+            "boca": "tensa"
+          }
+        ],
+        "trocaSegundos": 0.12,
+        "olhar": {
+          "inicial": {
+            "x": 0,
+            "y": 0
+          },
+          "segundos": 0.18,
+          "chaves": [
+            {
+              "em": 0.85,
+              "x": -0.8,
+              "y": 0
+            },
+            {
+              "em": 1.35,
+              "x": 0.8,
+              "y": 0
+            },
+            {
+              "em": 2.3,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "piscadas": [
+          {
+            "em": 2.05,
+            "segundos": 0.16
+          }
+        ],
+        "respiracao": {
+          "cicloSegundos": 0.7,
+          "chaves": [
+            {
+              "em": 0,
+              "amplitudePx": 9
+            },
+            {
+              "em": 0.5,
+              "amplitudePx": 9
+            },
+            {
+              "em": 0.7,
+              "amplitudePx": 0
+            }
+          ]
+        },
+        "frestas": {
+          "primeiraY": 526,
+          "quantas": 9,
+          "espacoPx": 92,
+          "alturaPx": 24,
+          "inclinacaoGraus": 2
+        },
+        "sombras": [
+          {
+            "em": 0.75,
+            "segundos": 0.55,
+            "larguraPx": 520,
+            "sentido": 1,
+            "opacidade": 0.95
+          },
+          {
+            "em": 1.05,
+            "segundos": 0.55,
+            "larguraPx": 520,
+            "sentido": 1,
+            "opacidade": 0.95
+          },
+          {
+            "em": 1.4,
+            "segundos": 0.55,
+            "larguraPx": 520,
+            "sentido": 1,
+            "opacidade": 0.95
+          }
+        ],
+        "gotas": [
+          {
+            "em": 0.3,
+            "x": 78,
+            "y": -55,
+            "quedaPx": 120,
+            "segundos": 1.8,
+            "raioPx": 7
+          },
+          {
+            "em": 1.6,
+            "x": -82,
+            "y": -40,
+            "quedaPx": 110,
+            "segundos": 1.7,
+            "raioPx": 6
+          }
+        ]
+      },
+      "sons": [
+        {
+          "em": 0,
+          "nome": "respiracao-ofegante",
+          "nota": "ofegante, abafado dentro do armario"
+        },
+        {
+          "em": 0.6,
+          "nome": "prende-respiracao",
+          "nota": "ele prende o ar: silencio"
+        },
+        {
+          "em": 0.75,
+          "nome": "passos-pesados",
+          "nota": "os tres segurancas passam la fora (tres sombras nas frestas)"
+        },
+        {
+          "em": 2.6,
+          "nome": "silencio",
+          "nota": "so o zumbido da luz; corte para a vinheta"
+        }
+      ]
+    },
+    {
+      "id": "vinheta",
+      "cenario": "vinheta",
+      "ativa": true,
+      "duracaoSegundos": 4,
+      "camera": {
+        "de": {
+          "x": 540,
+          "y": 960,
+          "zoom": 1
+        },
+        "deriva": {
+          "amplitudePx": 3,
+          "grausMax": 0.1,
+          "cicloSegundos": 6
+        },
+        "semente": "camera-vinheta"
+      },
+      "vinheta": {
+        "semente": "vinheta",
+        "titulo": {
+          "fonte": "baloo2",
+          "x": 540,
+          "y": 960,
+          "larguraPx": 960,
+          "corpoMaxPx": 320,
+          "mao": {
+            "inclinacaoGraus": 4,
+            "deslocamentoPx": 7
+          },
+          "inicio": 0.25,
+          "intervaloSegundos": 0.17,
+          "mola": {
+            "damping": 9,
+            "stiffness": 200,
+            "mass": 0.6
+          },
+          "estalo": {
+            "intensidade": 0.25,
+            "frequencia": 3,
+            "amortecimento": 6
+          }
+        },
+        "tracinhos": {
+          "em": 1.7,
+          "intervaloSegundos": 0.07,
+          "angulosGraus": [
+            -135,
+            -90,
+            -45
+          ],
+          "centro": {
+            "x": 0,
+            "y": -0.78
+          },
+          "raio": 0.22,
+          "comprimento": 0.3,
+          "espessura": 0.07,
+          "mola": {
+            "damping": 8,
+            "stiffness": 260,
+            "mass": 0.5
+          }
+        },
+        "sublinhado": {
+          "abaixo": 0.34,
+          "sobraPx": -30,
+          "curvaPx": -18,
+          "espessuraMeioPx": 20,
+          "espessuraPontasPx": 6,
+          "risco": {
+            "inicio": 1.85,
+            "duracao": 0.4
+          }
+        },
+        "lapis": {
+          "comprimento": 25,
+          "escala": 1,
+          "anguloGraus": 24,
+          "balancoGraus": 3,
+          "entraDe": {
+            "x": 1180,
+            "y": 700
+          },
+          "saiPara": {
+            "x": -240,
+            "y": 1250
+          },
+          "entradaSegundos": 0.25,
+          "abaixo": 0.1,
+          "rabiscoPx": 14,
+          "levantarPx": 120,
+          "semPonta": true
+        },
+        "mostrarTeo": true,
+        "teo": {
+          "semente": "teo",
+          "escala": 1.2,
+          "acompanhamentoSegundos": 0.07,
+          "cabelo": {
+            "atrasoQuadros": 3,
+            "mola": "solta",
+            "ganhoRotacao": 1.4,
+            "susto": {
+              "graus": 9,
+              "esticar": 0.22,
+              "frequencia": 3,
+              "amortecimento": 4
+            },
+            "quique": {
+              "graus": 7,
+              "esticar": 0.3
+            }
+          },
+          "idle": {
+            "respiracao": {
+              "amplitudePx": 2,
+              "cicloSegundos": 3.6
+            },
+            "balanco": {
+              "graus": 0.6,
+              "cicloSegundos": 4
+            }
+          },
+          "deformacao": {
+            "limite": 0.08,
+            "frequencia": 2.4,
+            "amortecimento": 5
+          },
+          "marcha": {
+            "andar": {
+              "velocidade": 160,
+              "passoPx": 70,
+              "levantarPx": 16,
+              "bracosGraus": 20,
+              "troncoGraus": 4,
+              "quiquePx": 5,
+              "quadrilPx": 5,
+              "dobraCotoveloGraus": 20,
+              "cabecaBalancoGraus": 1,
+              "achatar": 0.02,
+              "cabeloGraus": 4
+            },
+            "correr": {
+              "velocidade": 420,
+              "passoPx": 125,
+              "levantarPx": 42,
+              "bracosGraus": 42,
+              "troncoGraus": 11,
+              "quiquePx": 12,
+              "quadrilPx": 6,
+              "dobraCotoveloGraus": 80,
+              "cabecaBalancoGraus": 2.5,
+              "achatar": 0.06,
+              "cabeloGraus": 12
+            },
+            "virar": 0.9,
+            "olharX": 0.9,
+            "molaRosto": "elastica"
+          },
+          "x": 1370,
+          "y": 2120,
+          "molaAcompanhamento": "rapida",
+          "poses": [
+            {
+              "em": 0,
+              "pose": "neutro"
+            },
+            {
+              "em": 2.4,
+              "pose": "apontaCima"
+            }
+          ],
+          "caminhadas": [
+            {
+              "inicio": 1.6,
+              "fim": 2.4,
+              "deX": 0,
+              "paraX": -580,
+              "rampaSegundos": 0.3,
+              "passoPx": 40,
+              "levantarPx": 14,
+              "bracosGraus": 20,
+              "troncoGraus": 2,
+              "quiquePx": 5,
+              "quadrilPx": 4
+            }
+          ],
+          "rosto": {
+            "trocaSegundos": 0.12,
+            "piscar": false,
+            "expressoes": [
+              {
+                "em": 0,
+                "olhos": "aberto",
+                "sobrancelhas": "levantadas",
+                "boca": "sorriso"
+              }
+            ],
+            "olhar": {
+              "inicial": {
+                "x": -0.7,
+                "y": 0
+              },
+              "cabecaSegue": 0.4,
+              "atrasoCabecaSegundos": 0.1,
+              "chaves": [
+                {
+                  "em": 2.35,
+                  "x": -0.6,
+                  "y": -0.8
+                },
+                {
+                  "em": 2.85,
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            },
+            "piscadelas": [
+              {
+                "em": 3,
+                "lado": "direito",
+                "fecharSegundos": 0.08,
+                "segurarSegundos": 0.25,
+                "abrirSegundos": 0.12
+              }
+            ]
+          }
+        }
+      },
+      "sons": [
+        {
+          "em": 0.25,
+          "nome": "lapis-riscando",
+          "nota": "letras nascendo uma a uma, ate 1.61 s"
+        },
+        {
+          "em": 1.7,
+          "nome": "pop",
+          "nota": "tracinhos (tres pops em sequencia, 0.07 s)"
+        },
+        {
+          "em": 1.85,
+          "nome": "lapis-riscando",
+          "nota": "sublinhado, ate 2.25 s"
+        },
+        {
+          "em": 2.25,
+          "nome": "clique",
+          "nota": "fim do sublinhado"
+        }
+      ]
+    }
+  ]
+}
