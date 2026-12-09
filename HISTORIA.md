@@ -3,7 +3,9 @@
 Premissa completa e decisões em aberto: `premissa-historia.md`.
 Resumo: um homem comum acha um pacote na rua com um lápis dentro. Tudo o que ele
 desenha ganha vida. Pessoas passam a persegui-lo para tomar o lápis; ele escapa
-usando os próprios desenhos, até ficar encurralado. 3 a 4 episódios de 30 a 40 s,
+usando os próprios desenhos, até ficar encurralado. No laboratório (ep. 5) ele acha a
+**borracha**: o lápis e a borracha são ÚNICOS (só existe um de cada). A série fecha no ep. 7,
+com final fechado (mudança de história de 08/12/2026, ver `roteiro-ep5/6/7.md`). 3 a 4 episódios de 30 a 40 s,
 cada um termina em cliffhanger.
 
 ## Estilo visual (regras fixas)
@@ -19,7 +21,8 @@ cada um termina em cliffhanger.
      SÓ no objeto de verdade em que um desenho se transforma (ex.: a maçã). É a
      única exceção ao mundo cinza: a cor "de verdade" marca o que o lápis tornou real.
      Outros objetos reais usam os seus tokens `real*`: a casca de banana (`realAmarelo*`, ep. 2), a porta e o
-     martelo de madeira (`realMadeira*`, eps. 3 e 4).
+     martelo de madeira (`realMadeira*`, eps. 3 e 4), e o tobogã de tubo de plástico amarelo (`realAmarelo*`, ep. 6 v1; a
+     abertura escura do tubo usa `grafiteEscuro`; sai com a mudança de história de 08/12/2026).
      O objeto real é real também por dentro (a maçã mordida mostra polpa, miolo e
      sementes, nunca papel).
    - Outro mundo (ep. 3): as **salas amarelas** (estilo "backrooms", o outro lado da porta,
@@ -45,8 +48,8 @@ cada um termina em cliffhanger.
      corte, imagem picotada (poucos quadros por segundo) e textos de câmera (nome, REC, data e hora) em fonte
      monoespaçada. Sem vermelho: a bolinha do REC é clara.
    - Camada de HQ (ep. 4, aprovada pelo diretor em 07/12/2026), desenhada POR CIMA da imagem (fora da câmera):
-     - a onomatopeia de impacto (`efeitos/Bam`) aceita qualquer texto: "BAM!" no golpe do martelo (ep. 5),
-       "TÓIN!" na trombada dos seguranças (ep. 4). O visual é o mesmo, descrito acima, e vale para trombadas
+     - a onomatopeia de impacto (`efeitos/Bam`) aceita qualquer texto: "TÓIN!" na trombada dos seguranças
+       (ep. 4); o "BAM!" do martelo volta no ep. 5 (v3: quebra a redoma da borracha). O visual é o mesmo, descrito acima, e vale para trombadas
        e golpes cômicos;
      - o **balão de fala** (`balao/BalaoFala`): branco com contorno de grafite no traço de lápis, rabicho em
        quem fala e letras de HQ em caixa alta (fonte Bangers). É para falas curtas de personagem na tela,
@@ -62,6 +65,16 @@ cada um termina em cliffhanger.
      Cores: só `branco`, `papel` e grafites (o vermelho fica restrito à explosão `hq*` da onomatopeia).
    - Disfarce (ep. 5): o Téo pode vestir o **jaleco e os óculos redondos** dos cientistas (`disfarces` no Boneco);
      o cabelo espetado continua aparecendo, para o espectador sempre saber que é ele.
+   - **A borracha** (ep. 5 a 7, mudança de história de 08/12/2026): objeto ÚNICO, como o lápis, do mundo comum (não
+     foi criada pelo lápis): borracha retangular `branco` com contorno `grafite`, lado em `papelSombra`, pontas
+     gastas e arredondadas. Não precisa de token novo: é branca justamente para não usar a cor mágica nem a real.
+     No ep. 5 vem com uma etiqueta de papel presa por barbante: "NÃO USAR".
+     - **O que ela apaga some de verdade, sem deixar nada**: a área esfregada desaparece com a borda limpa (sem
+       rasgo, sem pó, sem traço) e aparece o que estava atrás (o corredor atrás da parede, o escuro debaixo do chão).
+       Nada de vermelho nem de fervura: apagar não é mágica que "nasce", é só sumir.
+     - Ao esfregar: farelos pequenos `branco`/`papelSombra` caindo e a onomatopeia "FSSSH" quando o storyboard pedir.
+     - **Ela encolhe a cada uso, e apagar algo grande gasta mais**, igual ao lápis. O tamanho é continuidade entre
+       cenas e vem do storyboard (`borracha.tamanho`, de 100, nova, a 0, acabou).
 2. **Formas chapadas**: cor lisa, sem gradiente, sem textura, sem sombra realista,
    sem filtros SVG. O ar de "desenhado" vem só do traço.
    Exceção, objeto real: volume com 3 tons chapados (sombra, base, luz) e um
@@ -106,5 +119,7 @@ cada um termina em cliffhanger.
   e o objeto real salta da folha, levanta do plano do papel até ficar em pé e
   pousa com um achatamento elástico. Sem olhos, sem rosto: é só uma coisa real.
 - O lápis tem um comprimento que diminui a cada uso: é continuidade entre cenas e
-  vem sempre do storyboard (`lapis.comprimento`).
+  vem sempre do storyboard (`lapis.comprimento`). A borracha também (`borracha.tamanho`).
+- Não há apontador nem lápis reserva: o toco cego de 25 do ep. 4 gasta quase tudo no martelo do ep. 5 (fica com
+  3, com uma pontinha: madeira apontada e grafite, o corpo mínimo) e esse toquinho é o mesmo até o último traço do ep. 7, que o gasta até sumir.
 - Som: lápis riscando acompanha os traços.

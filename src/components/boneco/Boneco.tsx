@@ -232,6 +232,13 @@ export type BonecoStoryboard = {
       deslocamento: { x: number; y: number };
       /** true = a ponta quebrou: dai em diante e um toco sem ponta. */
       semPonta?: boolean;
+      /** Nova escala do lapis (padrao: a de `lapisNaMao`). */
+      escala?: number;
+      /**
+       * Escala e pegada mudam aos poucos (s) a partir de `em`, saindo das da
+       * troca anterior (padrao: na hora).
+       */
+      transicaoSegundos?: number;
     }[];
   };
   /**
@@ -1272,7 +1279,17 @@ export const Boneco: React.FC<{
   // ---- lapis na mao (no referencial do antebraco) ----
   const L = b.lapisNaMao;
   // troca de comprimento valendo (o lapis encolheu num desenho)
-  const trocaL = (L?.trocas ?? []).filter((tr) => t >= tr.em).pop();
+  const trocasL = (L?.trocas ?? []).filter((tr) => t >= tr.em);
+  const trocaL = trocasL[trocasL.length - 1];
+  // transicao: escala e pegada saem das da troca anterior
+  const antesL = trocasL[trocasL.length - 2];
+  const uTroca =
+    trocaL?.transicaoSegundos && trocaL.transicaoSegundos > 0
+      ? suave((t - trocaL.em) / trocaL.transicaoSegundos)
+      : 1;
+  const escalaL = (tr: typeof trocaL) => tr?.escala ?? L?.escala ?? 1;
+  const pegadaL = (tr: typeof trocaL) =>
+    tr?.deslocamento ?? L?.deslocamento ?? { x: 0, y: 0 };
   const lapisNaMao =
     L &&
     t >= L.em &&
@@ -1287,7 +1304,11 @@ export const Boneco: React.FC<{
               suave((t - g.em) / Math.max(1e-3, L.giroSegundos ?? 0.25));
           }
           let ang = L.anguloGraus + giro;
-          let { x, y } = trocaL?.deslocamento ?? L.deslocamento;
+          const p0 = pegadaL(antesL);
+          const p1 = pegadaL(trocaL);
+          // (fora da transicao, os valores exatos da troca: eps. 1 a 4 iguais)
+          let x = uTroca >= 1 ? p1.x : p0.x + (p1.x - p0.x) * uTroca;
+          let y = uTroca >= 1 ? p1.y : p0.y + (p1.y - p0.y) * uTroca;
           if (L.pegar) {
             const u = suave(
               (t - L.em) / Math.max(1e-3, L.pegar.alinharSegundos),
@@ -1311,7 +1332,12 @@ export const Boneco: React.FC<{
               y={y}
               anguloGraus={ang}
               comprimento={trocaL?.comprimento ?? L.comprimento}
-              escala={L.escala}
+              escala={
+                uTroca >= 1
+                  ? escalaL(trocaL)
+                  : escalaL(antesL) +
+                    (escalaL(trocaL) - escalaL(antesL)) * uTroca
+              }
               semPonta={trocaL?.semPonta ?? false}
             />
           );

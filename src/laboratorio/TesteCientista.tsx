@@ -201,7 +201,7 @@ export const TESTE_CIENTISTA_PADRAO: TesteCientistaProps = {
       { em: 3.4, pose: "seguraMarteloPesado", mola: "pesada" },
       { em: 5.2, pose: "seguraMarteloAlto", antecipacao: 0.15, antecipacaoSegundos: 0.2 },
       { em: 6.9, pose: "marretada", mola: "rapida" },
-      { em: 8.6, pose: "seguraLapisNovo" },
+      { em: 8.6, pose: "batePalmas" },
     ],
     acenos: [{ inicio: 1.2, fim: 2.9, cicloSegundos: 0.4, graus: 14 }],
     sustos: [{ em: 6.95, intensidade: -0.8 }],

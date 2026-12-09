@@ -1,0 +1,211 @@
+{
+  "provisorio": true,
+  "nota": "PROVISORIO: tempos estimados (sem audio), 0,12 s + 0,055 s por letra, 0,04 s entre palavras e 0,6 s entre frases. Ep7 v2 (roteiro-ep7.md, 08/12/2026): as quatro falas.",
+  "palavras": [
+    {
+      "palavra": "Ele",
+      "inicio": 0.3,
+      "fim": 0.58
+    },
+    {
+      "palavra": "tinha",
+      "inicio": 0.62,
+      "fim": 1.02
+    },
+    {
+      "palavra": "três",
+      "inicio": 1.06,
+      "fim": 1.4
+    },
+    {
+      "palavra": "milímetros",
+      "inicio": 1.44,
+      "fim": 2.11
+    },
+    {
+      "palavra": "de",
+      "inicio": 2.15,
+      "fim": 2.38
+    },
+    {
+      "palavra": "lápis",
+      "inicio": 2.42,
+      "fim": 2.81
+    },
+    {
+      "palavra": "E",
+      "inicio": 3.46,
+      "fim": 3.63
+    },
+    {
+      "palavra": "uma",
+      "inicio": 3.67,
+      "fim": 3.96
+    },
+    {
+      "palavra": "chance",
+      "inicio": 4.0,
+      "fim": 4.45
+    },
+    {
+      "palavra": "só",
+      "inicio": 4.49,
+      "fim": 4.71
+    },
+    {
+      "palavra": "Enquanto",
+      "inicio": 8.6,
+      "fim": 9.16
+    },
+    {
+      "palavra": "existisse",
+      "inicio": 9.2,
+      "fim": 9.81
+    },
+    {
+      "palavra": "um",
+      "inicio": 9.85,
+      "fim": 10.08
+    },
+    {
+      "palavra": "lápis",
+      "inicio": 10.12,
+      "fim": 10.52
+    },
+    {
+      "palavra": "e",
+      "inicio": 10.56,
+      "fim": 10.73
+    },
+    {
+      "palavra": "uma",
+      "inicio": 10.77,
+      "fim": 11.06
+    },
+    {
+      "palavra": "borracha",
+      "inicio": 11.1,
+      "fim": 11.66
+    },
+    {
+      "palavra": "alguém",
+      "inicio": 11.7,
+      "fim": 12.15
+    },
+    {
+      "palavra": "ia",
+      "inicio": 12.19,
+      "fim": 12.42
+    },
+    {
+      "palavra": "correr",
+      "inicio": 12.46,
+      "fim": 12.91
+    },
+    {
+      "palavra": "atrás",
+      "inicio": 12.95,
+      "fim": 13.34
+    },
+    {
+      "palavra": "deles",
+      "inicio": 13.38,
+      "fim": 13.78
+    },
+    {
+      "palavra": "Então",
+      "inicio": 24.3,
+      "fim": 24.7
+    },
+    {
+      "palavra": "ele",
+      "inicio": 24.73,
+      "fim": 25.02
+    },
+    {
+      "palavra": "usou",
+      "inicio": 25.06,
+      "fim": 25.4
+    },
+    {
+      "palavra": "tudo",
+      "inicio": 25.44,
+      "fim": 25.78
+    },
+    {
+      "palavra": "E",
+      "inicio": 44.6,
+      "fim": 44.77
+    },
+    {
+      "palavra": "apagou",
+      "inicio": 44.82,
+      "fim": 45.27
+    },
+    {
+      "palavra": "o",
+      "inicio": 45.31,
+      "fim": 45.48
+    },
+    {
+      "palavra": "caminho",
+      "inicio": 45.52,
+      "fim": 46.03
+    },
+    {
+      "palavra": "de",
+      "inicio": 46.07,
+      "fim": 46.3
+    },
+    {
+      "palavra": "volta",
+      "inicio": 46.34,
+      "fim": 46.73
+    },
+    {
+      "palavra": "Desenhar",
+      "inicio": 66.7,
+      "fim": 67.26
+    },
+    {
+      "palavra": "continuou",
+      "inicio": 67.3,
+      "fim": 67.91
+    },
+    {
+      "palavra": "sendo",
+      "inicio": 67.95,
+      "fim": 68.35
+    },
+    {
+      "palavra": "a",
+      "inicio": 68.39,
+      "fim": 68.56
+    },
+    {
+      "palavra": "parte",
+      "inicio": 68.61,
+      "fim": 69.0
+    },
+    {
+      "palavra": "favorita",
+      "inicio": 69.04,
+      "fim": 69.6
+    },
+    {
+      "palavra": "do",
+      "inicio": 69.64,
+      "fim": 69.87
+    },
+    {
+      "palavra": "dia",
+      "inicio": 69.91,
+      "fim": 70.19
+    },
+    {
+      "palavra": "dele",
+      "inicio": 70.23,
+      "fim": 70.58
+    }
+  ]
+}

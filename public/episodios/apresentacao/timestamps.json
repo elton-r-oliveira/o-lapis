@@ -1,0 +1,821 @@
+{
+  "provisorio": true,
+  "nota": "PROVISORIO: tempos estimados (sem audio), 0,12 s + 0,055 s por letra, 0,04 s entre palavras e 0,6 s entre frases. Video de apresentacao 16:9 (roteiro-apresentacao-16x9.md, rascunho v1).",
+  "palavras": [
+    {
+      "palavra": "Essa",
+      "inicio": 1.0,
+      "fim": 1.34
+    },
+    {
+      "palavra": "é",
+      "inicio": 1.38,
+      "fim": 1.55
+    },
+    {
+      "palavra": "a",
+      "inicio": 1.59,
+      "fim": 1.77
+    },
+    {
+      "palavra": "história",
+      "inicio": 1.81,
+      "fim": 2.37
+    },
+    {
+      "palavra": "de",
+      "inicio": 2.41,
+      "fim": 2.64
+    },
+    {
+      "palavra": "um",
+      "inicio": 2.68,
+      "fim": 2.91
+    },
+    {
+      "palavra": "rapaz",
+      "inicio": 2.95,
+      "fim": 3.35
+    },
+    {
+      "palavra": "que",
+      "inicio": 3.39,
+      "fim": 3.67
+    },
+    {
+      "palavra": "imaginava",
+      "inicio": 3.71,
+      "fim": 4.33
+    },
+    {
+      "palavra": "demais",
+      "inicio": 4.37,
+      "fim": 4.82
+    },
+    {
+      "palavra": "Ou",
+      "inicio": 5.72,
+      "fim": 5.95
+    },
+    {
+      "palavra": "de",
+      "inicio": 5.99,
+      "fim": 6.22
+    },
+    {
+      "palavra": "um",
+      "inicio": 6.26,
+      "fim": 6.49
+    },
+    {
+      "palavra": "rapaz",
+      "inicio": 6.53,
+      "fim": 6.92
+    },
+    {
+      "palavra": "que",
+      "inicio": 6.96,
+      "fim": 7.25
+    },
+    {
+      "palavra": "achou",
+      "inicio": 7.29,
+      "fim": 7.68
+    },
+    {
+      "palavra": "uma",
+      "inicio": 7.72,
+      "fim": 8.01
+    },
+    {
+      "palavra": "coisa",
+      "inicio": 8.05,
+      "fim": 8.44
+    },
+    {
+      "palavra": "que",
+      "inicio": 8.48,
+      "fim": 8.77
+    },
+    {
+      "palavra": "não",
+      "inicio": 8.81,
+      "fim": 9.09
+    },
+    {
+      "palavra": "devia",
+      "inicio": 9.13,
+      "fim": 9.53
+    },
+    {
+      "palavra": "Ainda",
+      "inicio": 10.93,
+      "fim": 11.32
+    },
+    {
+      "palavra": "não",
+      "inicio": 11.37,
+      "fim": 11.65
+    },
+    {
+      "palavra": "decidimos",
+      "inicio": 11.69,
+      "fim": 12.3
+    },
+    {
+      "palavra": "O",
+      "inicio": 13.2,
+      "fim": 13.38
+    },
+    {
+      "palavra": "nome",
+      "inicio": 13.41,
+      "fim": 13.75
+    },
+    {
+      "palavra": "dele",
+      "inicio": 13.79,
+      "fim": 14.13
+    },
+    {
+      "palavra": "é",
+      "inicio": 14.18,
+      "fim": 14.35
+    },
+    {
+      "palavra": "Téo",
+      "inicio": 14.39,
+      "fim": 14.68
+    },
+    {
+      "palavra": "Um",
+      "inicio": 15.38,
+      "fim": 15.61
+    },
+    {
+      "palavra": "jovem",
+      "inicio": 15.65,
+      "fim": 16.04
+    },
+    {
+      "palavra": "comum",
+      "inicio": 16.08,
+      "fim": 16.48
+    },
+    {
+      "palavra": "que",
+      "inicio": 16.52,
+      "fim": 16.8
+    },
+    {
+      "palavra": "passava",
+      "inicio": 16.84,
+      "fim": 17.35
+    },
+    {
+      "palavra": "o",
+      "inicio": 17.39,
+      "fim": 17.56
+    },
+    {
+      "palavra": "dia",
+      "inicio": 17.6,
+      "fim": 17.89
+    },
+    {
+      "palavra": "desenhando",
+      "inicio": 17.93,
+      "fim": 18.6
+    },
+    {
+      "palavra": "Até",
+      "inicio": 19.4,
+      "fim": 19.69
+    },
+    {
+      "palavra": "o",
+      "inicio": 19.73,
+      "fim": 19.9
+    },
+    {
+      "palavra": "dia",
+      "inicio": 19.94,
+      "fim": 20.23
+    },
+    {
+      "palavra": "em",
+      "inicio": 20.27,
+      "fim": 20.5
+    },
+    {
+      "palavra": "que",
+      "inicio": 20.54,
+      "fim": 20.82
+    },
+    {
+      "palavra": "passou",
+      "inicio": 20.86,
+      "fim": 21.31
+    },
+    {
+      "palavra": "por",
+      "inicio": 21.35,
+      "fim": 21.63
+    },
+    {
+      "palavra": "uma",
+      "inicio": 21.67,
+      "fim": 21.96
+    },
+    {
+      "palavra": "aventura",
+      "inicio": 22.0,
+      "fim": 22.56
+    },
+    {
+      "palavra": "doida",
+      "inicio": 22.6,
+      "fim": 22.99
+    },
+    {
+      "palavra": "demais",
+      "inicio": 23.03,
+      "fim": 23.48
+    },
+    {
+      "palavra": "para",
+      "inicio": 23.52,
+      "fim": 23.86
+    },
+    {
+      "palavra": "ser",
+      "inicio": 23.9,
+      "fim": 24.19
+    },
+    {
+      "palavra": "verdade",
+      "inicio": 24.23,
+      "fim": 24.73
+    },
+    {
+      "palavra": "Mas",
+      "inicio": 26.33,
+      "fim": 26.62
+    },
+    {
+      "palavra": "ela",
+      "inicio": 26.66,
+      "fim": 26.94
+    },
+    {
+      "palavra": "foi",
+      "inicio": 26.98,
+      "fim": 27.27
+    },
+    {
+      "palavra": "Tudo",
+      "inicio": 31.3,
+      "fim": 31.64
+    },
+    {
+      "palavra": "o",
+      "inicio": 31.68,
+      "fim": 31.86
+    },
+    {
+      "palavra": "que",
+      "inicio": 31.89,
+      "fim": 32.18
+    },
+    {
+      "palavra": "ele",
+      "inicio": 32.22,
+      "fim": 32.5
+    },
+    {
+      "palavra": "desenhava",
+      "inicio": 32.55,
+      "fim": 33.16
+    },
+    {
+      "palavra": "com",
+      "inicio": 33.2,
+      "fim": 33.48
+    },
+    {
+      "palavra": "aquele",
+      "inicio": 33.53,
+      "fim": 33.98
+    },
+    {
+      "palavra": "lápis",
+      "inicio": 34.02,
+      "fim": 34.41
+    },
+    {
+      "palavra": "virava",
+      "inicio": 34.45,
+      "fim": 34.9
+    },
+    {
+      "palavra": "real",
+      "inicio": 34.94,
+      "fim": 35.28
+    },
+    {
+      "palavra": "Só",
+      "inicio": 37.68,
+      "fim": 37.91
+    },
+    {
+      "palavra": "que",
+      "inicio": 37.95,
+      "fim": 38.23
+    },
+    {
+      "palavra": "o",
+      "inicio": 38.28,
+      "fim": 38.45
+    },
+    {
+      "palavra": "lápis",
+      "inicio": 38.49,
+      "fim": 38.89
+    },
+    {
+      "palavra": "encolhia",
+      "inicio": 38.93,
+      "fim": 39.49
+    },
+    {
+      "palavra": "a",
+      "inicio": 39.53,
+      "fim": 39.7
+    },
+    {
+      "palavra": "cada",
+      "inicio": 39.74,
+      "fim": 40.08
+    },
+    {
+      "palavra": "traço",
+      "inicio": 40.12,
+      "fim": 40.52
+    },
+    {
+      "palavra": "E",
+      "inicio": 46.28,
+      "fim": 46.45
+    },
+    {
+      "palavra": "quanto",
+      "inicio": 46.5,
+      "fim": 46.95
+    },
+    {
+      "palavra": "maior",
+      "inicio": 46.99,
+      "fim": 47.38
+    },
+    {
+      "palavra": "o",
+      "inicio": 47.42,
+      "fim": 47.6
+    },
+    {
+      "palavra": "desenho",
+      "inicio": 47.64,
+      "fim": 48.14
+    },
+    {
+      "palavra": "mais",
+      "inicio": 48.78,
+      "fim": 49.12
+    },
+    {
+      "palavra": "ele",
+      "inicio": 49.16,
+      "fim": 49.45
+    },
+    {
+      "palavra": "gastava",
+      "inicio": 49.49,
+      "fim": 49.99
+    },
+    {
+      "palavra": "Um",
+      "inicio": 56.2,
+      "fim": 56.43
+    },
+    {
+      "palavra": "lápis",
+      "inicio": 56.47,
+      "fim": 56.87
+    },
+    {
+      "palavra": "desses",
+      "inicio": 56.91,
+      "fim": 57.36
+    },
+    {
+      "palavra": "não",
+      "inicio": 57.4,
+      "fim": 57.68
+    },
+    {
+      "palavra": "passa",
+      "inicio": 57.72,
+      "fim": 58.12
+    },
+    {
+      "palavra": "despercebido",
+      "inicio": 58.16,
+      "fim": 58.94
+    },
+    {
+      "palavra": "Alguém",
+      "inicio": 60.54,
+      "fim": 60.99
+    },
+    {
+      "palavra": "percebeu",
+      "inicio": 61.03,
+      "fim": 61.59
+    },
+    {
+      "palavra": "Depois",
+      "inicio": 63.59,
+      "fim": 64.04
+    },
+    {
+      "palavra": "mais",
+      "inicio": 64.08,
+      "fim": 64.42
+    },
+    {
+      "palavra": "alguém",
+      "inicio": 64.46,
+      "fim": 64.91
+    },
+    {
+      "palavra": "E",
+      "inicio": 67.31,
+      "fim": 67.48
+    },
+    {
+      "palavra": "logo",
+      "inicio": 67.53,
+      "fim": 67.87
+    },
+    {
+      "palavra": "tinha",
+      "inicio": 67.91,
+      "fim": 68.3
+    },
+    {
+      "palavra": "gente",
+      "inicio": 68.34,
+      "fim": 68.73
+    },
+    {
+      "palavra": "demais",
+      "inicio": 68.78,
+      "fim": 69.23
+    },
+    {
+      "palavra": "correndo",
+      "inicio": 69.27,
+      "fim": 69.83
+    },
+    {
+      "palavra": "atrás",
+      "inicio": 69.86,
+      "fim": 70.26
+    },
+    {
+      "palavra": "de",
+      "inicio": 70.3,
+      "fim": 70.53
+    },
+    {
+      "palavra": "um",
+      "inicio": 70.57,
+      "fim": 70.8
+    },
+    {
+      "palavra": "menino",
+      "inicio": 70.84,
+      "fim": 71.29
+    },
+    {
+      "palavra": "com",
+      "inicio": 71.33,
+      "fim": 71.61
+    },
+    {
+      "palavra": "um",
+      "inicio": 71.65,
+      "fim": 71.88
+    },
+    {
+      "palavra": "toco",
+      "inicio": 71.92,
+      "fim": 72.26
+    },
+    {
+      "palavra": "de",
+      "inicio": 72.3,
+      "fim": 72.53
+    },
+    {
+      "palavra": "lápis",
+      "inicio": 72.57,
+      "fim": 72.97
+    },
+    {
+      "palavra": "No",
+      "inicio": 86.2,
+      "fim": 86.43
+    },
+    {
+      "palavra": "meio",
+      "inicio": 86.47,
+      "fim": 86.81
+    },
+    {
+      "palavra": "do",
+      "inicio": 86.85,
+      "fim": 87.08
+    },
+    {
+      "palavra": "caminho",
+      "inicio": 87.12,
+      "fim": 87.62
+    },
+    {
+      "palavra": "ele",
+      "inicio": 87.66,
+      "fim": 87.95
+    },
+    {
+      "palavra": "achou",
+      "inicio": 87.99,
+      "fim": 88.38
+    },
+    {
+      "palavra": "uma",
+      "inicio": 88.42,
+      "fim": 88.71
+    },
+    {
+      "palavra": "coisa",
+      "inicio": 88.75,
+      "fim": 89.14
+    },
+    {
+      "palavra": "escrita",
+      "inicio": 89.18,
+      "fim": 89.69
+    },
+    {
+      "palavra": "não",
+      "inicio": 89.73,
+      "fim": 90.01
+    },
+    {
+      "palavra": "usar",
+      "inicio": 90.05,
+      "fim": 90.39
+    },
+    {
+      "palavra": "O",
+      "inicio": 91.79,
+      "fim": 91.97
+    },
+    {
+      "palavra": "Téo",
+      "inicio": 92.01,
+      "fim": 92.29
+    },
+    {
+      "palavra": "nunca",
+      "inicio": 92.33,
+      "fim": 92.73
+    },
+    {
+      "palavra": "foi",
+      "inicio": 92.77,
+      "fim": 93.05
+    },
+    {
+      "palavra": "bom",
+      "inicio": 93.09,
+      "fim": 93.38
+    },
+    {
+      "palavra": "com",
+      "inicio": 93.42,
+      "fim": 93.7
+    },
+    {
+      "palavra": "instruções",
+      "inicio": 93.74,
+      "fim": 94.41
+    },
+    {
+      "palavra": "O",
+      "inicio": 101.39,
+      "fim": 101.56
+    },
+    {
+      "palavra": "lápis",
+      "inicio": 101.61,
+      "fim": 102.0
+    },
+    {
+      "palavra": "cria",
+      "inicio": 102.04,
+      "fim": 102.38
+    },
+    {
+      "palavra": "A",
+      "inicio": 102.88,
+      "fim": 103.05
+    },
+    {
+      "palavra": "borracha",
+      "inicio": 103.09,
+      "fim": 103.66
+    },
+    {
+      "palavra": "apaga",
+      "inicio": 103.69,
+      "fim": 104.09
+    },
+    {
+      "palavra": "E",
+      "inicio": 104.69,
+      "fim": 104.86
+    },
+    {
+      "palavra": "só",
+      "inicio": 104.91,
+      "fim": 105.14
+    },
+    {
+      "palavra": "existe",
+      "inicio": 105.17,
+      "fim": 105.62
+    },
+    {
+      "palavra": "um",
+      "inicio": 105.66,
+      "fim": 105.89
+    },
+    {
+      "palavra": "de",
+      "inicio": 105.93,
+      "fim": 106.16
+    },
+    {
+      "palavra": "cada",
+      "inicio": 106.2,
+      "fim": 106.54
+    },
+    {
+      "palavra": "Três",
+      "inicio": 110.8,
+      "fim": 111.14
+    },
+    {
+      "palavra": "milímetros",
+      "inicio": 111.18,
+      "fim": 111.85
+    },
+    {
+      "palavra": "de",
+      "inicio": 111.89,
+      "fim": 112.12
+    },
+    {
+      "palavra": "lápis",
+      "inicio": 112.16,
+      "fim": 112.55
+    },
+    {
+      "palavra": "Uma",
+      "inicio": 113.35,
+      "fim": 113.63
+    },
+    {
+      "palavra": "chance",
+      "inicio": 113.67,
+      "fim": 114.12
+    },
+    {
+      "palavra": "só",
+      "inicio": 114.16,
+      "fim": 114.39
+    },
+    {
+      "palavra": "O",
+      "inicio": 126.1,
+      "fim": 126.27
+    },
+    {
+      "palavra": "que",
+      "inicio": 126.31,
+      "fim": 126.6
+    },
+    {
+      "palavra": "você",
+      "inicio": 126.64,
+      "fim": 126.98
+    },
+    {
+      "palavra": "desenharia",
+      "inicio": 127.02,
+      "fim": 127.69
+    },
+    {
+      "palavra": "A",
+      "inicio": 130.1,
+      "fim": 130.28
+    },
+    {
+      "palavra": "história",
+      "inicio": 130.31,
+      "fim": 130.88
+    },
+    {
+      "palavra": "inteira",
+      "inicio": 130.91,
+      "fim": 131.42
+    },
+    {
+      "palavra": "está",
+      "inicio": 131.46,
+      "fim": 131.8
+    },
+    {
+      "palavra": "nos",
+      "inicio": 131.84,
+      "fim": 132.12
+    },
+    {
+      "palavra": "Shorts",
+      "inicio": 132.16,
+      "fim": 132.61
+    },
+    {
+      "palavra": "São",
+      "inicio": 133.21,
+      "fim": 133.5
+    },
+    {
+      "palavra": "sete",
+      "inicio": 133.53,
+      "fim": 133.88
+    },
+    {
+      "palavra": "episódios",
+      "inicio": 133.91,
+      "fim": 134.53
+    },
+    {
+      "palavra": "O",
+      "inicio": 136.93,
+      "fim": 137.11
+    },
+    {
+      "palavra": "final",
+      "inicio": 137.15,
+      "fim": 137.54
+    },
+    {
+      "palavra": "a",
+      "inicio": 138.18,
+      "fim": 138.36
+    },
+    {
+      "palavra": "gente",
+      "inicio": 138.4,
+      "fim": 138.79
+    },
+    {
+      "palavra": "não",
+      "inicio": 138.83,
+      "fim": 139.12
+    },
+    {
+      "palavra": "conta",
+      "inicio": 139.16,
+      "fim": 139.55
+    },
+    {
+      "palavra": "aqui",
+      "inicio": 139.59,
+      "fim": 139.93
+    }
+  ]
+}

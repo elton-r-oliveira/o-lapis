@@ -53,3 +53,65 @@ export const MARTELO: DesenhoDados = {
   pivoEstalo: MARTELO_PONTOS.fimDoCabo,
   raioCor: 380,
 };
+
+// O MARTELO TORTO do ep. 5 (v3): o mesmo martelo, riscado as pressas com o
+// toquinho cego. Cabeca desigual (a ponta da esquerda maior e mais alta que a
+// da direita, o topo caido), aneis tortos, cabo inclinado e curvo. O objeto
+// real (MarteloForma com forma "torto") segue esta mesma silhueta.
+// Mesma ordem de tracos do MARTELO.
+
+export const MARTELO_TORTO_CABECA =
+  "M -160 -300 C -70 -318 40 -296 140 -268 C 158 -236 156 -168 138 -132 " +
+  "C 50 -112 -60 -100 -158 -96 C -178 -150 -176 -250 -160 -300";
+export const MARTELO_TORTO_ANEIS = [
+  "M -118 -306 C -130 -250 -128 -160 -114 -100",
+  "M 98 -278 C 108 -236 106 -170 96 -126",
+];
+export const MARTELO_TORTO_CABO =
+  "M -28 -106 C -30 -20 -6 50 2 130 C 4 154 48 152 46 128 C 38 50 16 -20 14 -112";
+export const MARTELO_TORTO_EMPUNHADURA = [
+  "M -6 72 L 38 56",
+  "M -3 98 L 42 82",
+  "M 0 124 L 44 108",
+];
+export const MARTELO_TORTO_PONTOS = {
+  pegada: { x: 22, y: 100 },
+  maoDeCima: { x: 12, y: 40 },
+  centroCabeca: { x: -10, y: -200 },
+  faceDireita: { x: 150, y: -200 },
+  faceEsquerda: { x: -170, y: -198 },
+  fimDoCabo: { x: 24, y: 146 },
+} as const;
+
+export const MARTELO_TORTO: DesenhoDados = {
+  tracos: [
+    { d: MARTELO_TORTO_CABECA, preencher: true },
+    ...MARTELO_TORTO_ANEIS.map((d) => ({ d })),
+    { d: MARTELO_TORTO_CABO, preencher: true },
+    ...MARTELO_TORTO_EMPUNHADURA.map((d) => ({ d })),
+  ],
+  centroCor: { x: 0, y: -80 },
+  pivoEstalo: MARTELO_TORTO_PONTOS.fimDoCabo,
+  raioCor: 380,
+};
+
+/** As duas formas do martelo (desenho e objeto real com a mesma silhueta). */
+export type FormaMartelo = "reto" | "torto";
+export const FORMAS_MARTELO = {
+  reto: {
+    cabeca: MARTELO_CABECA,
+    cabo: MARTELO_CABO,
+    aneis: MARTELO_ANEIS,
+    empunhadura: MARTELO_EMPUNHADURA,
+    pontos: MARTELO_PONTOS,
+    desenho: MARTELO,
+  },
+  torto: {
+    cabeca: MARTELO_TORTO_CABECA,
+    cabo: MARTELO_TORTO_CABO,
+    aneis: MARTELO_TORTO_ANEIS,
+    empunhadura: MARTELO_TORTO_EMPUNHADURA,
+    pontos: MARTELO_TORTO_PONTOS,
+    desenho: MARTELO_TORTO,
+  },
+} as const;

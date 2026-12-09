@@ -1,3 +1,4 @@
+import type { FormaMartelo } from "./desenhos/martelo";
 import type { CadeiraStoryboard } from "./components/objetos/Cadeira";
 import type { Trajeto } from "./animacao/trajeto";
 import { staticFile } from "remotion";
@@ -53,6 +54,13 @@ import { CamaraTesteStoryboard } from "./components/cenarios/CamaraTeste";
 import { SalaControleStoryboard } from "./components/cenarios/SalaControle";
 import type { CientistaStoryboard } from "./components/personagens/Cientista";
 import type { MarteloStoryboard } from "./components/objetos/MarteloReal";
+import type { ApagadoStoryboard } from "./components/efeitos/Apagado";
+import type { MuralStoryboard } from "./components/cenarios/Mural";
+import type { CercoStoryboard } from "./components/cenarios/CorredorCerco";
+import type { ChaoStoryboard } from "./components/cenarios/ChaoCorredor";
+import type { RuaNoiteStoryboard } from "./components/cenarios/RuaNoite";
+import type { PassagemStoryboard, MaoAbertaStoryboard } from "./cenas/CenaRuaNoite";
+import type { ObjetosMesaStoryboard } from "./components/objetos/ObjetosMesa";
 import type { BamStoryboard } from "./components/efeitos/Bam";
 import type { ImpactoStoryboard } from "./animacao/impacto";
 import type { CorredorStoryboard } from "./components/cenarios/CorredorVigilancia";
@@ -99,6 +107,13 @@ type CenaBase = {
    * pensamento, linhas de foco, paineis, BAM e recordatorio, no tempo da cena.
    */
   hq?: CamadaHQStoryboard;
+  /**
+   * Relogio dos ciclos continuos (deriva da camera, respiracao, piscar): o
+   * instante do episodio em que esta cena "comeca" para eles. Padrao: o inicio
+   * real da cena. Serve para continuar um plano de OUTRO episodio sem pulo
+   * (ep. 6 abre no ultimo quadro do ep. 5: o relogio do ep. 5 naquele quadro).
+   */
+  relogioSegundos?: number;
 };
 
 export type AvancoRapidoStoryboard = {
@@ -198,7 +213,32 @@ export type CenaQuartoStoryboard = CenaBase & {
     mordidaEm?: number;
   };
   lapisMesa?: LapisMesaStoryboard;
+  /**
+   * Ep. 7: uma sombra de perseguidor (de chapeu) passa la fora, na janela,
+   * bem discreta: de `em` a `ate` anda de `deX` a `paraX` (pes em `y`, palco),
+   * com `opacidade` baixa; entra e sai esmaecendo em `esmaecerSegundos`.
+   */
+  sombraJanela?: {
+    em: number;
+    ate: number;
+    deX: number;
+    paraX: number;
+    y: number;
+    escala: number;
+    opacidade: number;
+    esmaecerSegundos: number;
+  };
+  /**
+   * Ep. 7: o toquinho de 1 e o chapeu deixados na mesa.
+ Antes do `em` do
+   * toquinho, ele esta na mao direita do Teo (que o leva ate la com `alcances`).
+   */
+  objetosMesa?: ObjetosMesaStoryboard;
+  /** O lapis do desenho so aparece (e a mao so o segue) a partir daqui (ep. 7: ele pega o lapis). */
+  lapisDesde?: number;
+
   teo: BonecoStoryboard;
+
   /** Balao de pensamento do Teo (na frente de tudo dentro da camera). */
   pensamento?: BalaoPensamentoStoryboard;
   /** Tela escura (grafiteEscuro) a partir deste instante. */
@@ -407,6 +447,8 @@ export type CenaLaboratorioStoryboard = CenaBase & {
    * `atrasDoCorpo`: intervalos em que o martelo passa atras do corpo (no alto).
    */
   martelo?: {
+    /** "torto" (ep. 5): o desenho MARTELO_TORTO e o real com a mesma silhueta. Padrao "reto". */
+    forma?: FormaMartelo;
     desenho: DesenhoStoryboard;
     real: MarteloStoryboard;
     escalaNaMao: number;
@@ -420,6 +462,120 @@ export type CenaLaboratorioStoryboard = CenaBase & {
   impacto?: ImpactoStoryboard;
   /** O "BAM!" de HQ (fora da camera, por cima de tudo). */
   bam?: BamStoryboard;
+  /**
+   * Eps. 5 e 6: o que a BORRACHA apagou nesta cena (some de verdade, borda
+   * limpa). `fundo`: o que aparece no buraco ("corredor" = o outro lado da
+   * parede; "escuro" = o vao debaixo do chao). Com `mao`, a mao direita do
+   * Teo segue a borracha enquanto ela esfrega.
+   */
+  apagados?: (ApagadoStoryboard & {
+    fundo: "corredor" | "escuro";
+    /** "corredor": onde fica o rodape do outro lado (px do palco): abaixo dele, o chao mais escuro. */
+    corredor?: { rodapeY: number };
+    /** "escuro": a lateral clara do disco entra nos ultimos `lateralSegundos` do apagado (o anel fechando). */
+    escuro?: { lateralSegundos: number };
+  })[];
+  /** Um seguranca espiando de volta pelo buraco da parede (`apagado` = indice em `apagados`). */
+  espia?: {
+    semente: string;
+    apagado: number;
+    x: number;
+    y: number;
+    escala: number;
+    em: number;
+    ate: number;
+    /** Entra e sai de lado (px) em `segundos`. */
+    deslizePx: number;
+    segundos: number;
+    chapeu?: boolean;
+  };
+  /**
+   * A borracha (eps. 5 a 7): `tamanhos` (0..100 no tempo); em cima da mesinha
+   * da sala de testes ate `naMesa.ate`; na mao DIREITA do Teo de `naMao.em`
+   * (presa ao antebraco como o lapis; `mundo` = o giro e no mundo, nao segue o
+   * braco). `etiqueta.ate`: a etiqueta "NAO USAR" ate quando.
+   */
+  borracha?: {
+    tamanhos: { em: number; valor: number }[];
+    naMesa?: { ate: number; escala: number; anguloGraus: number };
+    naMao?: {
+      em: number;
+      ate?: number;
+      escala: number;
+      anguloGraus: number;
+      deslocamento: { x: number; y: number };
+      mundo?: boolean;
+    };
+    etiqueta?: { ate: number };
+  };
+  /** O toco do lapis na mao ESQUERDA (o `teo.objetoNaMao` desenha este lapis). */
+  /**
+   * O toco na mao esquerda (o `teo.objetoNaMao`), a partir de `em`. `escala` e
+   * `anguloGraus` (opcionais) sao os do toco quando o `objetoNaMao` da cena e de
+   * outro objeto (ep. 5 v3: o martelo usa a mesma mao antes).
+   */
+  tocoNaMao?: { comprimento: number; semPonta: boolean; em?: number; escala?: number; anguloGraus?: number };
+  /**
+   * Ep. 6: o buraco no chao. O anel e um apagado (`anel`, indice em
+   * `apagados`); o disco de chao de dentro cai em `disco.caiEm`, e a boca
+   * (`x`, `y`, `rx`, `ry`) fica escura. `corrida`: o Teo corre em volta
+   * esfregando (o corpo segue a borracha, `pesPx` a frente dela no sentido da
+   * corrida). `engole`: quem cai pelo buraco (recortado pela boca), com a pausa
+   * de desenho animado (`suspensao`). `chapeu`: um chapeu volta voando do
+   * buraco. `pulo`: o Teo pula por cima.
+   */
+  buraco?: {
+    x: number;
+    y: number;
+    rx: number;
+    ry: number;
+    anel: number;
+    disco: {
+      rx: number;
+      ry: number;
+      espessuraPx: number;
+      caiEm: number;
+      quedaSegundos: number;
+      quedaPx: number;
+    };
+    corrida?: {
+      pesPx: { x: number; y: number };
+      transicaoSegundos: number;
+      fantasmas: { quantos: number; atrasoSegundos: number; opacidade: number };
+      linhas: { quantas: number; comprimentoPx: number; espessuraPx: number };
+    };
+    engole?: {
+      quem: string;
+      em: number;
+      quedaSegundos: number;
+      profundidadePx: number;
+      /**
+       * Pausa de desenho animado: em `em` o chao some, ele da um pulinho de
+       * mola e fica parado no ar `alturaPx` acima de onde estava, chegando
+       * `juntar` (0..1) mais perto do centro da boca, com a sombra chapada la
+       * no fundo; cai no `em` do engole.
+       */
+      suspensao?: {
+        em: number;
+        alturaPx: number;
+        subidaSegundos: number;
+        juntar: number;
+        /** A sombra chapada no fundo ainda aparece ate `sombraSegundos` depois do `em` do engole. */
+        sombraSegundos: number;
+      };
+    }[];
+    pulo?: { inicio: number; fim: number; alturaPx: number };
+    chapeu?: {
+      em: number;
+      segundos: number;
+      alturaPx: number;
+      para: { x: number; y: number };
+      voltas: number;
+      escala: number;
+    };
+  };
+  /** O polegar do joinha (ep. 6) no lugar do toco, na mao esquerda, de `em` a `ate`. */
+  polegar?: { em: number; ate: number; escala: number; anguloGraus: number };
   pretoEm?: number;
 };
 
@@ -504,7 +660,67 @@ export type CenaArmarioStoryboard = CenaBase & {
   pretoEm?: number;
 };
 
+/**
+ * O mural de experimentos (ep. 6): a parede parada e o Teo com o toco na mao
+ * esquerda e a borracha na direita (`borracha`/`tocoNaMao`, como na sala de testes).
+ */
+export type CenaMuralStoryboard = CenaBase & {
+  cenario: "mural";
+  mural: MuralStoryboard;
+  teo: BonecoStoryboard;
+  borracha?: CenaLaboratorioStoryboard["borracha"];
+  tocoNaMao?: CenaLaboratorioStoryboard["tocoNaMao"];
+  pretoEm?: number;
+};
+
+/** O cerco (ep. 6): o corredor comprido, o close da mao e o recordatorio. */
+export type CenaCercoStoryboard = CenaBase & {
+  cenario: "cerco";
+  cerco: CercoStoryboard;
+  teo: BonecoStoryboard;
+  borracha?: CenaLaboratorioStoryboard["borracha"];
+  tocoNaMao?: CenaLaboratorioStoryboard["tocoNaMao"];
+  pretoEm?: number;
+  /** Ep. 7: o chao visto de cima, para os planos `chao` (o ultimo traco). */
+  chao?: ChaoStoryboard;
+};
+
+/**
+ * A rua do Teo a noite (ep. 7, cenas 4 a 6): ele cai pela passagem, apaga a
+ * passagem com a borracha (ela acaba), o chapeu do seguranca cai na calcada, o
+ * silencio e o close da mao aberta.
+ */
+export type CenaRuaNoiteStoryboard = CenaBase & {
+  cenario: "ruaNoite";
+  ruaNoite: RuaNoiteStoryboard;
+  teo: BonecoStoryboard;
+  /** O Teo cai de cima (px acima dos pes) e pousa em `em + segundos`. */
+  queda?: { em: number; segundos: number; alturaPx: number };
+  passagem?: PassagemStoryboard;
+  /** O chapeu caido na calcada (palco); na mao direita a partir de `pegaEm`. */
+  chapeuChao?: {
+    x: number;
+    y: number;
+    escala: number;
+    anguloGraus: number;
+    pegaEm?: number;
+    naMao?: { escala: number; anguloGraus: number; deslocamento: { x: number; y: number } };
+  };
+  maoAberta?: MaoAbertaStoryboard;
+  /**
+   * Intervalos sem a linha de separacao braco/moletom: ela e cor de papel e,
+   * a noite, com o braco rente ao corpo, sobra como um risco claro no tronco.
+   */
+  semSeparacao?: { de: number; ate: number }[];
+  borracha?: CenaLaboratorioStoryboard["borracha"];
+  tocoNaMao?: CenaLaboratorioStoryboard["tocoNaMao"];
+  pretoEm?: number;
+};
+
 export type CenaStoryboard =
+  | CenaRuaNoiteStoryboard
+  | CenaMuralStoryboard
+  | CenaCercoStoryboard
   | CenaVigilanciaStoryboard
   | CenaArmarioStoryboard
   | CenaVinhetaStoryboard

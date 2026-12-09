@@ -1,67 +1,87 @@
-# O Lápis, Episódio 5: "O lápis novo" (título de trabalho, rascunho v1)
+# O Lápis, Episódio 5: "A borracha" (título de trabalho, rascunho v3)
 
-> Série de curtas animados 9:16, 30fps.
-> Continua **direto** do final do episódio 4: abre com o Téo escondido no armário do vestiário (só os olhos no escuro,
-> as frestas de luz). Sem recapitulação.
+> **v3 (08/12/2026): a borracha volta para a redoma.** Solta na mesa ela parecia jogada. Agora ela está presa numa
+> **redoma de vidro** no pedestal da sala de testes (como o lápis novo ficava na v1), com a etiqueta "NÃO USAR" no
+> pedestal. O Téo gasta **o resto do toco (25 → 3)** desenhando o **martelo torto** e quebra a redoma ("BAM!").
+> Depois pega a borracha e descobre o poder dela no borrão da parede, como na v2.
+
+> **v2 (08/12/2026): mudança de história.** O lápis mágico é ÚNICO e existe uma **borracha** também única. Saem a
+> redoma de vidro, o martelo torto, o "BAM!" do martelo e o **lápis novo (220)**. A sala do vidro vira a **sala de
+> testes** do laboratório. As cenas 1 a 3 (armário, disfarce, fuga) e a porta travada com a cadeira não mudam.
+> Ainda NÃO aplicado no `storyboard.json` (ver `public/episodios/ep5/storyboard-ep5.md`, seção "Mudança de história").
+> v1 (07/12/2026): a sala do vidro com o lápis novo na redoma; está no histórico do git.
+
+> Série de curtas animados 9:16, 30fps. Continua **direto** do final do episódio 4: abre com o Téo escondido no
+> armário do vestiário (só os olhos no escuro, as frestas de luz). Sem recapitulação.
 > Narrador em terceira pessoa (voz calma de contador de histórias, com humor seco), igual aos anteriores.
-> Regras mantidas: tudo o que o Téo desenha é 100% real · o lápis encolhe a cada uso · quanto maior o desenho, mais
-> grafite gasta. Começa com o toco de **25, sem ponta**; o martelo gasta até **3**; o lápis novo está **inteiro (220)**.
+> Regras: tudo o que o Téo desenha é 100% real · o lápis encolhe a cada uso · quanto maior o desenho, mais grafite
+> gasta · **o que a borracha apaga some de verdade, sem deixar nada (aparece o que estava atrás) · a borracha também
+> encolhe a cada uso, e apagar algo grande gasta mais**. Só existe um lápis e uma borracha.
 > Tom: comédia, com elementos de HQ por cima da imagem (onomatopeias, balões de fala e de pensamento, painéis
 > deslizando, linhas de foco, recordatório "CONTINUA...").
-> Estrutura aprovada pelo Eltin em 07/12/2026. A cena da sala do vidro já existe (veio do Ep4).
-> Os seguranças agora são **3**, e um deles está **sem chapéu** (perdeu na trombada do Ep4).
+> Os seguranças são **3**, e um deles está **sem chapéu** (perdeu na trombada do Ep4).
+
+## Continuidade (lápis e borracha)
+
+| Cena | Lápis | Borracha |
+|---|---|---|
+| 1 a 3 (armário, disfarce, fuga) | toco **25, sem ponta** | (ainda não existe para ele) |
+| 4 até o martelo | 25, sem ponta | na redoma: **100** (nova, nunca usada) |
+| 4, depois do martelo | **3, com pontinha** (quase nada) | 100 |
+| 4, depois do borrão na parede | 3, com pontinha | **94** |
+| 5 (gancho) e vinheta | 3, com pontinha | 94 |
+
+O martelo gasta quase todo o toco: sobra um **toquinho de 3, com pontinha** (madeira apontada e grafite, o corpo mínimo) para o último traço do ep. 7. A borracha é medida em % do tamanho de nova (100).
 
 ---
 
 ## Texto da narração (provisório, humor seco)
 
-**narr-1** (cena 1, no escuro do armário)
+**narr-1** (cena 1, no escuro do armário): sem mudança
 > O Téo esperou até não ouvir mais nada.
 
-**narr-2** (cena 2, ele já de jaleco e óculos)
+**narr-2** (cena 2, ele já de jaleco e óculos): sem mudança
 > O disfarce era perfeito. Quase.
 
-**narr-3** (cena 4, ele olhando o toco e o lápis novo) — já existia
-> O lápis dele estava cego. O desenho ia sair do jeito que desse.
+**narr-3** (cena 4, ele lendo a etiqueta no pedestal, antes do martelo): NOVA
+> Estava escrito "não usar". O Téo nunca foi bom com instruções.
 
-**narr-4** (cena 4, depois do BAM, ele com o lápis novo na mão) — já existia
-> Pela primeira vez em muito tempo, o Téo tinha um lápis inteiro.
+**narr-4** (cena 4, depois que a parede some): NOVA
+> Não era uma borracha qualquer. Ela apagava de verdade.
 
 ---
 
 ## Cenas
 
-### Cena 1: Saindo do armário (~8 s)
-- O mesmo quadro do fim do Ep4: os olhos no escuro, as frestas. Silêncio, ele escuta (os olhos vão de um lado a outro).
-- Corte para fora: a porta do armário 27 abre devagar com um **"NHÉÉÉC"** de HQ, letra por letra. Ele espia pela fresta:
-  o vestiário vazio. Sai na ponta dos pés.
+### Cena 1: Saindo do armário (~8 s): sem mudança
+### Cena 2: O disfarce (~12 s): sem mudança
+### Cena 3: A fuga (~5 s): sem mudança
 
-### Cena 2: O disfarce (~15 s)
-- No vestiário, um cabide com **jaleco e óculos de cientista**. Ele olha, tem a ideia (balão de pensamento curto ou só
-  a cara de ideia) e se veste: agora parece os cientistas sem rosto (jaleco grande, óculos redondos).
-- Sai andando "normal" pelo corredor, cada passo na ponta do pé com **"TIP... TIP..."** de HQ.
-- Cruza com o **segurança sem chapéu**. Os dois se olham. O Téo dá um **tchauzinho** (eco do "Oi." do Ep4); o segurança
-  acena de volta. Passam um pelo outro.
-- Dois passos depois o segurança para: **"?!"** sobre a cabeça dele, vira, e um balão **"EI!"**.
+### Cena 4: A sala de testes (~22 s): MUDA
+- **Mantém** o começo: ele entra correndo, fecha a porta e trava com a **cadeira** ("NHEC...", "CLAC!", tapinha nas mãos).
+- **A sala muda:** em vez da redoma no pedestal, uma **sala de testes**: bancadas, uma prancheta, uns objetos de
+  teste comuns em grafite (um cubo, uma caneca, um vaso) e marcas de medição na parede. Tudo do mundo desenhado.
+- **A borracha (v3):** dentro de uma **redoma de vidro** num pedestal no centro da sala (a mesma redoma da v1, onde
+  ficava o lápis novo), com a **etiqueta "NÃO USAR"** presa no pedestal. É uma borracha branca comum, retangular, um
+  pouco gasta nas pontas (ver HISTORIA.md). Fica parada na redoma, não flutua.
+- As batidas na porta começam. Ele procura uma saída e vê a redoma. Lê a etiqueta (fala 3), dá de ombros.
+- **O martelo (volta da v1):** ele olha o toco cego; balão de pensamento com um martelo bonito "planejado"; no risco
+  sai o **martelo torto** (a piada é o contraste). O toco encolhe de **25 para 3** enquanto desenha. Ele olha o
+  toquinho que sobrou (cara de "ih"), guarda, e bate: **"BAM!"**, o vidro quebra. Pega a borracha.
+- **O borrão:** na parede, perto da porta, tem um **borrão de grafite** (a marca da mão suja dele quando se encostou
+  ao travar a porta). Por hábito, ele esfrega a borracha no borrão ("FSSSH" de HQ, farelos caindo).
+- **O borrão some, e a parede junto:** onde ele esfregou abre um buraco do tamanho de uma mão, de bordas limpas, sem
+  nada (nem tijolo, nem pó). Pelo buraco aparece **o corredor do outro lado**, e um segurança espiando de volta.
+  Os dois se olham pelo buraco: "?!" (fala 4). Borracha 100 → 94.
+- **Batida forte e arrombamento:** iguais aos de hoje (o close da porta e da cadeira tremendo, a cadeira se
+  despedaçando, "CRAC!", os três seguranças entrando correndo, um sem chapéu).
+- **Sai (desde a v2):** o lápis novo flutuando e a fala "Pela primeira vez em muito tempo, o Téo tinha um lápis
+  inteiro." A mesa com a borracha solta sai na v3.
 
-### Cena 3: A fuga (~5 s)
-- O Téo larga o jaleco no ar (o jaleco cai no chão ou na cara do segurança) e dispara. Um **painel de HQ** desliza:
-  de um lado o Téo correndo, do outro o segurança sem chapéu. Ele entra numa porta.
-
-### Cena 4: A sala do vidro (~21 s, já pronta)
-- A cena `vidro` como está: o lápis novo flutuando na redoma, o toco cego, o martelo, o **"BAM!"**, ele pega o lápis.
-- Acréscimo: quando ele olha o toco e o lápis novo, um **balão de pensamento** com o martelo bonito "planejado"; no
-  risco, sai o martelo torto (o contraste é a piada).
-- Ela termina com a porta estourando e os seguranças entrando: agora são **3**, um sem chapéu.
-
-### Cena 5: O gancho (~8 s)
-- Os 3 seguranças avançam. O Téo, com o **lápis novo e inteiro**, para de ter medo: sorri de lado.
-- **Linhas de foco** radiais de HQ apontam para ele. Ele levanta o lápis para desenhar... e **corta** antes do traço.
-- Quadro de recordatório de HQ: **"CONTINUA..."**.
+### Cena 5: O gancho (~8 s): MUDA POUCO
+- Igual: os três avançam, o Téo olha o que tem nas mãos, olha os seguranças, **sorriso de lado**, linhas de foco,
+  corte antes do gesto, **"CONTINUA..."**.
+- Muda: ele ergue **o toquinho do lápis (3) numa mão e a borracha na outra** (não mais o lápis novo).
 
 ### Vinheta (4 s)
-- A mesma "anedotas", com o lápis **novo, 220, com ponta**.
-
-## Continuidade do lápis
-- Toco **25, sem ponta** do começo até o martelo; o martelo gasta até **3**.
-- Depois do BAM, o lápis **novo, 220, com ponta**, até o fim e na vinheta.
+- A mesma "anedotas", com o toquinho de **3** (não mais o lápis novo de 220).

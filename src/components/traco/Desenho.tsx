@@ -70,6 +70,11 @@ export type LapisStoryboard = {
   encolherDesde?: number;
   /** Lapis cego (ponta quebrada, ep. 3/4): desenha a madeira lascada, sem grafite. */
   semPonta?: boolean;
+  /**
+   * Com `semPonta`: a madeira lascada (e nao a ponta de grafite, que nao
+   * existe) encosta no traco. Padrao false (eps. 3 e 4 como estavam).
+   */
+  pontaNoTraco?: boolean;
 };
 
 export type DesenhoStoryboard = {
@@ -211,10 +216,19 @@ export const estadoLapis = (amostras: Amostra[], b: DesenhoStoryboard, t: number
   if (!p) return null;
   const riscando = t >= inicio && t < fim;
   const ang = L.anguloGraus + (riscando ? balancoRuido(t, `${b.semente}-lapis`, L.balancoGraus, 0.6) : 0);
-  const ponta = noPalco(b, p);
+  const rad = (ang * Math.PI) / 180;
+  const noTraco = noPalco(b, p);
+  // lapis cego: a borda lascada fica (grafite + madeira - 10) antes da origem
+  const recuo =
+    L.semPonta && L.pontaNoTraco
+      ? (LAPIS.grafite + LAPIS.madeira - 10) * L.escala
+      : 0;
+  const ponta = {
+    x: noTraco.x - Math.sin(rad) * recuo,
+    y: noTraco.y + Math.cos(rad) * recuo,
+  };
   // a mao segura logo acima da madeira apontada
   const dist = (LAPIS.grafite + LAPIS.madeira + LAPIS.largura * 0.6) * L.escala;
-  const rad = (ang * Math.PI) / 180;
   const pegada = { x: ponta.x + Math.sin(rad) * dist, y: ponta.y - Math.cos(rad) * dist };
   return { ponta, anguloGraus: ang, pegada, comprimento: comprimentoLapis(b, t) };
 };

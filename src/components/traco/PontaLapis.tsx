@@ -10,8 +10,13 @@ export const LAPIS = {
   largura: 26,
   grafite: 16,
   madeira: 34,
-  /** Comprimento minimo do corpo (o lapis nunca some de todo). */
-  corpoMinimo: 20,
+  /**
+   * Comprimento minimo do corpo (o lapis nunca some de todo). Pequeno para o
+   * toquinho de 3 (ep. 5) ler mais curto que o toco de 25 e o de 1 (ep. 7)
+   * mais curto que o de 3; nos eps. 1 a 6 o lapis nunca passa de 3 para baixo.
+   */
+  corpoMinimo: 1,
+
   ponteira: 18,
   contorno: 4,
 } as const;

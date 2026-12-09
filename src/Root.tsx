@@ -1,6 +1,8 @@
 import React from "react";
-import { Composition, Folder } from "remotion";
+import { Composition, Folder, Still } from "remotion";
+import { Thumb, THUMB_PADRAO } from "./cenas/Thumb";
 import { EpisodioComposition } from "./Episodio";
+import { ApresentacaoComposition } from "./Apresentacao";
 import { TestePortal } from "./laboratorio/TestePortal";
 import { TestePerseguicao } from "./laboratorio/TestePerseguicao";
 import {
@@ -24,12 +26,26 @@ import { TESTE_BONECO_PADRAO, TesteBoneco } from "./laboratorio/TesteBoneco";
 import { TESTE_CABELO_PADRAO } from "./laboratorio/TesteCabelo";
 import { TESTE_TRACO_PADRAO, TesteTraco } from "./laboratorio/TesteTraco";
 import { TESTE_MESA_PADRAO, TesteMesa } from "./laboratorio/TesteMesa";
+import { TesteLetreiro } from "./laboratorio/TesteLetreiro";
 import { ComparaFontesVinheta } from "./laboratorio/ComparaFontesVinheta";
 import { TESTE_CORRIDA_PADRAO, TesteCorrida } from "./laboratorio/TesteCorrida";
 import {
   TESTE_SALAS_OLIVA_PADRAO,
   TesteSalasOliva,
 } from "./laboratorio/TesteSalasOliva";
+import {
+  TESTE_BORRACHA_PADRAO,
+  TESTE_CERCO_PADRAO,
+  TESTE_MURAL_PADRAO,
+  TesteBorracha,
+  TesteCerco,
+  TesteMural,
+} from "./laboratorio/TesteEp6";
+import {
+  TESTE_CHAO_PADRAO,
+  TESTE_RUA_NOITE_PADRAO,
+  TesteEp7,
+} from "./laboratorio/TesteEp7";
 import {
   metadataTesteVinheta,
   TESTE_VINHETA_PADRAO,
@@ -44,6 +60,9 @@ const EPISODIOS: { id: string; pasta: string }[] = [
   { id: "Ep3", pasta: "episodios/ep3" },
   { id: "Ep4", pasta: "episodios/ep4" },
   { id: "Ep5", pasta: "episodios/ep5" },
+  { id: "Ep6", pasta: "episodios/ep6" },
+  { id: "Ep7", pasta: "episodios/ep7" },
+
 ];
 
 const FORMATO = { fps: 30, width: 1080, height: 1920 } as const;
@@ -54,7 +73,11 @@ export const RemotionRoot: React.FC = () => {
       {EPISODIOS.map((ep) => (
         <EpisodioComposition key={ep.id} id={ep.id} pasta={ep.pasta} />
       ))}
+      {/* video de apresentacao 16:9 (canal), com clipes dos episodios */}
+      <ApresentacaoComposition />
+      <Still id="Thumb" component={Thumb} width={1280} height={720} defaultProps={THUMB_PADRAO} />
       <Folder name="laboratorio">
+        <Composition id="TesteLetreiro" component={TesteLetreiro} durationInFrames={1} fps={30} width={1920} height={1080} />
         <Composition
           id="TesteLaboratorio"
           component={TesteLaboratorio}
@@ -169,6 +192,42 @@ export const RemotionRoot: React.FC = () => {
           {...FORMATO}
           defaultProps={TESTE_MARTELO_UMA_MAO_PADRAO}
         />
+        <Composition
+          id="TesteBorracha"
+          component={TesteBorracha}
+          durationInFrames={5 * 30}
+          {...FORMATO}
+          defaultProps={TESTE_BORRACHA_PADRAO}
+        />
+        <Composition
+          id="TesteMural"
+          component={TesteMural}
+          durationInFrames={2 * 30}
+          {...FORMATO}
+          defaultProps={TESTE_MURAL_PADRAO}
+        />
+        <Composition
+          id="TesteCerco"
+          component={TesteCerco}
+          durationInFrames={6 * 30}
+          {...FORMATO}
+          defaultProps={TESTE_CERCO_PADRAO}
+        />
+        <Composition
+          id="TesteRuaNoite"
+          component={TesteEp7}
+          durationInFrames={1 * 30}
+          {...FORMATO}
+          defaultProps={TESTE_RUA_NOITE_PADRAO}
+        />
+        <Composition
+          id="TesteChaoRua"
+          component={TesteEp7}
+          durationInFrames={7 * 30}
+          {...FORMATO}
+          defaultProps={TESTE_CHAO_PADRAO}
+        />
+
       </Folder>
     </>
   );

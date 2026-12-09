@@ -1,0 +1,161 @@
+{
+  "provisorio": true,
+  "nota": "PROVISORIO: tempos estimados (sem audio), 0,12 s + 0,055 s por letra, 0,04 s entre palavras e 0,6 s entre frases. Ep6 v2 (mudanca de historia de 08/12/2026, roteiro-ep6.md v2): as quatro falas novas.",
+  "palavras": [
+    {
+      "palavra": "Apagar",
+      "inicio": 1.4,
+      "fim": 1.85
+    },
+    {
+      "palavra": "gastava",
+      "inicio": 1.89,
+      "fim": 2.4
+    },
+    {
+      "palavra": "a",
+      "inicio": 2.44,
+      "fim": 2.61
+    },
+    {
+      "palavra": "borracha",
+      "inicio": 2.65,
+      "fim": 3.21
+    },
+    {
+      "palavra": "Mas",
+      "inicio": 3.85,
+      "fim": 4.13
+    },
+    {
+      "palavra": "era",
+      "inicio": 4.17,
+      "fim": 4.46
+    },
+    {
+      "palavra": "bem",
+      "inicio": 4.5,
+      "fim": 4.79
+    },
+    {
+      "palavra": "mais",
+      "inicio": 4.83,
+      "fim": 5.17
+    },
+    {
+      "palavra": "rápido",
+      "inicio": 5.21,
+      "fim": 5.66
+    },
+    {
+      "palavra": "que",
+      "inicio": 5.7,
+      "fim": 5.98
+    },
+    {
+      "palavra": "desenhar",
+      "inicio": 6.02,
+      "fim": 6.58
+    },
+    {
+      "palavra": "E",
+      "inicio": 13.9,
+      "fim": 14.08
+    },
+    {
+      "palavra": "não",
+      "inicio": 14.12,
+      "fim": 14.4
+    },
+    {
+      "palavra": "deixava",
+      "inicio": 14.44,
+      "fim": 14.95
+    },
+    {
+      "palavra": "nada",
+      "inicio": 14.98,
+      "fim": 15.32
+    },
+    {
+      "palavra": "para",
+      "inicio": 15.37,
+      "fim": 15.71
+    },
+    {
+      "palavra": "trás",
+      "inicio": 15.75,
+      "fim": 16.09
+    },
+    {
+      "palavra": "Alguém",
+      "inicio": 22.4,
+      "fim": 22.85
+    },
+    {
+      "palavra": "já",
+      "inicio": 22.89,
+      "fim": 23.12
+    },
+    {
+      "palavra": "sabia",
+      "inicio": 23.16,
+      "fim": 23.55
+    },
+    {
+      "palavra": "o",
+      "inicio": 23.59,
+      "fim": 23.77
+    },
+    {
+      "palavra": "que",
+      "inicio": 23.81,
+      "fim": 24.09
+    },
+    {
+      "palavra": "aqueles",
+      "inicio": 24.13,
+      "fim": 24.64
+    },
+    {
+      "palavra": "dois",
+      "inicio": 24.68,
+      "fim": 25.02
+    },
+    {
+      "palavra": "faziam",
+      "inicio": 25.06,
+      "fim": 25.51
+    },
+    {
+      "palavra": "E",
+      "inicio": 29.3,
+      "fim": 29.48
+    },
+    {
+      "palavra": "só",
+      "inicio": 29.52,
+      "fim": 29.75
+    },
+    {
+      "palavra": "existia",
+      "inicio": 29.79,
+      "fim": 30.29
+    },
+    {
+      "palavra": "um",
+      "inicio": 30.33,
+      "fim": 30.56
+    },
+    {
+      "palavra": "de",
+      "inicio": 30.6,
+      "fim": 30.83
+    },
+    {
+      "palavra": "cada",
+      "inicio": 30.87,
+      "fim": 31.21
+    }
+  ]
+}

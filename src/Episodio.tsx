@@ -75,7 +75,7 @@ export const Episodio: React.FC<Props> = ({ pasta, storyboard }) => {
         const extra = framesTransicao(cenas[i + 1], fps);
         return (
           <Sequence key={cena.id} name={cena.id} from={de} durationInFrames={duracao + extra}>
-            <InicioCenaSegundos.Provider value={de / fps}>
+            <InicioCenaSegundos.Provider value={cena.relogioSegundos ?? de / fps}>
               <Entrada quadros={framesTransicao(cena, fps)}>
                 <AvancoRapido avanco={cena.avancoRapido} semente={cena.id}>
                   <Cena cena={cena} />

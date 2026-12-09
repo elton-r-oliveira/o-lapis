@@ -4,6 +4,7 @@ import { clamp01, lerp, suave } from "../../animacao/tempo";
 import { PALETA } from "../../estilo/paleta";
 import { dRetangulo, EstiloLinha, LinhaLapis } from "../traco/LinhaLapis";
 import { LAPIS, PontaLapis } from "../traco/PontaLapis";
+import { BORRACHA, Borracha, EtiquetaNaoUsar } from "../objetos/Borracha";
 
 // Sala do vidro (ep. 4, cenas 5 e 6), vista de lado como o laboratorio.
 // Parede lisa (com espaco livre para o Teo riscar o martelo), chao
@@ -20,7 +21,7 @@ import { LAPIS, PontaLapis } from "../traco/PontaLapis";
 // pulso e apaga. O lapis nao ferve (objeto do mundo).
 // So grafite: mundo comum. Nenhum tempo fixo aqui: tudo vem do storyboard.
 
-export type SalaVidroStoryboard = {
+type SalaVidroCompleta = {
   semente: string;
   chaoY: number;
   topoY: number;
@@ -88,9 +89,72 @@ export type SalaVidroStoryboard = {
     giroGrausPorSegundo: number;
   };
   lapisRetiradoEm?: number;
+  /**
+   * Ep. 5 v3: em vez do lapis novo, a redoma guarda a BORRACHA (parada no
+   * suporte, sem flutuar nem brilhar), com a etiqueta "NAO USAR" pendurada na
+   * placa do pedestal. `retiradaEm`: quando ele pega a borracha (some daqui).
+   */
+  conteudo?: {
+    borracha: { tamanho: number; escala: number };
+    suporteAlturaPx: number;
+    etiqueta?: { escala: number; dx: number };
+    retiradaEm?: number;
+  };
   traco: EstiloLinha;
   tracoLeve: EstiloLinha;
+  /**
+   * Ep. 5 (mudanca de historia): a sala vira a SALA DE TESTES. Sem pedestal,
+   * redoma nem lapis novo: uma bancada com objetos de teste, uma mesinha (onde
+   * a cena poe a borracha), uma prancheta e marcas de medicao na parede, e o
+   * borrao de grafite que a mao do Teo deixou na parede (aparece em `em`).
+   * O facho de luz fica em cima da mesinha.
+   */
+  testes?: SalaTestes;
 };
+
+/** O que so a sala do vidro (ep. 4) usa: na sala de testes (ep. 5) pode faltar. */
+type CamposVitrine = "areaRisco" | "pedestal" | "redoma" | "lapis" | "impacto" | "cacos";
+export type SalaVidroStoryboard = Omit<SalaVidroCompleta, CamposVitrine> &
+  Partial<Pick<SalaVidroCompleta, CamposVitrine>>;
+const VITRINE_VAZIA: Pick<SalaVidroCompleta, CamposVitrine> = {
+  areaRisco: { x: 0, y: 0, largura: 0, altura: 0 },
+  pedestal: { x: 0, fundoPx: 0, largura: 0, altura: 0 },
+  redoma: { raio: 0, alturaParede: 0 },
+  lapis: { comprimento: 0, escala: 0, suporteAlturaPx: 0 },
+  impacto: { dx: 0, dy: 0 },
+  cacos: {
+    quantidade: 0,
+    tamanhoPx: [0, 0],
+    velocidade: [0, 0],
+    subida: 0,
+    gravidade: 0,
+    chao: [0, 0],
+    espalharPx: 0,
+    abertura: 0,
+    giroGrausPorSegundo: 0,
+  },
+};
+const completa = (s: SalaVidroStoryboard): SalaVidroCompleta => ({ ...VITRINE_VAZIA, ...s });
+
+export type SalaTestes = {
+  /** Mesinha: centro (x), base no chao a `fundoPx` do rodape, tampo a `alturaPx` da base. Opcional. */
+  mesa?: { x: number; fundoPx: number; largura: number; alturaPx: number };
+  /** Bancada encostada na parede (base no rodape). */
+  bancada: { x0: number; x1: number; alturaPx: number };
+  prancheta: { x: number; y: number };
+  /** Regua de medicao pintada na parede: x e o trecho (y) que ela cobre. */
+  medidas: { x: number; de: number; ate: number };
+  borrao?: { x: number; y: number; escala: number; em: number };
+};
+
+/** Tampo da mesinha da sala de testes (onde a borracha fica). */
+export const tampoMesaTestes = (s: SalaVidroStoryboard) =>
+  s.testes?.mesa
+    ? {
+        x: s.testes.mesa.x,
+        y: s.chaoY + s.testes.mesa.fundoPx - s.testes.mesa.alturaPx,
+      }
+    : null;
 
 export type LapisFlutua = {
   /** Folga media (px) entre o topo do suporte e o pe (ponteira) do lapis. */
@@ -153,7 +217,8 @@ export type LapisBrilho = {
 };
 
 /** Pose do lapis flutuando no instante t (s): ponta (em cima), centro e angulo do PontaLapis. */
-export const lapisNoInstante = (s: SalaVidroStoryboard, t: number) => {
+export const lapisNoInstante = (s0: SalaVidroStoryboard, t: number) => {
+  const s = completa(s0);
   const c = coordenadasSalaVidro(s);
   const f = s.lapis.flutua;
   if (!f) return { ponta: c.pontaLapis, centro: c.centroLapis, anguloGraus: c.anguloLapisGraus, deslocamentoY: 0 };
@@ -189,7 +254,8 @@ export const tremorDaPorta = (s: SalaVidroStoryboard, t: number) => {
 };
 
 /** Coordenadas uteis para a cena (porta, area do desenho, redoma, lapis, chao). */
-export const coordenadasSalaVidro = (s: SalaVidroStoryboard) => {
+export const coordenadasSalaVidro = (s0: SalaVidroStoryboard) => {
+  const s = completa(s0);
   const baseRedoma = s.chaoY + s.pedestal.fundoPx - s.pedestal.altura;
   const r = s.redoma.raio;
   const total = (LAPIS.grafite + LAPIS.madeira + s.lapis.comprimento + LAPIS.ponteira) * s.lapis.escala;
@@ -239,7 +305,8 @@ type Caco = {
   tChao: number;
 };
 
-const cacosDaRedoma = (s: SalaVidroStoryboard): Caco[] => {
+const cacosDaRedoma = (s0: SalaVidroStoryboard): Caco[] => {
+  const s = completa(s0);
   const c = coordenadasSalaVidro(s);
   const r = s.redoma.raio;
   const base = c.topoPedestal.y;
@@ -298,6 +365,139 @@ const cacosDaRedoma = (s: SalaVidroStoryboard): Caco[] => {
   });
 };
 
+/** A sala de testes (so grafite): bancada, objetos de teste, prancheta, regua, mesinha e o borrao. */
+const DecorTestes: React.FC<{
+  s: SalaVidroStoryboard;
+  T: SalaTestes;
+  t: number;
+  linha: (d: string, chave: string, cor: string, leve?: boolean) => React.ReactNode;
+}> = ({ s, T, t, linha }) => {
+  const b = T.bancada;
+  const topo = s.chaoY - b.alturaPx;
+  const tampo = dRetangulo(b.x0, topo, b.x1 - b.x0, 26);
+  const pernas = [b.x0 + 30, b.x1 - 54].map((x) => dRetangulo(x, topo + 26, 24, b.alturaPx - 26));
+  const prateleira = dRetangulo(b.x0 + 30, s.chaoY - b.alturaPx * 0.3, b.x1 - b.x0 - 60, 16);
+  // objetos de teste em cima da bancada: um cubo, uma caneca, um vaso (com etiquetinhas numeradas)
+  const w = b.x1 - b.x0;
+  const cx1 = b.x0 + w * 0.2;
+  const cx2 = b.x0 + w * 0.5;
+  const cx3 = b.x0 + w * 0.78;
+  const cubo = `M ${cx1 - 45} ${topo} L ${cx1 - 45} ${topo - 90} L ${cx1 + 45} ${topo - 90} L ${cx1 + 45} ${topo} Z`;
+  const cuboTopo = `M ${cx1 - 45} ${topo - 90} L ${cx1 - 25} ${topo - 112} L ${cx1 + 65} ${topo - 112} L ${cx1 + 45} ${topo - 90} Z`;
+  const cuboLado = `M ${cx1 + 45} ${topo} L ${cx1 + 65} ${topo - 22} L ${cx1 + 65} ${topo - 112} L ${cx1 + 45} ${topo - 90} Z`;
+  const caneca = `M ${cx2 - 36} ${topo - 80} L ${cx2 - 32} ${topo} L ${cx2 + 32} ${topo} L ${cx2 + 36} ${topo - 80} Z`;
+  const alca = `M ${cx2 + 34} ${topo - 64} Q ${cx2 + 66} ${topo - 58} ${cx2 + 33} ${topo - 22}`;
+  const vaso = `M ${cx3 - 18} ${topo - 120} L ${cx3 - 14} ${topo - 96} Q ${cx3 - 50} ${topo - 60} ${cx3 - 28} ${topo} L ${cx3 + 28} ${topo} Q ${cx3 + 50} ${topo - 60} ${cx3 + 14} ${topo - 96} L ${cx3 + 18} ${topo - 120} Z`;
+  const etiquetas = [cx1, cx2, cx3].map((x, i) => (
+    <g key={`et-${i}`}>
+      <rect x={x - 16} y={topo + 34} width={32} height={20} fill={PALETA.branco} />
+      {linha(dRetangulo(x - 16, topo + 34, 32, 20), `etq-${i}`, PALETA.grafite, true)}
+      {linha(`M ${x - 8} ${topo + 44} L ${x + 8} ${topo + 44}`, `etq-l-${i}`, PALETA.grafiteClaro, true)}
+    </g>
+  ));
+  // prancheta pendurada num prego, com a lista de testes
+  const pr = T.prancheta;
+  const prancheta = dRetangulo(pr.x - 70, pr.y, 140, 190);
+  const folha = dRetangulo(pr.x - 56, pr.y + 26, 112, 150);
+  const prendedor = dRetangulo(pr.x - 30, pr.y - 8, 60, 24);
+  // regua na parede
+  const md = T.medidas;
+  const passos = Math.floor((md.ate - md.de) / 40);
+  // mesinha da borracha
+  const m = T.mesa;
+  const mesinha = (() => {
+    if (!m) return null;
+    const base = s.chaoY + m.fundoPx;
+    const tampoY = base - m.alturaPx;
+    const tampoMesa = dRetangulo(m.x - m.largura / 2, tampoY, m.largura, 22);
+    const pernaMesa = dRetangulo(m.x - 14, tampoY + 22, 28, m.alturaPx - 22 - 16);
+    const peMesa = dRetangulo(m.x - m.largura * 0.32, base - 16, m.largura * 0.64, 16);
+    return (
+      <>
+        <path d={peMesa} fill={PALETA.grafite} />
+        <path d={pernaMesa} fill={PALETA.grafiteClaro} />
+        {linha(pernaMesa, "mesa-perna", PALETA.grafite)}
+        <path d={tampoMesa} fill={PALETA.papelSombra} />
+        {linha(tampoMesa, "mesa-tampo", PALETA.grafite)}
+      </>
+    );
+  })();
+  // o borrao: a marca da mao suja de grafite (palma e quatro dedos arrastados)
+  const bo = T.borrao;
+  const borrao =
+    bo && t >= bo.em ? (
+      <g transform={`translate(${bo.x} ${bo.y}) scale(${bo.escala})`} opacity={0.75}>
+        <ellipse cx={0} cy={14} rx={34} ry={40} fill={PALETA.grafiteClaro} />
+        {[-24, -8, 8, 24].map((dx, i) => (
+          <path
+            key={i}
+            d={`M ${dx * 0.9} ${-16} L ${dx * 1.15} ${-58 - (i === 1 || i === 2 ? 10 : 0)}`}
+            stroke={PALETA.grafiteClaro}
+            strokeWidth={15}
+            strokeLinecap="round"
+          />
+        ))}
+        <path d="M 30 22 L 52 0" stroke={PALETA.grafiteClaro} strokeWidth={15} strokeLinecap="round" />
+      </g>
+    ) : null;
+  return (
+    <g>
+      {/* regua de medicao e borrao (na parede, atras de tudo) */}
+      {linha(`M ${md.x} ${md.de} L ${md.x} ${md.ate}`, "regua", PALETA.grafite)}
+      {Array.from({ length: passos + 1 }, (_, i) =>
+        linha(
+          `M ${md.x} ${md.de + i * 40} L ${md.x + (i % 5 === 0 ? 40 : 20)} ${md.de + i * 40}`,
+          `regua-${i}`,
+          PALETA.grafite,
+          true,
+        ),
+      )}
+      {borrao}
+      <path d={prancheta} fill={PALETA.grafiteClaro} />
+      {linha(prancheta, "prancheta", PALETA.grafite)}
+      <path d={folha} fill={PALETA.branco} />
+      {linha(folha, "prancheta-folha", PALETA.grafite, true)}
+      {[0, 1, 2, 3, 4].map((i) =>
+        linha(
+          `M ${pr.x - 44} ${pr.y + 50 + i * 26} L ${pr.x + (i % 2 ? 20 : 36)} ${pr.y + 50 + i * 26}`,
+          `prancheta-l-${i}`,
+          PALETA.grafiteClaro,
+          true,
+        ),
+      )}
+      <path d={prendedor} fill={PALETA.grafite} />
+      <circle cx={pr.x} cy={pr.y - 30} r={6} fill={PALETA.grafiteEscuro} />
+      {linha(`M ${pr.x} ${pr.y - 30} L ${pr.x - 26} ${pr.y - 6} M ${pr.x} ${pr.y - 30} L ${pr.x + 26} ${pr.y - 6}`, "prancheta-fio", PALETA.grafite, true)}
+      {/* bancada */}
+      {pernas.map((d, i) => (
+        <g key={`perna-${i}`}>
+          <path d={d} fill={PALETA.grafiteClaro} />
+          {linha(d, `perna-${i}`, PALETA.grafite)}
+        </g>
+      ))}
+      <path d={prateleira} fill={PALETA.papelSombra} />
+      {linha(prateleira, "prateleira", PALETA.grafite)}
+      <path d={tampo} fill={PALETA.papelSombra} />
+      {linha(tampo, "tampo", PALETA.grafite)}
+      {/* objetos de teste */}
+      <path d={cuboLado} fill={PALETA.grafiteClaro} />
+      <path d={cuboTopo} fill={PALETA.papelSombra} />
+      <path d={cubo} fill={PALETA.papel} />
+      {linha(cubo, "cubo", PALETA.grafite)}
+      {linha(cuboTopo, "cubo-topo", PALETA.grafite)}
+      {linha(cuboLado, "cubo-lado", PALETA.grafite)}
+      <path d={caneca} fill={PALETA.papel} />
+      {linha(caneca, "caneca", PALETA.grafite)}
+      {linha(alca, "alca", PALETA.grafite)}
+      <path d={vaso} fill={PALETA.papelSombra} />
+      {linha(vaso, "vaso", PALETA.grafite)}
+      {etiquetas}
+      {/* mesinha (v2; na v3 a borracha fica na redoma) */}
+      {mesinha}
+    </g>
+  );
+};
+
 export const SalaVidro: React.FC<{
   sala: SalaVidroStoryboard;
   /**
@@ -305,7 +505,8 @@ export const SalaVidro: React.FC<{
    * desenhar os cacos NA FRENTE dos personagens: fundo -> personagens -> cacos).
    */
   camada?: "tudo" | "fundo" | "cacos";
-}> = ({ sala: s, camada = "tudo" }) => {
+}> = ({ sala: s0, camada = "tudo" }) => {
+  const s = completa(s0);
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -349,7 +550,11 @@ export const SalaVidro: React.FC<{
   const base = c.topoPedestal.y;
   const r = s.redoma.raio;
   const hp = s.redoma.alturaParede;
-  const cx = pe.x;
+  const T = s.testes;
+  const cx = T?.mesa ? T.mesa.x : pe.x;
+  // a redoma aparece na sala do vidro (ep. 4) e na de testes quando o storyboard traz o pedestal (ep. 5 v3)
+  const comRedoma = !T || !!s0.pedestal;
+  const ct = s.conteudo;
   const quebrou = s.quebraEm !== undefined && t >= s.quebraEm;
   const domo = `M ${cx - r} ${base} L ${cx - r} ${base - hp} A ${r} ${r} 0 0 1 ${cx + r} ${base - hp} L ${cx + r} ${base}`;
   const placaW = r * 2 + 50;
@@ -370,7 +575,7 @@ export const SalaVidro: React.FC<{
 
   // ---- lapis ----
   const lapisVisivel = s.lapisRetiradoEm === undefined || t < s.lapisRetiradoEm;
-  const sup = s.lapis.suporteAlturaPx;
+  const sup = ct ? ct.suporteAlturaPx : s.lapis.suporteAlturaPx;
   // flutuando: depois de retirado, o brilho fica onde o lapis estava (ultimo instante)
   const lp = lapisNoInstante(s, lapisVisivel ? t : (s.lapisRetiradoEm as number));
   const fl = s.lapis.flutua;
@@ -589,18 +794,37 @@ export const SalaVidro: React.FC<{
         </g>
       ) : null}
 
+      {T ? <DecorTestes s={s} T={T} t={t} linha={linha} /> : null}
+      {!comRedoma ? null : (
+      <>
       {/* pedestal */}
       <rect x={cx - pedBaseW / 2} y={peChao - 30} width={pedBaseW} height={30} fill={PALETA.grafite} />
       <path d={coluna} fill={PALETA.papelSombra} />
       {linha(coluna, "coluna", PALETA.grafite)}
       {linha(`M ${cx - colunaW / 2 + 40} ${base + 60} L ${cx - colunaW / 2 + 40} ${peChao - 60}`, "frisa", PALETA.grafiteClaro, true)}
       <rect x={cx - placaW / 2} y={base} width={placaW} height={28} fill={PALETA.grafiteEscuro} />
+      {ct?.etiqueta ? (
+        <g
+          transform={`translate(${cx + ct.etiqueta.dx} ${base + 22}) rotate(${3 * Math.sin(t * 1.7)}) scale(${ct.etiqueta.escala})`}
+        >
+          <EtiquetaNaoUsar />
+        </g>
+      ) : null}
 
       {/* brilho atras (raios e halo), suporte, mancha de luz e o lapis novo (flutuando ou no suporte) */}
       {brilho.atras}
       {bloco}
       {manchaSuporte}
-      {lapisVisivel ? (
+      {ct ? (
+        ct.retiradaEm === undefined || t < ct.retiradaEm ? (
+          // a borracha parada no suporte (a base dela encosta no bloco)
+          <g
+            transform={`translate(${cx} ${base - sup - 8 - (BORRACHA.altura / 2 + BORRACHA.lado) * ct.borracha.escala}) scale(${ct.borracha.escala})`}
+          >
+            <Borracha tamanho={ct.borracha.tamanho} />
+          </g>
+        ) : null
+      ) : lapisVisivel ? (
         <PontaLapis
           x={lp.ponta.x}
           y={lp.ponta.y}
@@ -649,6 +873,8 @@ export const SalaVidro: React.FC<{
 
       {/* faiscas na frente do vidro */}
       {brilho.frente}
+      </>
+      )}
 
       {/* cacos voando e depois deitados no chao */}
       {camada === "tudo" ? pedacos : null}

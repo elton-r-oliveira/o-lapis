@@ -3,6 +3,8 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 import { escalaDeformacao, pulsoElastico } from "../../animacao/deformacao";
 import { clamp01, lerp, suave } from "../../animacao/tempo";
 import {
+  FORMAS_MARTELO,
+  FormaMartelo,
   MARTELO_CABECA,
   MARTELO_CABO,
   MARTELO_EMPUNHADURA,
@@ -70,7 +72,107 @@ const CABECA_FECHADA = `${MARTELO_CABECA} Z`;
  * (a escala e o giro ficam com quem chama). Cabeca para cima (y negativo).
  * Use `pontoNoMartelo` para achar a mao de cima e a cabeca no palco.
  */
-export const MarteloForma: React.FC<{ id: string }> = ({ id }) => {
+export const MarteloForma: React.FC<{ id: string; forma?: FormaMartelo }> = ({
+  id,
+  forma = "reto",
+}) => {
+  if (forma === "torto") return <MarteloTortoForma id={id} />;
+  return <MarteloRetoForma id={id} />;
+};
+
+/**
+ * O martelo TORTO real (ep. 5): a mesma silhueta do desenho torto
+ * (MARTELO_TORTO_*), em madeira chapada: cabeca desigual, aneis tortos, cabo
+ * curvo. Pivo na pegada, como o reto.
+ */
+const MarteloTortoForma: React.FC<{ id: string }> = ({ id }) => {
+  const uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const base = `${ID(id)}-torto-${uid}`;
+  const F = FORMAS_MARTELO.torto;
+  const cabeca = `${F.cabeca} Z`;
+  const cabo = `${F.cabo} Z`;
+  const { pegada } = F.pontos;
+  return (
+    <g transform={`translate(${-pegada.x} ${-pegada.y})`}>
+      <defs>
+        <clipPath id={`${base}-cabeca`}>
+          <path d={cabeca} />
+        </clipPath>
+        <clipPath id={`${base}-cabo`}>
+          <path d={cabo} />
+        </clipPath>
+      </defs>
+      {/* cabo: sombra (o proprio cabo deslocado), base e luz */}
+      <path d={cabo} fill={PALETA.realMadeiraEscura} />
+      <g clipPath={`url(#${base}-cabo)`}>
+        <path d={cabo} fill={PALETA.realMadeira} transform="translate(-12 0)" />
+        <path
+          d="M -16 -100 C -18 -20 -2 50 6 128"
+          fill="none"
+          stroke={PALETA.realMadeiraClara}
+          strokeWidth={9}
+          strokeLinecap="round"
+        />
+        {F.empunhadura.map((d, k) => (
+          <path
+            key={k}
+            d={d}
+            stroke={PALETA.realMadeiraEscura}
+            strokeWidth={11}
+            strokeLinecap="round"
+          />
+        ))}
+      </g>
+      {/* cabeca: sombra embaixo, base deslocada para cima, faixa de luz, veio */}
+      <path d={cabeca} fill={PALETA.realMadeiraEscura} />
+      <g clipPath={`url(#${base}-cabeca)`}>
+        <path
+          d={cabeca}
+          fill={PALETA.realMadeira}
+          transform="translate(-6 -16) scale(0.96 0.97)"
+        />
+        <path
+          d="M -158 -282 C -70 -300 40 -278 140 -250"
+          fill="none"
+          stroke={PALETA.realMadeiraClara}
+          strokeWidth={14}
+          strokeLinecap="round"
+        />
+        <path
+          d="M -80 -196 C -44 -208 -6 -186 34 -200"
+          fill="none"
+          stroke={PALETA.realMadeiraEscura}
+          strokeWidth={6}
+          strokeLinecap="round"
+        />
+        {/* aneis de metal (tortos como no desenho) */}
+        {F.aneis.map((d, k) => (
+          <g key={k}>
+            <path d={d} fill="none" stroke={PALETA.grafite} strokeWidth={26} />
+            <path
+              d={d}
+              fill="none"
+              stroke={PALETA.grafiteClaro}
+              strokeWidth={5}
+              strokeLinecap="round"
+              transform={`translate(${k === 0 ? 6 : -6} -6)`}
+            />
+          </g>
+        ))}
+      </g>
+      <ellipse
+        cx={-80}
+        cy={-270}
+        rx={18}
+        ry={6}
+        transform="rotate(-8 -80 -270)"
+        fill={PALETA.branco}
+      />
+    </g>
+  );
+};
+
+const MarteloRetoForma: React.FC<{ id: string }> = ({ id }) => {
   const uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const base = `${ID(id)}-${uid}`;
   const clipCabeca = `martelo-cabeca-${base}`;
@@ -178,8 +280,11 @@ export const pontoNoMartelo = (pose: PoseMartelo, p: Pt): Pt => {
 };
 
 /** A pose em que o martelo esta no desenho da parede (pegada no palco). */
-export const poseNoDesenho = (b: DesenhoStoryboard): PoseMartelo => {
-  const p = noPalco(b, MARTELO_PONTOS.pegada);
+export const poseNoDesenho = (
+  b: DesenhoStoryboard,
+  forma: FormaMartelo = "reto",
+): PoseMartelo => {
+  const p = noPalco(b, FORMAS_MARTELO[forma].pontos.pegada);
   return { x: p.x, y: p.y, anguloGraus: 0, escala: b.escala };
 };
 
@@ -189,9 +294,10 @@ export const poseMarteloReal = (
   b: DesenhoStoryboard,
   t: number,
   destino?: PoseMartelo,
+  forma: FormaMartelo = "reto",
 ): (PoseMartelo & { sx: number; sy: number; destaque: number }) | null => {
   if (t < r.em) return null;
-  const de = poseNoDesenho(b);
+  const de = poseNoDesenho(b, forma);
   const para: PoseMartelo = destino ?? {
     ...r.destino,
     escala: r.destino.escala ?? b.escala,
@@ -231,15 +337,18 @@ export const MarteloReal: React.FC<{
   destinoNoTempo?: (t: number) => PoseMartelo;
   /** Deixa de desenhar neste instante (a cena passa a desenhar a MarteloForma nas maos). */
   ate?: number;
-}> = ({ martelo: r, desenho: b, destinoNoTempo, ate }) => {
+  /** A forma (a mesma do desenho de onde ele sai). */
+  forma?: FormaMartelo;
+}> = ({ martelo: r, desenho: b, destinoNoTempo, ate, forma = "reto" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   if (ate !== undefined && t >= ate) return null;
-  const pose = poseMarteloReal(r, b, t, destinoNoTempo?.(t));
+  const pose = poseMarteloReal(r, b, t, destinoNoTempo?.(t), forma);
   if (!pose) return null;
   // sombra chapada na parede: mesma silhueta, deslocada; some quando ele se afasta
-  const de = poseNoDesenho(b);
+  const de = poseNoDesenho(b, forma);
+  const F = FORMAS_MARTELO[forma];
   const sombraU = pose.destaque;
   return (
     <g>
@@ -248,16 +357,16 @@ export const MarteloReal: React.FC<{
           transform={`translate(${de.x + r.sombraPx.x * sombraU} ${de.y + r.sombraPx.y * sombraU}) scale(${de.escala})`}
           opacity={sombraU}
         >
-          <g transform={`translate(${-MARTELO_PONTOS.pegada.x} ${-MARTELO_PONTOS.pegada.y})`}>
-            <path d={CABO_FECHADO} fill={PALETA.papelSombra} />
-            <path d={CABECA_FECHADA} fill={PALETA.papelSombra} />
+          <g transform={`translate(${-F.pontos.pegada.x} ${-F.pontos.pegada.y})`}>
+            <path d={`${F.cabo} Z`} fill={PALETA.papelSombra} />
+            <path d={`${F.cabeca} Z`} fill={PALETA.papelSombra} />
           </g>
         </g>
       ) : null}
       <g
         transform={`translate(${pose.x} ${pose.y}) rotate(${pose.anguloGraus}) scale(${pose.escala * pose.sx} ${pose.escala * pose.sy})`}
       >
-        <MarteloForma id={b.semente} />
+        <MarteloForma id={b.semente} forma={forma} />
       </g>
     </g>
   );

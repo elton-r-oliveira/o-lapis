@@ -10,6 +10,7 @@ import { BalaoPensamento } from "../components/balao/BalaoPensamento";
 import { Janela } from "../components/cenarios/Janela";
 import { Folha, Mesa } from "../components/cenarios/Mesa";
 import { LapisMesa } from "../components/objetos/LapisMesa";
+import { ObjetosMesa } from "../components/objetos/ObjetosMesa";
 import {
   BASE_Y,
   CENTRO_MACA,
@@ -18,6 +19,8 @@ import {
 } from "../components/objetos/MacaReal";
 import { Palco, Papel } from "../components/palco/Palco";
 import { Perseguidor } from "../components/personagens/Perseguidor";
+import { SegurancaParado } from "../components/personagens/Multidao";
+import { clamp01, lerp } from "../animacao/tempo";
 import { Desenho, estadoLapis, useAmostras } from "../components/traco/Desenho";
 import { PontaLapis } from "../components/traco/PontaLapis";
 import { DESENHOS } from "../desenhos";
@@ -37,13 +40,33 @@ export const CenaQuarto: React.FC<{ cena: CenaQuartoStoryboard }> = ({
   const dados = DESENHOS[cena.desenho?.nome ?? "maca"];
   const amostras = useAmostras(dados);
   const config = cena.desenho?.config;
-  const lapis = config ? estadoLapis(amostras, config, t) : null;
+  const semLapis = cena.lapisDesde !== undefined && t < cena.lapisDesde;
+  const lapis = config && !semLapis ? estadoLapis(amostras, config, t) : null;
 
   const m = cena.maca;
   const naMao = m?.naMao && t >= m.naMao.em ? m.naMao : null;
   const mordida = m?.mordidaEm !== undefined && t >= m.mordidaEm;
   const teo = cena.teo;
-  const objetoNaMaoD =
+  const sj = cena.sombraJanela;
+
+  const tocoM = cena.objetosMesa?.toco;
+  const tocoNaMao =
+    tocoM && tocoM.em !== undefined && t < tocoM.em
+      ? (rotMundo: number) => (
+          // o toquinho deitado entre os dedos, a caminho da mesa
+          <g transform={`rotate(${-rotMundo}) scale(${1 / teo.escala})`}>
+            <PontaLapis
+              x={-20}
+              y={6}
+              anguloGraus={tocoM.anguloGraus}
+              comprimento={tocoM.comprimento}
+              escala={tocoM.escala}
+              semPonta={tocoM.semPonta}
+            />
+          </g>
+        )
+      : null;
+  const objetoNaMaoD = tocoNaMao ?? (
     m && naMao
       ? (rotMundo: number) => (
           // em pe no mundo, no tamanho do mundo; centro da maca na mao + deslocamento
@@ -55,9 +78,10 @@ export const CenaQuarto: React.FC<{ cena: CenaQuartoStoryboard }> = ({
             </g>
           </g>
         )
-      : null;
+      : null);
 
   return (
+
     <Palco>
       <Camera2D
         camera={cena.camera}
@@ -72,6 +96,21 @@ export const CenaQuarto: React.FC<{ cena: CenaQuartoStoryboard }> = ({
           {(cena.perseguidores ?? []).map((p, k) => (
             <Perseguidor key={k} perseguidor={p} />
           ))}
+          {/* ep. 7: a sombra discreta de um perseguidor passando la fora */}
+          {sj && t >= sj.em && t < sj.ate ? (
+            <g
+              opacity={
+                sj.opacidade *
+                Math.min(
+                  clamp01((t - sj.em) / Math.max(1e-3, sj.esmaecerSegundos)),
+                  clamp01((sj.ate - t) / Math.max(1e-3, sj.esmaecerSegundos)),
+                )
+              }
+              transform={`translate(${lerp(sj.deX, sj.paraX, (t - sj.em) / Math.max(1e-3, sj.ate - sj.em))} ${sj.y}) scale(${sj.escala})`}
+            >
+              <SegurancaParado />
+            </g>
+          ) : null}
         </Janela>
         <Boneco boneco={teo} camada="corpo" />
         <Mesa mesa={cena.mesa} />
@@ -89,6 +128,8 @@ export const CenaQuarto: React.FC<{ cena: CenaQuartoStoryboard }> = ({
           />
         ) : null}
         {cena.lapisMesa ? <LapisMesa lapis={cena.lapisMesa} /> : null}
+        {cena.objetosMesa ? <ObjetosMesa objetos={cena.objetosMesa} t={t} /> : null}
+
         <Boneco
           boneco={teo}
           camada="bracos"

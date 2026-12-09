@@ -10,6 +10,9 @@ import { CenaVinheta } from "./CenaVinheta";
 import { CenaLaboratorio } from "./CenaLaboratorio";
 import { CenaVigilancia } from "./CenaVigilancia";
 import { CenaArmario } from "./CenaArmario";
+import { CenaMural } from "./CenaMural";
+import { CenaCerco } from "./CenaCerco";
+import { CenaRuaNoite } from "./CenaRuaNoite";
 import { AbsoluteFill } from "remotion";
 import { CamadaHQ } from "../components/efeitos/CamadaHQ";
 import type { BonecoStoryboard } from "../components/boneco/Boneco";
@@ -53,6 +56,13 @@ const CenaSo: React.FC<{ cena: CenaStoryboard }> = ({ cena }) => {
       return <CenaVigilancia cena={cena} />;
     case "armario":
       return <CenaArmario cena={cena} />;
+    case "mural":
+      return <CenaMural cena={cena} />;
+    case "cerco":
+      return <CenaCerco cena={cena} />;
+    case "ruaNoite":
+      return <CenaRuaNoite cena={cena} />;
+
     default:
       // cenario ainda nao implementado (episodio em producao): papel liso
       return <CenaPapel cena={cena as unknown as CenaPapelStoryboard} />;

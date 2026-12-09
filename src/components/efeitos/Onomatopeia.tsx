@@ -34,6 +34,18 @@ export type OnomatopeiaStoryboard = {
    * `radPorLetra` de uma letra para a outra e `radPorSegundo` com o tempo.
    */
   onda?: { px: number; radPorLetra: number; radPorSegundo: number };
+  /**
+   * Eco (ep. 6, o "UÍÍÍÍ!" descendo o tubo): de `em` a `ate` a palavra inteira
+   * encolhe ate `escalaFinal` e anda (`dx`, `dy` px), sumindo como um som que
+   * se afasta. Ausente = fica do mesmo tamanho.
+   */
+  eco?: { escalaFinal: number; dx: number; dy: number };
+  /**
+   * Acentos separados (ep. 6, o "UÍÍÍÍ!"): cada "Í" vira um "I" com o acento
+   * agudo desenhado a parte, menor e solto acima da letra, e as letras ficam
+   * mais afastadas (sem a "serrinha" dos acentos grudados). Ausente = a fonte.
+   */
+  acentosSeparados?: boolean;
 };
 
 const POSES_POR_SEGUNDO = 12;
@@ -63,11 +75,30 @@ export const Onomatopeia: React.FC<{ onomatopeia: OnomatopeiaStoryboard }> = ({ 
   const kPalavra =
     (saindo ? 0.6 : 1) * (o.entrada === "estalo" ? estalo(Math.floor(d * POSES_POR_SEGUNDO)) : 1);
   const chars = Array.from(o.texto);
-  const largura = chars.reduce((s, c) => s + avanco(c) * o.fontePx, 0);
+  // (acentos separados: "Í"/"í" mais largos, os pontos menores, e um respiro
+  // antes do "!", para o acento do ultimo I nao virar um V com ele)
+  const avancoDe = (c: string) =>
+    !o.acentosSeparados
+      ? avanco(c)
+      : c === "Í" || c === "í"
+        ? 0.42
+        : c === "."
+          ? 0.17
+          : c === "!"
+            ? 0.46
+            : avanco(c);
+  const largura = chars.reduce((s, c) => s + avancoDe(c) * o.fontePx, 0);
   let x = -largura / 2;
   const letras = chars.map((c, i) => {
-    const w = avanco(c) * o.fontePx;
+    const w = avancoDe(c) * o.fontePx;
     const cx = x + w / 2;
+    const acento = !!o.acentosSeparados && (c === "Í" || c === "í");
+    const ponto = !!o.acentosSeparados && c === ".";
+    const letra = acento ? "I" : ponto ? "" : c;
+    const f = o.fontePx;
+    // acento agudo solto: uma cunha fina e pontuda (triangulo alongado,
+    // base larga embaixo, ponta para cima e para a direita), com o mesmo contorno
+    const dAcento = `M ${-0.05 * f} ${-0.47 * f} L ${0.03 * f} ${-0.45 * f} L ${0.13 * f} ${-0.74 * f} Z`;
     x += w;
     if (c === " ") return null;
     const entra = o.entrada === "letras" ? i * (o.segundosPorLetra ?? 0.06) : 0;
@@ -90,8 +121,29 @@ export const Onomatopeia: React.FC<{ onomatopeia: OnomatopeiaStoryboard }> = ({ 
             strokeWidth={o.contornoPx * 2}
             strokeLinejoin="round"
           >
-            {c}
+            {letra}
           </text>
+        ) : null}
+        {acento ? (
+          <path
+            d={dAcento}
+            fill={PALETA.branco}
+            stroke={PALETA.grafiteEscuro}
+            strokeWidth={o.contornoPx * 2}
+            strokeLinejoin="round"
+            paintOrder="stroke"
+          />
+        ) : null}
+        {ponto ? (
+          <circle
+            cx={0}
+            cy={0.26 * f}
+            r={0.05 * f}
+            fill={PALETA.branco}
+            stroke={PALETA.grafiteEscuro}
+            strokeWidth={o.contornoPx * 2}
+            paintOrder="stroke"
+          />
         ) : null}
         <text
           y={o.fontePx * 0.36}
@@ -101,14 +153,21 @@ export const Onomatopeia: React.FC<{ onomatopeia: OnomatopeiaStoryboard }> = ({ 
           strokeLinejoin="round"
           paintOrder="stroke"
         >
-          {c}
+          {letra}
         </text>
       </g>
     );
   });
+  // eco: a palavra se afasta (encolhe e anda), devagar no comeco e cada vez mais rapido
+  const uEco = o.eco
+    ? Math.pow(Math.min(1, d / Math.max(1e-3, o.ate - o.em)), 2)
+    : 0;
+  const kEco = o.eco ? 1 + (o.eco.escalaFinal - 1) * uEco : 1;
+  const ex = o.eco ? o.eco.dx * uEco : 0;
+  const ey = o.eco ? o.eco.dy * uEco : 0;
   return (
     <g
-      transform={`translate(${o.x} ${o.y}) rotate(${o.anguloGraus ?? 0}) scale(${kPalavra})`}
+      transform={`translate(${o.x + ex} ${o.y + ey}) rotate(${o.anguloGraus ?? 0}) scale(${kPalavra * kEco})`}
       fontFamily={FONTE_HQ.familia}
       fontWeight={FONTE_HQ.peso}
       fontSize={o.fontePx}

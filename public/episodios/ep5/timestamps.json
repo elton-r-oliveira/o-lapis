@@ -1,6 +1,6 @@
 {
   "provisorio": true,
-  "nota": "PROVISORIO: tempos estimados (sem audio), 0,12 s + 0,055 s por letra, 0,04 s entre palavras e 0,6 s entre frases. Ep5 produzido em 07/12/2026 pelo roteiro-ep5.md: narr-1 (no escuro do armario) e narr-2 (de jaleco) entraram antes; narr-3 e narr-4 (as antigas narr-6/narr-7 do Ep4, da sala do vidro) andaram 25.20 s para o novo inicio da cena `vidro` e mais 3.60 s porque a `vidro` agora comeca com o Teo travando a porta com a cadeira e mais 0.90 s (depois de 8.14 s da cena) com o close da porta na batida forte (as falas ficam no mesmo ponto da acao).",
+  "nota": "PROVISORIO: tempos estimados (sem audio), 0,12 s + 0,055 s por letra, 0,04 s entre palavras e 0,6 s entre frases. Ep5 v2 (mudanca de historia de 08/12/2026, roteiro-ep5.md v2): narr-1 e narr-2 como antes; narr-3 (lendo a etiqueta da borracha) e narr-4 (depois que a parede some) sao as falas novas da sala de testes.",
   "palavras": [
     {
       "palavra": "O",
@@ -68,129 +68,104 @@
       "fim": 14.33
     },
     {
-      "palavra": "O",
-      "inicio": 31.4,
-      "fim": 31.57
+      "palavra": "Estava",
+      "inicio": 34.1,
+      "fim": 34.55
     },
     {
-      "palavra": "lápis",
-      "inicio": 31.62,
-      "fim": 32.01
+      "palavra": "escrito",
+      "inicio": 34.59,
+      "fim": 35.1
     },
     {
-      "palavra": "dele",
-      "inicio": 32.05,
-      "fim": 32.39
+      "palavra": "não",
+      "inicio": 35.14,
+      "fim": 35.42
     },
     {
-      "palavra": "estava",
-      "inicio": 32.43,
-      "fim": 32.88
-    },
-    {
-      "palavra": "cego",
-      "inicio": 32.92,
-      "fim": 33.26
+      "palavra": "usar",
+      "inicio": 35.46,
+      "fim": 35.8
     },
     {
       "palavra": "O",
-      "inicio": 34.8,
-      "fim": 34.97
-    },
-    {
-      "palavra": "desenho",
-      "inicio": 35.01,
-      "fim": 35.52
-    },
-    {
-      "palavra": "ia",
-      "inicio": 35.56,
-      "fim": 35.79
-    },
-    {
-      "palavra": "sair",
-      "inicio": 35.83,
-      "fim": 36.17
-    },
-    {
-      "palavra": "do",
-      "inicio": 36.21,
-      "fim": 36.44
-    },
-    {
-      "palavra": "jeito",
-      "inicio": 36.48,
-      "fim": 36.87
-    },
-    {
-      "palavra": "que",
-      "inicio": 36.91,
-      "fim": 37.2
-    },
-    {
-      "palavra": "desse",
-      "inicio": 37.24,
-      "fim": 37.63
-    },
-    {
-      "palavra": "Pela",
-      "inicio": 45.1,
-      "fim": 45.44
-    },
-    {
-      "palavra": "primeira",
-      "inicio": 45.48,
-      "fim": 46.04
-    },
-    {
-      "palavra": "vez",
-      "inicio": 46.08,
-      "fim": 46.36
-    },
-    {
-      "palavra": "em",
-      "inicio": 46.4,
-      "fim": 46.63
-    },
-    {
-      "palavra": "muito",
-      "inicio": 46.67,
-      "fim": 47.07
-    },
-    {
-      "palavra": "tempo",
-      "inicio": 47.11,
-      "fim": 47.5
-    },
-    {
-      "palavra": "o",
-      "inicio": 47.74,
-      "fim": 47.92
+      "inicio": 36.44,
+      "fim": 36.62
     },
     {
       "palavra": "Téo",
-      "inicio": 47.96,
-      "fim": 48.24
+      "inicio": 36.66,
+      "fim": 36.94
     },
     {
-      "palavra": "tinha",
-      "inicio": 48.28,
-      "fim": 48.68
+      "palavra": "nunca",
+      "inicio": 36.98,
+      "fim": 37.38
     },
     {
-      "palavra": "um",
-      "inicio": 48.72,
-      "fim": 48.95
+      "palavra": "foi",
+      "inicio": 37.42,
+      "fim": 37.7
     },
     {
-      "palavra": "lápis",
-      "inicio": 48.99,
-      "fim": 49.38
+      "palavra": "bom",
+      "inicio": 37.74,
+      "fim": 38.03
     },
     {
-      "palavra": "inteiro",
-      "inicio": 49.42,
-      "fim": 49.93
+      "palavra": "com",
+      "inicio": 38.07,
+      "fim": 38.35
+    },
+    {
+      "palavra": "instruções",
+      "inicio": 38.39,
+      "fim": 39.06
+    },
+    {
+      "palavra": "Não",
+      "inicio": 58.6,
+      "fim": 58.88
+    },
+    {
+      "palavra": "era",
+      "inicio": 58.93,
+      "fim": 59.21
+    },
+    {
+      "palavra": "uma",
+      "inicio": 59.25,
+      "fim": 59.54
+    },
+    {
+      "palavra": "borracha",
+      "inicio": 59.58,
+      "fim": 60.14
+    },
+    {
+      "palavra": "qualquer",
+      "inicio": 60.18,
+      "fim": 60.74
+    },
+    {
+      "palavra": "Ela",
+      "inicio": 61.38,
+      "fim": 61.66
+    },
+    {
+      "palavra": "apagava",
+      "inicio": 61.7,
+      "fim": 62.21
+    },
+    {
+      "palavra": "de",
+      "inicio": 62.25,
+      "fim": 62.48
+    },
+    {
+      "palavra": "verdade",
+      "inicio": 62.52,
+      "fim": 63.02
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { ContadorHQ, ContadorStoryboard } from "./ContadorHQ";
 import React from "react";
 import { BalaoFala, BalaoFalaStoryboard } from "../balao/BalaoFala";
 import { BalaoPensamentoHQ, BalaoPensamentoHQStoryboard } from "../balao/BalaoPensamentoHQ";
@@ -24,6 +25,8 @@ export type CamadaHQStoryboard = {
   onomatopeias?: OnomatopeiaStoryboard[];
   bam?: BamStoryboard[];
   recordatorios?: RecordatorioStoryboard[];
+  /** Ep. 7: o contador (lapis em mm, borracha em %) num canto. */
+  contador?: ContadorStoryboard;
 };
 
 export const CamadaHQ: React.FC<{
@@ -55,7 +58,9 @@ export const CamadaHQ: React.FC<{
     {(hq.bam ?? []).map((b) => (
       <Bam key={b.semente} bam={b} />
     ))}
+    {hq.contador ? <ContadorHQ contador={hq.contador} /> : null}
     {(hq.recordatorios ?? []).map((r) => (
+
       <Recordatorio key={r.semente} recordatorio={r} />
     ))}
   </svg>

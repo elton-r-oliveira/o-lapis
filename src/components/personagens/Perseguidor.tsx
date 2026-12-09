@@ -96,6 +96,23 @@ export type PerseguidorStoryboard = {
    * mesmas chaves dos acenos do Boneco).
    */
   acenos?: { inicio: number; fim: number; cicloSegundos: number; graus: number }[];
+  /**
+   * Cabeca baixa (ep. 6, olhando o chao): cada chave leva a `valor` (0 = reto,
+   * 1 = olhando para baixo) em `segundos`. Sem rosto, le pela cabeca e pelo
+   * chapeu que descem e inclinam para a frente.
+   */
+  cabecaBaixa?: { em: number; valor: number; segundos: number }[];
+  /**
+   * Dar de ombros (ep. 6): entre `em` e `em + segundos` os dois antebracos saem
+   * dos lados, palmas para cima, e a cabeca afunda um pouco entre os ombros.
+   * `abertura` (padrao 1) escala o quanto as maos se afastam do corpo.
+   */
+  ombros?: { em: number; segundos: number; abertura?: number }[];
+  /**
+   * Pendurado no ar (ep. 6, o chao sumiu): pernas pendendo, um pouco abertas,
+   * com as pontas dos pes para baixo. Quem usa e a cena, durante a suspensao.
+   */
+  pendurado?: boolean;
 };
 
 /** Objeto que sai voando em arco ate o chao: `dx` e `alturaPx` em px do palco. */
@@ -168,8 +185,8 @@ const emVoo = (
 };
 
 // Chapeu solto, centrado na origem (mesmo desenho do chapeu na cabeca, de frente).
-const CHAPEU_MEIO = 44;
-const ChapeuSolto: React.FC = () => (
+export const CHAPEU_MEIO = 44;
+export const ChapeuSolto: React.FC = () => (
   <g>
     <ellipse cx={0} cy={28} rx={76} ry={13} fill={PALETA.grafiteEscuro} />
     <path
@@ -346,7 +363,32 @@ export const Perseguidor: React.FC<{
     inclina = lerp(inclina, -fr.lado * fr.troncoGraus, w);
   }
 
-  const pernas = pes ? (
+  const pernasPenduradas = p.pendurado
+    ? [-1, 1].map((lado) => {
+        const hx = lado * 22;
+        const px = hx + lado * 12;
+        return (
+          <g key={`pendura-${lado}`}>
+            <line
+              x1={hx}
+              y1={-112}
+              x2={px}
+              y2={-6}
+              stroke={PALETA.grafiteEscuro}
+              strokeWidth={24}
+            />
+            {/* ponta do pe para baixo */}
+            <path
+              d={`M ${px - 13} ${-10} L ${px + 13} ${-10} L ${px + lado * 4} ${22} Z`}
+              fill={PALETA.grafiteEscuro}
+            />
+          </g>
+        );
+      })
+    : null;
+  const pernas = pernasPenduradas ? (
+    pernasPenduradas
+  ) : pes ? (
     pes.map((pe, i) => {
       const hx = i === 0 ? -PERNA_X : PERNA_X;
       return (
@@ -609,12 +651,90 @@ export const Perseguidor: React.FC<{
       })
     : null;
 
+  // cabeca baixa (0..1) e dar de ombros (envelope 0..1)
+  let baixa = 0;
+  for (const ch of p.cabecaBaixa ?? []) {
+    if (t < ch.em) break;
+    baixa +=
+      (ch.valor - baixa) * suave((t - ch.em) / Math.max(1e-3, ch.segundos));
+  }
+  const om = (p.ombros ?? []).find((o) => t >= o.em && t < o.em + o.segundos);
+  const wOmbros = om
+    ? Math.min(
+        suave((t - om.em) / Math.max(1e-3, om.segundos * 0.25)),
+        suave((om.em + om.segundos - t) / Math.max(1e-3, om.segundos * 0.3)),
+      )
+    : 0;
+  const bracosOmbros =
+    wOmbros > 0.001
+      ? [-1, 1].map((lado) => {
+          // ombro sobe, cotovelo dobrado junto ao corpo, antebraco abrindo
+          // para fora e para cima: maos abertas, palmas para cima, na altura
+          // do peito (`abertura` escala o quanto as maos se afastam)
+          const ab = om?.abertura ?? 1;
+          const ombro = { x: lado * 56, y: -312 - 10 * wOmbros };
+          const cot = { x: lado * (70 + 10 * wOmbros), y: -206 };
+          const mao = {
+            x: lado * (70 + (16 + 44 * ab) * wOmbros),
+            y: lerp(-150, -262, wOmbros),
+          };
+          const d = `M ${ombro.x} ${ombro.y} L ${cot.x} ${cot.y} L ${mao.x} ${mao.y}`;
+          return (
+            <g key={`ombros-${lado}`}>
+              {/* contorno claro: o braco destaca do sobretudo */}
+              <path
+                d={d}
+                fill="none"
+                stroke={PALETA.grafiteClaro}
+                strokeWidth={36}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d={d}
+                fill="none"
+                stroke={PALETA.grafiteEscuro}
+                strokeWidth={26}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* mao aberta, palma para cima: concha com os dedos para fora */}
+              <path
+                d={`M ${mao.x - lado * 6} ${mao.y - 4} Q ${mao.x + lado * 14} ${mao.y + 16} ${mao.x + lado * 38} ${mao.y - 10}`}
+                fill="none"
+                stroke={PALETA.grafiteClaro}
+                strokeWidth={18}
+                strokeLinecap="round"
+              />
+              <path
+                d={`M ${mao.x - lado * 6} ${mao.y - 4} Q ${mao.x + lado * 14} ${mao.y + 16} ${mao.x + lado * 38} ${mao.y - 10}`}
+                fill="none"
+                stroke={PALETA.grafite}
+                strokeWidth={10}
+                strokeLinecap="round"
+              />
+            </g>
+          );
+        })
+      : null;
+  // a cabeca desce e tomba para o lado para onde ele esta virado (o chapeu junto)
+  // (dar de ombros: a cabeca afunda um pouco e inclina para o lado)
+  const desceCabeca = 30 * baixa + 6 * wOmbros;
+  const ladoBaixa = v < 0 ? -1 : 1;
+  const giroCabeca = ladoBaixa * 22 * baixa + 12 * wOmbros;
+  const cabecaTransform =
+    Math.abs(desceCabeca) > 0.01 || Math.abs(giroCabeca) > 0.01
+      ? `translate(0 ${desceCabeca}) rotate(${giroCabeca} 0 -340)`
+      : undefined;
+
   const corpo = (
     <>
       {bracoLivre}
       {bracoAceno}
       {/* sobretudo */}
       <path d={CASACO} fill={PALETA.grafiteEscuro} />
+      {/* dar de ombros (so o ep. 6): bracos POR CIMA do sobretudo, contornados */}
+      {bracosOmbros}
       {/* abertura do casaco: linha mais clara, desloca um pouco ao virar */}
       <line
         x1={4 * v}
@@ -624,47 +744,49 @@ export const Perseguidor: React.FC<{
         stroke={PALETA.grafite}
         strokeWidth={5}
       />
-      {/* pescoco/cabeca lisa, sem rosto (fica mais estreita de perfil) */}
-      <ellipse
-        cx={6 * vh}
-        cy={-382}
-        rx={44 - 12 * av}
-        ry={48}
-        fill={PALETA.grafite}
-      />
-      {/* gola levantada: o lado para onde vira sobe */}
-      <path
-        d={`M -64 -330 L ${-40 + 6 * v} ${-372 - (v < 0 ? 14 * av : 0)} L -18 -330 Z`}
-        fill={PALETA.grafiteEscuro}
-      />
-      <path
-        d={`M 64 -330 L ${40 + 6 * v} ${-372 - (v > 0 ? 14 * av : 0)} L 18 -330 Z`}
-        fill={PALETA.grafiteEscuro}
-      />
-      {comChapeu ? (
-        <>
-          {/* chapeu: aba e copa deslizam para o lado da virada */}
-          <ellipse
-            cx={16 * vh}
-            cy={-418}
-            rx={76 - 10 * av}
-            ry={13}
-            fill={PALETA.grafiteEscuro}
-          />
-          <path
-            d={`M ${-42 + 32 * vh} -418 L ${-36 + 32 * vh} -480 Q ${0 + 32 * vh} -492 ${36 + 32 * vh} -480 L ${42 + 32 * vh} -418 Z`}
-            fill={PALETA.grafiteEscuro}
-          />
-          {/* fita do chapeu */}
-          <rect
-            x={-41 + 32 * vh}
-            y={-434}
-            width={82}
-            height={10}
-            fill={PALETA.grafite}
-          />
-        </>
-      ) : null}
+      <g transform={cabecaTransform}>
+        {/* pescoco/cabeca lisa, sem rosto (fica mais estreita de perfil) */}
+        <ellipse
+          cx={6 * vh}
+          cy={-382}
+          rx={44 - 12 * av}
+          ry={48}
+          fill={PALETA.grafite}
+        />
+        {/* gola levantada: o lado para onde vira sobe */}
+        <path
+          d={`M -64 -330 L ${-40 + 6 * v} ${-372 - (v < 0 ? 14 * av : 0)} L -18 -330 Z`}
+          fill={PALETA.grafiteEscuro}
+        />
+        <path
+          d={`M 64 -330 L ${40 + 6 * v} ${-372 - (v > 0 ? 14 * av : 0)} L 18 -330 Z`}
+          fill={PALETA.grafiteEscuro}
+        />
+        {comChapeu ? (
+          <>
+            {/* chapeu: aba e copa deslizam para o lado da virada */}
+            <ellipse
+              cx={16 * vh}
+              cy={-418}
+              rx={76 - 10 * av}
+              ry={13}
+              fill={PALETA.grafiteEscuro}
+            />
+            <path
+              d={`M ${-42 + 32 * vh} -418 L ${-36 + 32 * vh} -480 Q ${0 + 32 * vh} -492 ${36 + 32 * vh} -480 L ${42 + 32 * vh} -418 Z`}
+              fill={PALETA.grafiteEscuro}
+            />
+            {/* fita do chapeu */}
+            <rect
+              x={-41 + 32 * vh}
+              y={-434}
+              width={82}
+              height={10}
+              fill={PALETA.grafite}
+            />
+          </>
+        ) : null}
+      </g>
       {maleta}
     </>
   );

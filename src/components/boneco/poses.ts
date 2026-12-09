@@ -202,6 +202,25 @@ export const POSES = {
     tronco: -9, cabeca: 4, ombroE: -168, cotoveloE: 100, ombroD: 34, cotoveloD: 46,
   },
   /**
+   * Ep. 5: o golpe para a ESQUERDA da tela (o alvo do lado da mao do martelo).
+   * Armando: o braco esquerdo erguido pelo lado do ombro, quase reto, o martelo
+   * apontando para cima e para fora (nunca atras da cabeca); corpo inclinado
+   * para a direita, a mao livre para a frente.
+   */
+  ergueMarteloLado: {
+    quadrilX: 8, quadrilY: 10, peEX: -54, peEY: 0, peDX: 50, peDY: 0,
+    tronco: 9, cabeca: -4, ombroE: -150, cotoveloE: 25, ombroD: 30, cotoveloD: 40,
+  },
+  /**
+   * O golpe de ergueMarteloLado: o braco desce POR FORA, do lado do ombro, ate
+   * apontar para a esquerda; corpo para a esquerda, joelhos dobrados, a mao
+   * livre vai para tras (direita).
+   */
+  marretadaLado: {
+    quadrilX: -12, quadrilY: 18, peEX: -58, peEY: 0, peDX: 58, peDY: 0,
+    tronco: -16, cabeca: -6, ombroE: -100, cotoveloE: -10, ombroD: 24, cotoveloD: -30,
+  },
+  /**
    * O golpe com uma mao: o braco vem POR CIMA da cabeca (giro curto, ver
    * POSES_GIRO_CURTO) e desce para a frente, quase reto,
    * apontando para a direita da tela na altura do peito; a cabeca do martelo
@@ -212,8 +231,8 @@ export const POSES = {
     quadrilX: 12, quadrilY: 18, peEX: -58, peEY: 0, peDX: 58, peDY: 0,
     tronco: 16, cabeca: 6, ombroE: 84, cotoveloE: 10, ombroD: -24, cotoveloD: 30,
   },
-  /** As duas maos juntas na frente do peito (algo precioso), cotovelos para fora, cabeca olhando para elas. */
-  seguraLapisNovo: {
+  /** As duas maos juntas na frente do peito, cotovelos para fora, cabeca olhando para elas (o tapinha de "pronto"). */
+  batePalmas: {
     quadrilX: 0, quadrilY: 0, peEX: -38, peEY: 0, peDX: 38, peDY: 0,
     tronco: 0, cabeca: 8, ombroE: -32, cotoveloE: 138, ombroD: 32, cotoveloD: -137,
   },
@@ -244,6 +263,98 @@ export const POSES = {
     quadrilX: 8, quadrilY: 12, peEX: -56, peEY: 0, peDX: 52, peDY: 0,
     tronco: -12, cabeca: -6, ombroE: -62, cotoveloE: -14, ombroD: -40, cotoveloD: -36,
   },
+  /**
+   * Agachado riscando o chao A ESQUERDA da tela (ep. 6, o tobogã): o espelho de
+   * agachadoDesenha. Quadril bem baixo, tronco quase reto (o alcance da cena
+   * inclina o resto); a mao direita da tela segue o lapis e a esquerda apoia
+   * no joelho. Use com `joelhosLado: 1` para nao cobrir o desenho.
+   */
+  agachadoRiscaEsq: {
+    quadrilX: -6, quadrilY: 130, peEX: -56, peEY: 0, peDX: 60, peDY: 0,
+    tronco: 4, cabeca: -4, ombroE: -16, cotoveloE: -24, ombroD: -20, cotoveloD: -10,
+  },
+  /**
+   * Espiando dentro de um buraco a esquerda da tela (ep. 6, a boca do tobogã):
+   * corpo dobrado para a frente e para baixo, cabeca inclinada para la, maos
+   * nos joelhos.
+   */
+  espiaBuraco: {
+    quadrilX: 6, quadrilY: 40, peEX: -40, peEY: 0, peDX: 46, peDY: 0,
+    tronco: -26, cabeca: -12, ombroE: 8, cotoveloE: 30, ombroD: -14, cotoveloD: -24,
+  },
+  /**
+   * Joinha (ep. 6): a mao ESQUERDA da tela fechada na frente do peito, antebraco
+   * para cima (o polegar e o objeto na mao `polegar` da cena); a direita baixa,
+   * com o lapis. Corpo reto, um pouco orgulhoso.
+   */
+  joinha: {
+    quadrilX: 0, quadrilY: 0, peEX: -40, peEY: 0, peDX: 40, peDY: 0,
+    tronco: 2, cabeca: -4, ombroE: -18, cotoveloE: -146, ombroD: 12, cotoveloD: -10,
+  },
+  /**
+   * Correndo abaixado riscando o chao (ep. 6, a volta em torno dos
+   * seguranças): virado para a ESQUERDA da tela (espelhe para a direita),
+   * tronco bem inclinado para a frente, pernas abertas no meio da passada, o
+   * braco esquerdo da tela para a frente; o direito (o do lapis) fica para
+   * tras, arrastando o lapis no chao (alcance da cena).
+   */
+  correRisca: {
+    quadrilX: -10, quadrilY: 70, peEX: -96, peEY: -14, peDX: 84, peDY: 0,
+    tronco: -34, cabeca: 14, ombroE: -70, cotoveloE: -50, ombroD: 40, cotoveloD: 10,
+  },
+  /**
+   * Dar de ombros (ep. 5, depois de ler "NAO USAR"): os dois antebracos abertos
+   * para os lados, maos na altura da cintura com as palmas para cima, a cabeca
+   * inclinada.
+   */
+  daOmbrosTeo: {
+    quadrilX: 0, quadrilY: -4, peEX: -40, peEY: 0, peDX: 40, peDY: 0,
+    tronco: 0, cabeca: 10, ombroE: -24, cotoveloE: -80, ombroD: 24, cotoveloD: 80,
+  },
+  /**
+   * Erguendo as DUAS maos (ep. 5, o gancho): o toco na esquerda da tela e a
+   * borracha na direita, os bracos para cima e para os lados, corpo firme.
+   */
+  ergueTocoEBorracha: {
+    quadrilX: 0, quadrilY: 6, peEX: -50, peEY: 0, peDX: 50, peDY: 0,
+    tronco: 0, cabeca: -4, ombroE: -128, cotoveloE: -26, ombroD: 128, cotoveloD: 26,
+  },
+  /**
+   * Olhando o que tem nas maos (ep. 6, o mural): as duas maos na frente do
+   * peito, um palmo uma da outra, cotovelos junto ao corpo (nao e dar de
+   * ombros); `olhaToco`/`olhaBorracha` inclinam a cabeca para cada mao.
+   */
+  olhaAsMaos: {
+    quadrilX: 0, quadrilY: 0, peEX: -38, peEY: 0, peDX: 38, peDY: 0,
+    tronco: 3, cabeca: 0, ombroE: -50, cotoveloE: 140, ombroD: 50, cotoveloD: -140,
+  },
+  olhaToco: {
+    quadrilX: 0, quadrilY: 0, peEX: -38, peEY: 0, peDX: 38, peDY: 0,
+    tronco: 3, cabeca: -13, ombroE: -58, cotoveloE: 140, ombroD: 46, cotoveloD: -134,
+  },
+  olhaBorracha: {
+    quadrilX: 0, quadrilY: 0, peEX: -38, peEY: 0, peDX: 38, peDY: 0,
+    tronco: 3, cabeca: 13, ombroE: -46, cotoveloE: 134, ombroD: 58, cotoveloD: -140,
+  },
+  /**
+   * Sentado no chao (ep. 7, na calcada): o quadril la embaixo, os pes abertos
+   * para os lados, as maos apoiadas nos joelhos.
+   */
+  sentadoChao: {
+    quadrilX: 0, quadrilY: 200, peEX: -110, peEY: 0, peDX: 110, peDY: 0,
+    tronco: 0, cabeca: 4, ombroE: -24, cotoveloE: -20, ombroD: 24, cotoveloD: 20,
+  },
+  /** Sentado no chao olhando para cima (a passagem), cabeca para tras. */
+  sentadoOlhaCima: {
+    quadrilX: 0, quadrilY: 200, peEX: -110, peEY: 0, peDX: 110, peDY: 0,
+    tronco: -2, cabeca: -6, ombroE: -30, cotoveloE: -30, ombroD: 30, cotoveloD: 30,
+  },
+  /** Sentado no chao, a mao direita da tela aberta na frente do peito (olha a mao). */
+  sentadoOlhaMao: {
+    quadrilX: 0, quadrilY: 200, peEX: -110, peEY: 0, peDX: 110, peDY: 0,
+    tronco: 4, cabeca: 12, ombroE: -24, cotoveloE: -20, ombroD: 40, cotoveloD: -130,
+  },
+
 } satisfies Record<string, PoseValores>;
 
 export type NomePose = keyof typeof POSES;
